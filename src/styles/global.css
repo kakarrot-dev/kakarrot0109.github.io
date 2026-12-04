@@ -837,7 +837,8 @@ html:not(.js) [data-site-search-open],
 }
 .prose figure:not(.project-cover),
 .prose > img,
-.prose p:has(> img:only-child, > a:only-child > img:only-child) {
+.prose > .image-preview-trigger,
+.prose p:has(> img:only-child, > a:only-child > img:only-child, > .image-preview-trigger:only-child) {
   margin-block: calc(var(--spacing) * 8);
 }
 .prose a:has(> img:only-child) {

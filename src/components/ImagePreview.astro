@@ -1,0 +1,133 @@
+<dialog class="image-preview" aria-label="图片预览">
+  <div class="image-preview-viewport">
+    <button type="button" class="image-preview-size" aria-label="切换原图尺寸" aria-pressed="false" autofocus>
+      <img class="image-preview-image" alt="" />
+    </button>
+  </div>
+</dialog>
+
+<style>
+  :global(.image-preview-trigger) {
+    display: block;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    border-radius: var(--radius-2xl);
+    cursor: zoom-in;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :global(.image-preview-trigger > img) {
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+
+    :global(.image-preview-trigger:hover > img) {
+      transform: scale(1.015);
+    }
+  }
+
+  :global(html:has(.image-preview[open])) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+
+  .image-preview {
+    --preview-width: min(calc(100dvw - 1rem), 100rem);
+    --preview-height: calc(100dvh - 1rem);
+    max-inline-size: var(--preview-width);
+    max-block-size: var(--preview-height);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .image-preview::backdrop {
+    background: rgb(0 0 0 / 75%);
+  }
+
+  .image-preview-viewport {
+    max-block-size: var(--preview-height);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .image-preview-size {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .image-preview-size:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .image-preview-size[aria-pressed="true"] {
+    cursor: zoom-out;
+  }
+
+  .image-preview-image {
+    display: block;
+    max-inline-size: var(--preview-width);
+    max-block-size: var(--preview-height);
+  }
+
+  .image-preview-size[aria-pressed="true"] .image-preview-image {
+    max-inline-size: none;
+    max-block-size: none;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".image-preview");
+  const preview = dialog?.querySelector<HTMLImageElement>(".image-preview-image");
+  const size = dialog?.querySelector<HTMLButtonElement>(".image-preview-size");
+  const viewport = dialog?.querySelector<HTMLElement>(".image-preview-viewport");
+
+  if (dialog && preview && size && viewport && typeof dialog.showModal === "function") {
+    document.querySelectorAll<HTMLImageElement>(
+      ".prose-body > img, .prose-body p > img:only-child, .prose-body figure > img",
+    ).forEach((image) => {
+      if (image.closest("a, button")) return;
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "image-preview-trigger";
+      trigger.ariaLabel = image.alt ? `放大图片：${image.alt}` : "放大图片";
+      trigger.setAttribute("aria-haspopup", "dialog");
+      image.before(trigger);
+      trigger.append(image);
+
+      trigger.addEventListener("click", () => {
+        preview.alt = image.alt;
+        preview.src = image.src;
+        trigger.focus({ preventScroll: true });
+        dialog.showModal();
+      });
+    });
+
+    size.addEventListener("click", (event) => {
+      if (size.ariaPressed === "true") {
+        size.ariaPressed = "false";
+        viewport.scrollTo(0, 0);
+        return;
+      }
+
+      const bounds = preview.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - bounds.left) / bounds.width : 0.5;
+      const y = event.detail ? (event.clientY - bounds.top) / bounds.height : 0.5;
+      size.ariaPressed = "true";
+      viewport.scrollTo(
+        x * preview.offsetWidth - viewport.clientWidth / 2,
+        y * preview.offsetHeight - viewport.clientHeight / 2,
+      );
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+      size.ariaPressed = "false";
+      preview.removeAttribute("src");
+    });
+  }
+</script>

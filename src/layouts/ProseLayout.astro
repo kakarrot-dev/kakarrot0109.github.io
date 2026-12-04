@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import ImagePreview from "@/components/ImagePreview.astro";
 
 export interface Props {
   title: string;
@@ -79,6 +80,7 @@ const updatedDate = updatedAt?.toISOString().slice(0, 10);
       <slot name="end" />
     </main>
   </div>
+  <ImagePreview />
 </BaseLayout>
 
 <style>
