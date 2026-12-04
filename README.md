@@ -98,6 +98,8 @@ CLAUDE.md               Claude Code 入口
 
 ## Content
 
+2026-12-04 发布《我的魔兽世界无限服备忘》，收录侏儒牧师和盗贼的三张天赋图、双采路线和 iMorph 外观代码。 [阅读文章](https://kakarrot.com/writing/我的魔兽世界无限服备忘/)
+
 2026-11-25 发布第 36 篇文章，记录 Quiet Column 改版和 Grok Bot 整理网站审查方法的过程。 [《我又把「全部文章」放回了首页》](https://kakarrot.com/writing/我又把全部文章放回了首页/)
 
 | Collection | Path | Route |
