@@ -1,13 +1,13 @@
 ---
 import ProseLayout from "@/layouts/ProseLayout.astro";
-import ArticleNav from "@/components/ArticleNav.astro";
-import TableOfContents from "@/components/TableOfContents.astro";
+import ArticleNav from "@/components/reading/ArticleNav.astro";
+import TableOfContents from "@/components/reading/TableOfContents.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const articles = await getCollection("writing");
   return articles
-    .filter((a) => !a.data.draft)
+    .filter((a) => import.meta.env.DEV || !a.data.draft)
     .map((a) => ({
       params: { slug: a.id },
       props: { article: a },
@@ -23,7 +23,7 @@ const allArticles = (await getCollection("writing"))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 
 const currentIndex = allArticles.findIndex((a) => a.id === article.id);
-const prevArticle = allArticles[currentIndex + 1];
+const prevArticle = currentIndex >= 0 ? allArticles[currentIndex + 1] : undefined;
 const nextArticle = allArticles[currentIndex - 1];
 const canonical = `/writing/${article.id}/`;
 ---
@@ -39,6 +39,21 @@ const canonical = `/writing/${article.id}/`;
   backLabel="写作"
 >
   {sections.length >= 4 && <TableOfContents slot="contents" headings={sections} />}
+  {
+    article.data.cover && (
+      <figure slot="hero" class="project-cover border-overlay">
+        <img
+          src={article.data.cover}
+          alt={article.data.coverAlt ?? ""}
+          width="1600"
+          height="1000"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
+    )
+  }
   <Content />
   <ArticleNav
     slot="end"

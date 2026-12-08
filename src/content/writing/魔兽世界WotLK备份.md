@@ -4,16 +4,15 @@ description: "从戒律牧到敏锐贼，一个插件爱好者的 WotLK 配置�
 publishedAt: 2024-08-28
 tags:
   - "魔兽世界"
-  - "游戏"
-  - "插件"
-  - "怀旧服"
 featured: false
 draft: false
 ---
 
-一些自己用的 WotLK 备份。不是教程，是记录——方便哪天想回去看看时，不用从头配。
+这篇算不上教程，纯粹是留给我自己的 WotLK 配置备份。哪天手痒回艾泽拉斯看看，直接照着这份清单把按键、插件和宏恢复回来，省得又从零折腾一晚上。
 
 ## Binding | 按键设置
+
+平时主要玩戒律牧和盗贼（敏锐、战斗），按键用 Myslot 导出来存了三份：
 
 [戒律按键](https://myslot.net/mrgArnLc)
 
@@ -22,6 +21,8 @@ draft: false
 [战斗按键](https://myslot.net/o8Iblnxl)
 
 ## Addons | 插件列表
+
+按版本分了 Classic、探索赛季（SoD）和 WotLK 三套，地址都是 CurseForge 原链，WotLK 里顺带留了几个常用的 WeakAuras 字符串。
 
 ### Addons for Classic
 
@@ -85,6 +86,8 @@ draft: false
 
 ## Macro | 宏命令
 
+常用数据库和外观参考先挂在前面，后面按通用、牧师和盗贼三块留了全部宏代码。
+
 ### Macro for 通用
 
 [WLK 数据库](https://www.wowhead.com/wotlk/cn/database)
@@ -111,8 +114,6 @@ draft: false
 /use 16 --主手
 /use 17 --副手
 ```
-
----
 
 ### Macro for 牧师
 
@@ -249,7 +250,4 @@ draft: false
 /click StaticPopup1Button1
 ```
 
-
----
-
-2014 年我写了那篇《魔兽世界与产品设计》，那时候在聊怎么从玩插件到做产品。十年后回来备份这份配置记录，我发现：**有些热爱，隔多少年翻出来还是热的。**
+2014 年我写过一篇[《魔兽世界与产品设计》](/writing/魔兽世界与产品设计/)，聊怎么从折腾插件一路摸到做产品。十年后回头把这份 WotLK 配置重新理了一遍，发现当年留下的这套习惯，现在拿起来还是顺手。

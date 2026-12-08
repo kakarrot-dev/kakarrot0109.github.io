@@ -1,0 +1,46 @@
+# Changelog
+
+记录 [kakarrot.com](https://kakarrot.com) 的重要功能、内容工程与架构更新。每次核心更新后按时间倒序增量追加。
+
+## 2026-12-08
+
+### 内容工程与标准化
+- 新增 [CONTENT_GUIDE.md](./CONTENT_GUIDE.md)，统一 `vibe-coding` 与 `writing` 的口语化写作调性、章节骨架、排版标点、插图与 Logo 规范。
+- 新增 `scripts/check-content.mjs`（`npm run check:content`），自动校验外链图片、占位 `alt`、非法标签、章节 `---`、H2 编号、中文引号及 `vibe-coding` 必填字段。
+- 升级 `src/content.config.ts`：`vibe-coding` 新增 `logo`、`shortTitle`、`order` 字段；`writing` 新增 `cover`、`coverAlt` 字段。
+- 首页与 `/vibe-coding/` 归档页移除硬编码项目数组，改为由 frontmatter `featured`、`order`、`logo` 动态驱动；无 `logo` 时回退为极简文档线图标。
+- `writing` 详情页接入 `ProseLayout` 的 `hero` 槽位，统一渲染 `cover` 头图。
+- 全量治理 10 篇 `vibe-coding` 与 38 篇 `writing`：
+  - 本地化全部外部 Logo、书封与魔兽插件截图，将 `src/assets/writing/` 统一迁入 `public/images/writing/`，并清理未引用冗余源图。
+  - 98 个碎片标签收敛至 16 个规范标签词表。
+  - 全量去除 H2 数字编号与章节 `---` 分割线，统一正文中文弯引号 `“”`。
+  - 统一 `vibe-coding` 标题为全角冒号格式，补齐 `## 当前状态` 跨栏目复盘文章互链。
+  - 参照 Inkforge 口语基线与 `CONTENT_GUIDE.md`，完成全站 9 篇 `vibe-coding` 与 37 篇 `writing` 的口语化润色重写。
+
+### 目录与文档重构
+- 将 `src/components/` 按职责拆分为 `layout/`、`list/`、`reading/`、`search/` 四个子目录，移除 `ArticleCard`、`Logo`、`ProjectCard` 三个未使用组件。
+- 参照 `tw93/Waza` 格式重构 [README.md](./README.md)，新增 [Changelog.md](./Changelog.md)，并在 [AGENTS.md](./AGENTS.md) 固化核心更新后的文档同步规则。
+
+## 2026-12-04
+
+- 发布《No. 37: 我在魔兽世界无限服玩两个侏儒》，并优化正文图片点击放大预览体验。
+
+## 2026-11-25
+
+- 发布《No. 36: 我又把“全部文章”放回了首页》，复盘 Quiet Column 改版与站点审查实践。
+
+## 2026-11-24
+
+- 首页补充“全部文章”与“全部作品”归档入口。
+- 文章详情页新增发布/更新日期与四节以上的折叠目录（TOC）。
+- 写作归档页按文章数优先展示常用标签，其余收进“更多标签”。
+- 站内搜索支持展示完整命中结果，并优化移动端窄屏排版。
+
+## 2026-11-20
+
+- 落地 Quiet Column 3.1 设计规范（[DESIGN.md](./DESIGN.md)），同步全站中性灰明暗主题令牌。
+- 补齐 9 个 Vibe Coding 作品介绍与原型状态说明。
+
+## 2026-11-12
+
+- 精简博客页面结构，完善 `AGENTS.md` 与 `CLAUDE.md` 协作规范。

@@ -1,55 +1,69 @@
-The Four Principles in Detail
-1. Think Before Coding
-Don't assume. Don't hide confusion. Surface tradeoffs.
+# AGENTS.md — kakarrot.com 协作与工程规范
 
-LLMs often pick an interpretation silently and run with it. This principle forces explicit reasoning:
+本仓库是 [kakarrot.com](https://kakarrot.com) 的 Astro 静态博客源码。所有 AI Coding Agent 在修改代码、调整架构或增改内容时，必须遵守以下原则与硬性约定。
 
-State assumptions explicitly — If uncertain, ask rather than guess
-Present multiple interpretations — Don't pick silently when ambiguity exists
-Push back when warranted — If a simpler approach exists, say so
-Stop when confused — Name what's unclear and ask for clarification
-2. Simplicity First
-Minimum code that solves the problem. Nothing speculative.
+---
 
-Combat the tendency toward overengineering:
+## 核心文档索引
 
-No features beyond what was asked
-No abstractions for single-use code
-No "flexibility" or "configurability" that wasn't requested
-No error handling for impossible scenarios
-If 200 lines could be 50, rewrite it
-The test: Would a senior engineer say this is overcomplicated? If yes, simplify.
+- **写作与内容标准**：[CONTENT_GUIDE.md](./CONTENT_GUIDE.md)（调性、结构、排版、图片、Logo、16 个规范标签、Slug）
+- **视觉与交互规范**：[DESIGN.md](./DESIGN.md)（Quiet Column 3.1 令牌、排版、动效与暗黑模式）
+- **仓库概览**：[README.md](./README.md)
+- **更新日志**：[Changelog.md](./Changelog.md)
 
-3. Surgical Changes
-Touch only what you must. Clean up only your own mess.
+---
 
-When editing existing code:
+## 四条工程原则
 
-Don't "improve" adjacent code, comments, or formatting
-Don't refactor things that aren't broken
-Match existing style, even if you'd do it differently
-If you notice unrelated dead code, mention it — don't delete it
-When your changes create orphans:
+### 1. Think Before Coding
+- 不做隐性假设，不掩盖困惑，主动摊开取舍。
+- 需求存在歧义或多种实现路径时，直接给出推荐方案并确认，不悄悄替用户拍板。
+- 有更简单的方案时直说；遇到阻塞立刻说明原因。
 
-Remove imports/variables/functions that YOUR changes made unused
-Don't remove pre-existing dead code unless asked
-The test: Every changed line should trace directly to the user's request.
+### 2. Simplicity First
+- 用最少的代码解决当前问题，不做投机性抽象。
+- 不加未被要求的功能、配置项或兜底分支；如果 50 行能写清，就不写 200 行。
 
-4. Goal-Driven Execution
-Define success criteria. Loop until verified.
+### 3. Surgical Changes
+- 只动与当前任务直接相关的文件与代码，不顺手“美化”无关代码或格式。
+- 清理自己引入的孤儿导入/变量/组件；未被引用的历史代码先指出再删。
 
-Transform imperative tasks into verifiable goals:
+### 4. Goal-Driven Execution
+- 把需求转化为可验证的完成标准，跑通验证命令才算交付。
+- 多步任务先给简明计划，每步带明确验证点。
 
-Instead of...	Transform to...
-"Add validation"	"Write tests for invalid inputs, then make them pass"
-"Fix the bug"	"Write a test that reproduces it, then make it pass"
-"Refactor X"	"Ensure tests pass before and after"
+---
 
-Before every commit, update README.md to reflect the changes included in that commit.
+## 目录速查
 
-For multi-step tasks, state a brief plan:
+```text
+src/
+  content.config.ts       Content Collections schema
+  content/vibe-coding/    作品页 Markdown（title 用全角冒号，结尾用 ## 当前状态）
+  content/writing/        文章页 Markdown（新文用英文 kebab-case slug，16 个规范标签）
+  components/
+    layout/               Nav · Footer · SeoHead · ThemeToggle · SocialIcon
+    list/                 IndexRow · WorkCard · ArticleRow
+    reading/              ArticleNav · TableOfContents · ImagePreview
+    search/               SiteSearch
+  layouts/                BaseLayout · ProseLayout
+  pages/                  页面路由、标签页、RSS、搜索索引
+  styles/global.css       设计令牌与全局样式
+public/images/            全站唯一图片目录（vibe-coding/<slug>/、writing/<slug>/）
+scripts/check-content.mjs 内容规范自动校验脚本
+docs/                     Astro 生产构建输出目录（GitHub Pages 发布源，勿手改）
+```
 
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-Strong success criteria let the LLM loop independently. Weak criteria ("make it work") require constant clarification.
+---
+
+## 硬性维护规则
+
+1. **内容改动必跑校验**：新增或修改任何 `vibe-coding` / `writing` 文章、图片或 schema 后，必须运行：
+   ```bash
+   npm run check:content && npm run check && npm run build
+   ```
+2. **核心更新三件套同步**：每次完成核心功能、目录架构或内容规范更新后，必须：
+   - **覆盖更新** `README.md`，使其反映当前最新的目录结构、命令与功能；
+   - **覆盖更新** `AGENTS.md`，保持目录速查与工程约定不过时；
+   - **增量更新** `Changelog.md`，在顶部按日期追加本次变更记录。
+3. **禁止破坏构建与发布链路**：不手改 `docs/` 产物；所有外链图片必须本地化进 `public/images/`，不得留外部图床直链。

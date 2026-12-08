@@ -1,46 +1,76 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fcfcfc"><script>
       (function () {
-        // 导航只在支持脚本时折叠；主题在首帧前初始化。
-        document.documentElement.classList.add("js");
-        var theme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        const root = document.documentElement;
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let buttons = [];
+        let preference;
+
+        root.classList.add("js");
         try {
-          var stored = localStorage.getItem("theme");
-          if (stored === "light" || stored === "dark") theme = stored;
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") preference = stored;
         } catch {
           /* Storage may be disabled. */
         }
-        document.documentElement.setAttribute("data-theme", theme);
+
+        function applyTheme(theme) {
+          const isDark = theme === "dark";
+          root.dataset.theme = theme;
+          root.classList.toggle("dark", isDark);
+          root.classList.toggle("light", !isDark);
+          themeColor.content = isDark ? "#101010" : "#fcfcfc";
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(isDark));
+            button.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+          }
+        }
+
+        applyTheme(preference ?? (colorScheme.matches ? "dark" : "light"));
+        colorScheme.addEventListener("change", ({ matches }) => {
+          if (!preference) applyTheme(matches ? "dark" : "light");
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          buttons = document.querySelectorAll("[data-theme-toggle]");
+          applyTheme(root.dataset.theme);
+          for (const button of buttons) {
+            button.addEventListener("click", () => {
+              preference = root.dataset.theme === "dark" ? "light" : "dark";
+              applyTheme(preference);
+              try {
+                localStorage.setItem("theme", preference);
+              } catch {
+                /* Storage may be disabled. */
+              }
+            });
+          }
+        });
       })();
-    </script><title>No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业 | KAKARROT&#39;S BLOG</title><meta name="description" content="Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。"><link rel="canonical" href="https://kakarrot.com/writing/fde岗位全解析-ai时代最有影响力的职业之一/"><link rel="alternate" type="application/rss+xml" title="KAKARROT'S BLOG" href="https://kakarrot.com/rss.xml"><meta property="og:title" content="No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业"><meta property="og:description" content="Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。"><meta property="og:url" content="https://kakarrot.com/writing/fde岗位全解析-ai时代最有影响力的职业之一/"><meta property="og:type" content="article"><meta property="og:image" content="https://kakarrot.com/avatar.jpeg"><meta property="og:site_name" content="KAKARROT'S BLOG"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-07-13T00:00:00.000Z"><meta property="article:tag" content="FDE"><meta property="article:tag" content="AI落地"><meta property="article:tag" content="职业发展"><meta property="article:tag" content="AI工程"><meta property="article:tag" content="企业服务"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业"><meta name="twitter:description" content="Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。"><meta name="twitter:image" content="https://kakarrot.com/avatar.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业","description":"Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。","url":"https://kakarrot.com/writing/fde岗位全解析-ai时代最有影响力的职业之一/","datePublished":"2026-07-13T00:00:00.000Z","dateModified":"2026-07-13T00:00:00.000Z","author":{"@type":"Person","name":"Kakarrot","url":"https://kakarrot.com"},"publisher":{"@type":"Person","name":"Kakarrot"},"image":"https://kakarrot.com/avatar.jpeg","keywords":"FDE, AI落地, 职业发展, AI工程, 企业服务"}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-T1TKDDHVNN"></script><script>
+    </script><title>No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业 | KAKARROT&#39;S BLOG</title><meta name="description" content="Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。"><link rel="canonical" href="https://kakarrot.com/writing/fde岗位全解析-ai时代最有影响力的职业之一/"><link rel="alternate" type="application/rss+xml" title="KAKARROT'S BLOG" href="https://kakarrot.com/rss.xml"><meta property="og:title" content="No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业"><meta property="og:description" content="Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。"><meta property="og:url" content="https://kakarrot.com/writing/fde岗位全解析-ai时代最有影响力的职业之一/"><meta property="og:type" content="article"><meta property="og:image" content="https://kakarrot.com/avatar.jpeg"><meta property="og:site_name" content="KAKARROT'S BLOG"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-07-13T00:00:00.000Z"><meta property="article:tag" content="AI 产品经理"><meta property="article:tag" content="AI 工程"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业"><meta name="twitter:description" content="Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。"><meta name="twitter:image" content="https://kakarrot.com/avatar.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业","description":"Forward Deployed Engineer（FDE）被 Forbes 预测为未来十年最有影响力的科技职业之一。从 Palantir 首创到 Anthropic/OpenAI 纷纷设立，这个岗位为什么在 AI 时代突然爆发？我花了一个月研究这个方向，把核心内容整理成了这篇指南。","url":"https://kakarrot.com/writing/fde岗位全解析-ai时代最有影响力的职业之一/","datePublished":"2026-07-13T00:00:00.000Z","dateModified":"2026-07-13T00:00:00.000Z","author":{"@type":"Person","name":"Kakarrot","url":"https://kakarrot.com"},"publisher":{"@type":"Person","name":"Kakarrot"},"image":"https://kakarrot.com/avatar.jpeg","keywords":"AI 产品经理, AI 工程"}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-T1TKDDHVNN"></script><script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
       gtag("config", "G-T1TKDDHVNN");
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.CaMGnyMo.css"><style>.reading-layout[data-astro-cid-fbbco62y]{--reading-top:clamp(44px, 5vw, 72px);padding-block:var(--reading-top) 80px;position:relative}.reading-toolbar[data-astro-cid-fbbco62y]{justify-content:space-between;align-items:center;gap:6px;display:flex}.reading-action[data-astro-cid-fbbco62y]:not([hidden]){width:44px;height:44px;color:var(--color-body);cursor:pointer;place-items:center;padding:0;text-decoration:none;transition:none;display:inline-grid}.reading-action__mark[data-astro-cid-fbbco62y]{background:var(--color-divider);opacity:.83;border-radius:12px;place-items:center;width:36px;height:36px;display:grid}.reading-action__mark[data-astro-cid-fbbco62y] svg{width:18px;height:18px}.reading-action[data-astro-cid-fbbco62y]:focus-visible .reading-action__mark[data-astro-cid-fbbco62y]{opacity:1}@media (hover:hover) and (pointer:fine){.reading-action[data-astro-cid-fbbco62y]:hover .reading-action__mark[data-astro-cid-fbbco62y]{opacity:1}}@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.reading-action[data-astro-cid-fbbco62y]:not(:focus-visible) .reading-action__mark[data-astro-cid-fbbco62y]{transition:opacity .125s ease-out,transform .125s ease-out}.reading-action[data-astro-cid-fbbco62y]:active:not(:focus-visible) .reading-action__mark[data-astro-cid-fbbco62y]{transform:scale(.94)}}.reading-copy-status[data-astro-cid-fbbco62y]:not(.sr-only){z-index:1;background:var(--color-surface);color:var(--color-body);font-size:var(--text-meta);text-align:end;border-radius:4px;margin:0;padding:3px 7px;position:absolute;inset-block-start:calc(var(--reading-top) + 55px);inset-inline-end:0}.reading-article[data-astro-cid-fbbco62y]{min-width:0;padding-block-start:clamp(78px,6.55vw,94px)}.reading-heading[data-astro-cid-fbbco62y]{margin-block-end:30px}.reading-heading[data-astro-cid-fbbco62y] h1[data-astro-cid-fbbco62y]{color:var(--color-ink);overflow-wrap:anywhere;margin:0;font-size:18px;font-weight:500;line-height:1.45}.reading-description[data-astro-cid-fbbco62y]{color:var(--color-muted);overflow-wrap:anywhere;margin:0;line-height:1.75}.reading-heading[data-astro-cid-fbbco62y] .reading-description[data-astro-cid-fbbco62y]{margin-block-start:10px}.prose[data-astro-cid-fbbco62y] :is(h1,h2,h3)[id]{scroll-margin-top:24px}.prose-body[data-astro-cid-fbbco62y]>:first-child{margin-block-start:0}.reading-end[data-astro-cid-fbbco62y]{border-top:var(--line-hairline);margin-block-start:48px;padding-block-start:7px}.prose[data-astro-cid-fbbco62y] .code-copy-status{min-inline-size:0;color:var(--color-body);font:400 var(--text-meta)/1.5 var(--font-sans);text-align:end;margin-inline:auto 6px}
-.article-nav[data-astro-cid-gjmmonms]{margin-bottom:8px}.article-nav-link[data-astro-cid-gjmmonms]{min-height:44px;color:var(--color-ink);font-size:var(--text-subheading);grid-template-columns:3em minmax(0,1fr) 1em;align-items:baseline;gap:12px;padding-block:12px;line-height:1.6;text-decoration:none;display:grid}.article-nav-link[data-astro-cid-gjmmonms]+.article-nav-link[data-astro-cid-gjmmonms]{border-top:var(--line-hairline)}.article-nav-label[data-astro-cid-gjmmonms]{color:var(--color-muted);font-size:var(--text-meta);white-space:nowrap}.article-nav-title[data-astro-cid-gjmmonms]{overflow-wrap:anywhere}.article-nav-arrow[data-astro-cid-gjmmonms]{color:var(--color-muted);text-align:right}.article-nav-link[data-astro-cid-gjmmonms]:is(:hover,:focus-visible) .article-nav-arrow[data-astro-cid-gjmmonms]{color:var(--color-primary-text)}
-</style></head><body><main class="main-full"><div class="prose-layout reading-layout" data-astro-cid-fbbco62y><header class="reading-toolbar" data-astro-cid-fbbco62y><a href="/writing/" class="reading-action" aria-label="返回写作" title="返回写作" data-site-search-fallback data-astro-cid-fbbco62y><span class="reading-action__mark" aria-hidden="true" data-astro-cid-fbbco62y><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-astro-cid-fbbco62y><path d="m8.75 5.25-4.5 4.5 4.5 4.5M4.75 9.75h6.5a4.5 4.5 0 0 1 4.5 4.5" data-astro-cid-fbbco62y></path></svg></span></a><button type="button" class="reading-action" title="复制永久链接" aria-label="复制永久链接" data-copy-permalink hidden data-astro-cid-fbbco62y><span class="reading-action__mark" data-permalink-icon aria-hidden="true" data-astro-cid-fbbco62y></span></button><p class="reading-copy-status sr-only" role="status" data-permalink-status data-astro-cid-fbbco62y></p></header><article class="reading-article" data-astro-cid-fbbco62y><header class="reading-heading" data-astro-cid-fbbco62y><h1 data-astro-cid-fbbco62y>No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业</h1></header><div class="prose prose-body" data-astro-cid-fbbco62y><p>过去几个月，我注意到一个很有趣的趋势：我身边的人——不管是大厂出来创业的朋友，还是在做企业 AI 解决方案的同行——都不约而同地在做同一件事。</p>
-<p><strong>他们驻场到客户那里，从零理解一个陌生行业的业务，然后从底层用 AI 把流程重构一遍。</strong></p>
-<p>这不是咨询。咨询出 PPT，他们出能跑的系统。</p>
-<p>直到我看到一篇关于 Forward Deployed Engineer（FDE）的分析，才明白这群人有一个统一的岗位名字。Palantir 在 2000 年代中期首创了这个角色，当时定义很直接：工程师不在总部写内部代码，而是驻场到客户现场解决问题。</p>
-<p>到了 2025-2026 年，FDE 成了硅谷最稀缺的岗位之一。Anthropic 设立了 Applied AI 团队，其 FDE 直接嵌入企业客户的业务中构建 MCP 服务器和 Agent。OpenAI 的 Applied Engineering 团队同理。Forbes 在 2025 年底干脆预测：<strong>“FDE 将成为未来十年最有影响力的科技职业之一。”</strong></p>
-<p>我把这个方向做了一次系统性梳理，以下是我认为最值得分享的内容。</p>
-<h2 id="1-fde-的本质不是驻场工程师">1. FDE 的本质：不是驻场工程师</h2>
-<p>最容易被误解的是名字里的 “Deployed”——很多人觉得 FDE 就是“驻场程序员”、是“写代码的售前”、或者是“高级实施工程师”。但这些理解都偏了。</p>
-<p>FDE 的核心理念只有一句话：</p>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BXNkLVlH.css"><style>.article-nav[data-astro-cid-spq2esju]{gap:calc(var(--spacing) * 6);border-block-start:var(--line-divider);grid-template-columns:repeat(2,minmax(0,1fr));margin-block-start:calc(var(--spacing) * 16);padding-block-start:calc(var(--spacing) * 12);display:grid}.article-nav-link[data-astro-cid-spq2esju]{align-content:start;gap:calc(var(--spacing) / 2);inline-size:100%;max-inline-size:calc(var(--spacing) * 40);color:var(--color-gray-1100);grid-area:1/1;font-size:.9375rem;font-weight:500;text-decoration:none;display:grid}.article-nav-link[data-astro-cid-spq2esju][data-direction=next]{text-align:end;grid-column:2;justify-self:end;justify-items:end}.article-nav-label[data-astro-cid-spq2esju]{align-items:center;gap:var(--spacing);color:var(--color-gray-900);transition:color var(--dur-fast) ease-out;display:inline-flex}.article-nav-label[data-astro-cid-spq2esju] svg[data-astro-cid-spq2esju]{inline-size:calc(var(--spacing) * 4);block-size:calc(var(--spacing) * 4)}.article-nav-title[data-astro-cid-spq2esju]{overflow-wrap:anywhere}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible){color:var(--color-gray-1200)}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible) .article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}@media (width>=40rem){.article-nav-link[data-astro-cid-spq2esju]{max-inline-size:calc(var(--spacing) * 80)}}@media (prefers-contrast:more){.article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}}.article-toc[data-astro-cid-rtwlboiq]{border-block-end:var(--line-divider);margin-block-end:20px}.article-toc[data-astro-cid-rtwlboiq] summary[data-astro-cid-rtwlboiq]{width:fit-content;min-block-size:var(--nav-h);color:var(--color-muted);font-size:var(--text-small);cursor:pointer;align-content:center}.toc-list[data-astro-cid-rtwlboiq]{margin:0;padding:0 0 8px;list-style:none}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{min-height:44px;color:var(--color-body);font-size:var(--text-small);overflow-wrap:anywhere;border-inline-start:2px solid #0000;align-items:center;padding:8px 12px;line-height:1.5;text-decoration:none;display:flex}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]:is(:hover,:focus-visible,[aria-current=location]){color:var(--color-primary-text)}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq][aria-current=location]{border-inline-start-color:currentColor}.toc-subsection[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{padding-inline-start:24px}
+</style><link rel="stylesheet" href="/_astro/ProseLayout.DLFs1dY6.css"></head><body><div class="shell main-full" data-astro-cid-fbbco62y><header class="reading-toolbar" data-astro-cid-fbbco62y><a href="/writing/" class="icon-button interactive pressable" aria-label="返回写作" data-tooltip="返回写作" data-site-search-fallback data-astro-cid-fbbco62y><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-fbbco62y><path d="m10.5 6.3-5.4 5.4 5.4 5.4m-5.4-5.4h7.8a5.4 5.4 0 0 1 5.4 5.4" data-astro-cid-fbbco62y></path></svg></a><button type="button" class="icon-button interactive pressable" aria-label="复制永久链接" data-tooltip="复制永久链接" data-copy-permalink hidden data-astro-cid-fbbco62y><span class="copy-mark" data-permalink-icon aria-hidden="true" data-astro-cid-fbbco62y></span></button><p class="reading-copy-status sr-only" role="status" aria-live="polite" data-permalink-status data-astro-cid-fbbco62y></p></header><main class="reading-main article-body" data-astro-cid-fbbco62y><header class="article-header" data-astro-cid-fbbco62y><h1 class="article-title" data-astro-cid-fbbco62y>No. 19: FDE 岗位全解析——AI 落地时代最有影响力的职业</h1><p class="article-dates" data-astro-cid-fbbco62y><span data-astro-cid-fbbco62y>发布 <time datetime="2026-07-13" data-astro-cid-fbbco62y>2026.07.13</time></span></p></header><details class="article-toc" data-astro-cid-rtwlboiq><summary class="interactive" data-astro-cid-rtwlboiq>文章目录</summary><nav aria-label="文章目录" data-astro-cid-rtwlboiq><ul class="toc-list" role="list" data-astro-cid-rtwlboiq><li data-astro-cid-rtwlboiq><a href="#fde-%E7%9A%84%E6%9C%AC%E8%B4%A8%E4%B8%8D%E6%98%AF%E9%A9%BB%E5%9C%BA%E7%A8%8B%E5%BA%8F%E5%91%98" data-astro-cid-rtwlboiq>FDE 的本质，不是“驻场程序员”</a></li><li data-astro-cid-rtwlboiq><a href="#%E4%BA%94%E6%AD%A5%E8%B5%B0%E5%AE%8C%E4%B8%80%E4%B8%AA%E9%A1%B9%E7%9B%AEfde-%E7%9A%84%E6%A0%87%E5%87%86%E6%B5%81%E7%A8%8B" data-astro-cid-rtwlboiq>五步走完一个项目：FDE 的标准流程</a></li><li data-astro-cid-rtwlboiq><a href="#%E8%83%BD%E5%8A%9B%E4%B8%89%E5%8F%A0%E5%B1%82%E9%97%A8%E6%A7%9B%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E9%AB%98" data-astro-cid-rtwlboiq>能力三叠层：门槛为什么这么高</a></li><li data-astro-cid-rtwlboiq><a href="#%E6%88%90%E9%95%BF%E8%B7%AF%E5%BE%84%E8%96%AA%E9%85%AC%E5%92%8C%E5%B8%B8%E8%A7%81%E5%9D%91" data-astro-cid-rtwlboiq>成长路径、薪酬和常见坑</a></li><li data-astro-cid-rtwlboiq><a href="#%E8%B0%81%E5%80%BC%E5%BE%97%E5%85%B3%E6%B3%A8%E8%BF%99%E4%B8%AA%E6%96%B9%E5%90%91" data-astro-cid-rtwlboiq>谁值得关注这个方向</a></li></ul></nav></details><div class="prose prose-body" data-astro-cid-fbbco62y><p>过去几个月，我发现身边好些人——不管是大厂出来创业的朋友，还是做企业 AI 方案的同行——其实都在干同一件事：直接驻场到客户那边，从零摸透一个陌生行业的业务，再用 AI 从底层把流程重做一遍。</p>
+<p>这跟传统咨询不一样。咨询交 PPT，他们交能跑的系统。</p>
+<p>后来看到一篇讲 Forward Deployed Engineer（FDE）的文章，我才对上号，原来这类角色早就有名字了。Palantir 在 2000 年代中期首创了这个岗位，定义很直白：工程师不待在总部写通用代码，直接进客户现场解决真问题。</p>
+<p>到了 2025-2026 年，FDE 突然成了硅谷最抢手的角色之一。Anthropic 建了 Applied AI 团队，派 FDE 钻进企业客户业务里搭 MCP 服务器和 Agent；OpenAI 的 Applied Engineering 团队也在干类似的事。Forbes 在 2025 年底直接下判断：“FDE 将成为未来十年最有影响力的科技职业之一。”</p>
+<p>我花了一个月把这套方向系统捋了一遍，下面挑我觉得最干货的部分记下来。</p>
+<h2 id="fde-的本质不是驻场程序员">FDE 的本质，不是“驻场程序员”</h2>
+<p>最容易让人望文生义的是名字里的“Deployed”。很多人第一反应是外包驻场、会写代码的售前，或者高级实施工程师，其实都看窄了。</p>
+<p>FDE 的核心思路用一句话就能概括：</p>
 <blockquote>
 <p><strong>不是围绕旧流程加一个 AI，而是找到本质问题、拆解业务系统、AI 原生重构。</strong></p>
 </blockquote>
-<p>这意味着三件事：</p>
-<p>第一，FDE 不是“客户要什么就给什么”。他追问客户真正需要什么——用结构化访谈、“五问法”穿透表层需求，直到能用一句话定义问题：<strong>“在 [约束条件] 下，帮助 [谁] 解决 [什么问题]，达成 [什么结果]。”</strong> 客户说“我要一个 AI 客服”，FDE 会问“你的客户当前在哪一步最痛苦”。</p>
-<p>第二，FDE 不是“自动化现有流程”。他重新设计流程。标志性的技能是画出业务数据流图，标注每一个决策点、等待时间、人工搬运节点，然后找出哪些环节可以被 NLP/推理/自动化替代。这个比例通常在 20-40%。</p>
-<p>第三，FDE 不是“写好代码就走”。他要确保系统在客户的真实环境中真正运转——对接 SSO、部署到内网环境、写运维手册、教会客户团队独立运维，最后逐步退出。</p>
-<p><strong>一个 FDE 在同一个项目里要切换三种人格：问题阶段像行业分析师，交付阶段像全栈工程师，交接阶段像培训师。</strong></p>
-<h2 id="2-五步闭环fde-的标准作业流程">2. 五步闭环：FDE 的标准作业流程</h2>
-<p>我花了一些时间才理解 FDE 为什么值那个价，直到我看到这个五步模型：</p>
+<p>落到干活上，主要有三层意思。</p>
+<p>第一，不是客户要什么就给什么。客户张口说“我要一个 AI 客服”，FDE 会拿结构化访谈和“五问法”往里刨，问清楚“你的客户现在卡在哪一步最难受”，直到能把问题钉死成一句话：“在 [约束条件] 下，帮助 [谁] 解决 [什么问题]，达成 [什么结果]。”</p>
+<p>第二，不是把现有流程简单自动化，而是重新设计流程。FDE 一个标志性动作是画业务数据流图，把每个决策点、等待时间和人工搬运节点标出来，再看哪些环节适合交给 NLP、推理或自动化接管——这个比例通常在 20-40%。</p>
+<p>第三，不是写完代码拍屁股走人。系统得在客户真实环境里跑起来：接 SSO、进内网部署、补运维手册、教会客户团队自己维护，最后再慢慢撤场。一个项目跑下来，FDE 前期像行业分析师，交付时像全栈工程师，收尾时像培训师。</p>
+<h2 id="五步走完一个项目fde-的标准流程">五步走完一个项目：FDE 的标准流程</h2>
+<p>我一开始也不太明白 FDE 凭什么拿那么高的薪酬，直到看到这套五步模型：</p>
 <table>
 <thead>
 <tr>
@@ -83,52 +113,50 @@
 </tr>
 </tbody>
 </table>
-<p>最打动我的一点是第五步——<strong>做 FDE 的目标是让自己变得不需要。</strong> 交付不是终点，让客户的团队能够独立跑起来才是。这意味着 FDE 要把自己“解雇”掉。</p>
-<p>五步中任何一步没走完都不能算成功。原型好但上不了线？白做。系统上线了但交接不了？变成运维噩梦。</p>
-<h2 id="3-fde-的能力三叠层为什么这个岗位门槛极高">3. FDE 的能力三叠层：为什么这个岗位门槛极高</h2>
-<p>FDE 需要的能力分成三层，缺一不可：</p>
-<p><strong>硬技能层（能做出东西）</strong>：</p>
+<p>最戳我的是第五步：干 FDE 的终极目标，是让自己变得不再被需要。上线不算完，得让客户团队自己接得住、跑得稳，等于亲手把自己“解雇”掉。而且这五步缺一步都不算成——原型酷炫但上不了线是白忙活，上线了但交接不出去就会变成无底洞式的运维噩梦。</p>
+<h2 id="能力三叠层门槛为什么这么高">能力三叠层：门槛为什么这么高</h2>
+<p>FDE 挑人，是因为它同时卡三层能力，少一层都容易在现场翻车。</p>
+<p><strong>硬技能层（能把东西做出来）</strong>：</p>
 <ul>
-<li>全栈工程——3-5 天能交付一个带数据库+API+前端的可用系统</li>
-<li>数据工程——能处理 GB 级脏数据，设计幂等的数据管道</li>
-<li>AI 系统设计——懂 RAG、tool use、multi-agent 架构，而不是“无脑上大模型”</li>
-<li>系统集成——对接 SSO、ERP、内网部署</li>
-<li>快速领域建模——2-4 周理解一个陌生行业，能与行业专家对话</li>
+<li>全栈工程：3-5 天能交出一个带数据库 + API + 前端的可用系统</li>
+<li>数据工程：能啃 GB 级脏数据，设计幂等的数据管道</li>
+<li>AI 系统设计：懂 RAG、tool use、multi-agent 架构，不会什么问题都无脑套大模型</li>
+<li>系统集成：搞得定 SSO、ERP 和内网部署</li>
+<li>快速领域建模：2-4 周摸清一个陌生行业，能跟行业老手顺畅对话</li>
 </ul>
-<p><strong>软技能层（能推进项目）</strong>：</p>
+<p><strong>软技能层（能把项目推下去）</strong>：</p>
 <ul>
-<li>结构化访谈——一小时对话能产出 5-10 条待验证假设</li>
-<li>演示与说服——30 分钟让非技术业务方复述方案核心并主动推进</li>
-<li>项目端到端推进——模糊范围、变动需求下按承诺交付率 &gt; 80%</li>
-<li>冲突与压力管理——明确表达“不”，在分歧中找到双方接受的方案</li>
-<li>商业敏感度——能预估方案带来的年化经济价值</li>
+<li>结构化访谈：聊一小时就能理出 5-10 条待验证假设</li>
+<li>演示与说服：30 分钟内让非技术业务方听懂核心方案并愿意往前推</li>
+<li>复杂项目推进：在需求模糊、范围常变的情况下，按承诺交付率保持在 80% 以上</li>
+<li>冲突与压力管理：敢明确说“不”，在分歧里找双方都能接受的解法</li>
+<li>商业敏感度：能估算方案落地后的年化经济价值</li>
 </ul>
-<p><strong>工具技能层（用得转工具）</strong>：SQL、Docker、K8s、AI 开发框架、Excalidraw、Grafana——工具在快速迭代，所以更看重选型判断力而非操作熟练度。</p>
-<p>FDE 面试很少问“某某 API 怎么用”，而是问“为什么选 LangGraph 不选 CrewAI”。</p>
-<p>有一个很关键的能力映射关系：<strong>硬技能是入场券，软技能决定天花板。</strong></p>
-<p>全栈和 AI 能力决定你能不能做出东西，但访谈能力、演示能力和商业敏感度决定你做出来的东西是不是真的被用了。多数工程师转 FDE 失败，是因为跳过了“先学问出真问题”这一步。</p>
-<h2 id="4-fde-的成长路径与薪酬">4. FDE 的成长路径与薪酬</h2>
-<p>FDE 通常分三级，每级 2-3 年：</p>
-<p><strong>初级 FDE（0-2 年）</strong>：在指导下完成指定模块——写 MCP Server、配置数据管道、调试 Agent。典型年薪 $170K-$220K。</p>
-<p><strong>中级 FDE（2-5 年）</strong>：独立从问题识别做到系统交付，可以带 1-2 人。能设计 multi-agent 架构、评估 AI 方案效果、管理 4-6 周项目。典型年薪 $220K-$350K。</p>
-<p><strong>高级 FDE / Tech Lead（5+ 年）</strong>：能定义做什么，带 3-5 人多学科团队，沉淀可复用的解决方案框架。与客户 CTO/CIO 对齐战略，参与合同谈判。典型年薪 $350K-$500K+。</p>
-<p>对应到国内，中资企业同类岗位折合约 ¥300K-¥800K，但市场在快速升温。</p>
-<p>晋升中常见的陷阱也很有意思：</p>
+<p><strong>工具技能层（手头家伙用得顺）</strong>：SQL、Docker、K8s、各类 AI 开发框架、Excalidraw、Grafana。工具换代太快，比起背操作，更看重选型判断——FDE 面试很少考“某个 API 怎么调”，更爱问“这里为什么选 LangGraph 不选 CrewAI”。</p>
+<p>说白了，硬技能是入场券，软技能决定你能走多高。写代码和搭 AI 决定你能不能做出东西，但访谈、说服和商业判断决定你做出来的东西有没有人真用。很多工程师转 FDE 碰壁，往往是跳过“先问出真问题”，上来就埋头写代码。</p>
+<h2 id="成长路径薪酬和常见坑">成长路径、薪酬和常见坑</h2>
+<p>FDE 一般分三级，每级大概走 2-3 年：</p>
 <ul>
-<li><strong>只做工程，不参与客户访谈</strong> → 永远做不出真正有用的东西</li>
-<li><strong>只做咨询，方案漂亮但不写代码</strong> → 停留在 “PPT 工程师”</li>
-<li><strong>原型做一大堆，没有一个上线</strong> → 没有完整交付闭环</li>
-<li><strong>在一个行业做太久</strong> → 跳不出“驻场运维”标签</li>
-<li><strong>害怕与业务方对话</strong> → 永远停留在初级</li>
+<li><strong>初级 FDE（0-2 年）</strong>：在带领下完成明确模块，比如写 MCP Server、搭数据管道、调 Agent。美国典型年薪 $170K-$220K。</li>
+<li><strong>中级 FDE（2-5 年）</strong>：能独立从找问题一路做到上线交付，带 1-2 人，负责 multi-agent 架构、效果评估和 4-6 周周期的项目。典型年薪 $220K-$350K。</li>
+<li><strong>高级 FDE / Tech Lead（5+ 年）</strong>：能拍板“做什么”，带 3-5 人多学科小队，把单次项目沉淀成可复用方案，跟客户 CTO/CIO 对齐方向甚至参与谈单。典型年薪 $350K-$500K+。</li>
 </ul>
-<h2 id="5-谁该关注这个方向">5. 谁该关注这个方向</h2>
-<p>基于我的理解，这三类人最适合关注 FDE：</p>
-<p><strong>有 2-5 年工程/产品经验，想转向 AI 应用的</strong>——FDE 是当前 AI 落地岗位中门槛最高、天花板也最高的方向之一。</p>
-<p><strong>创业者或 CTO</strong>——FDE 的方法论可以帮你避开“给旧流程加 AI”的陷阱。先问本质问题再开工，比什么都重要。</p>
-<p><strong>正在为企业做 AI 方案的技术顾问</strong>——“驻场 + 拆解”框架能显著提升交付成功率，而不是停留在“演示效果好但上线就崩”。</p>
-<p>如果你和我一样暂时不打算换赛道，FDE 的方法论也值得了解。它本质上是一套如何把“有用但模糊的技术”落地到“真实的业务”中的思考框架——不管你的角色是什么，这套框架都适用。</p>
-<hr>
-<p>Palantir 对自己的 FDSE 有一个经典描述：<strong>“这个角色类似于初创公司 CTO——在小型团队中端到端地执行高风险的交付任务。”</strong></p>
-<p>我在整理完这些内容后最大的体感是：AI 产品经理和 FDE 之间的边界正在模糊。当一个 PM 开始驻场、画数据流图、写原型、推动交付、确保客户用起来——她就在做 FDE 的事情。反之，当一个 FDE 开始定义问题的优先级、评估商业价值、决定做什么——他也在做 PM 的事情。</p>
-<p>这可能才是 AI 时代最有意思的变化：<strong>角色边界在溶解，剩下的只有一件事——把技术变成价值。</strong></p>
-</div><footer class="reading-end" data-astro-cid-fbbco62y><nav class="article-nav" aria-label="文章导航" data-astro-cid-gjmmonms><a href="/writing/从hexo迁移到astro的心路历程/" class="article-nav-link" data-direction="prev" data-astro-cid-gjmmonms><span class="article-nav-label" data-astro-cid-gjmmonms>上一篇</span><span class="article-nav-title" data-astro-cid-gjmmonms>No. 17: 从 Hexo 到 Astro——一次被推着走的迁移</span><span class="article-nav-arrow" aria-hidden="true" data-astro-cid-gjmmonms>←</span></a><a href="/writing/claude-cream-温暖编辑设计系统搭建实录/" class="article-nav-link" data-direction="next" data-astro-cid-gjmmonms><span class="article-nav-label" data-astro-cid-gjmmonms>下一篇</span><span class="article-nav-title" data-astro-cid-gjmmonms>No. 18: 从零搭一套跨平台设计系统——Claude Cream 心路实录</span><span class="article-nav-arrow" aria-hidden="true" data-astro-cid-gjmmonms>→</span></a></nav></footer></article></div></main><footer class="site-footer"><div class="site-footer-inner"><div class="site-footer-details"><nav class="site-footer-social" aria-label="社交链接"><a href="https://x.com/Kakarrot_me" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-g5kwm3ld><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z" data-astro-cid-g5kwm3ld></path></svg></a><a href="https://github.com/kakarrot-dev" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-g5kwm3ld><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.69-1.335-1.69-1.09-.745.083-.729.083-.729 1.205.084 1.84 1.236 1.84 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" data-astro-cid-g5kwm3ld></path></svg></a><a href="https://www.instagram.com/kakarrot.me/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-g5kwm3ld><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" data-astro-cid-g5kwm3ld></path></svg></a><a href="https://www.xiaohongshu.com/user/profile/6409ec3f0000000029010738" aria-label="小红书" title="小红书" target="_blank" rel="noopener noreferrer"><span class="social-icon-mask" style="mask-image:url(/icons/xiaohongshu.svg);-webkit-mask-image:url(/icons/xiaohongshu.svg)" aria-hidden="true" data-astro-cid-g5kwm3ld></span></a><a href="mailto:i@kakarrot.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" data-astro-cid-g5kwm3ld><rect x="3" y="5" width="18" height="14" rx="1" data-astro-cid-g5kwm3ld></rect><path d="M3 7l9 7 9-7" data-astro-cid-g5kwm3ld></path></svg></a></nav><p class="site-footer-copy">2016–2026 Kakarrot · <a class="site-footer-project" href="https://github.com/kakarrot-dev/claude-cream" target="_blank" rel="noopener noreferrer" title="Claude Cream — 设计系统">Claude Cream</a></p></div><span class="site-footer-wordmark" aria-hidden="true">Kakarrot</span></div></footer><dialog class="site-search" id="site-search" aria-labelledby="site-search-title" data-astro-cid-7yy3665x><header class="site-search__header" data-astro-cid-7yy3665x><h2 class="sr-only" id="site-search-title" data-astro-cid-7yy3665x>站内搜索</h2><div class="site-search__field" data-astro-cid-7yy3665x><label class="sr-only" for="site-search-input" data-astro-cid-7yy3665x>搜索项目和文章</label><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" data-astro-cid-7yy3665x><circle cx="10.5" cy="10.5" r="5.75" data-astro-cid-7yy3665x></circle><path d="m15 15 4.25 4.25" stroke-linecap="round" data-astro-cid-7yy3665x></path></svg><input id="site-search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" placeholder="搜索标题、主题或章节" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-astro-cid-7yy3665x></div><form method="dialog" class="site-search__close-form" data-astro-cid-7yy3665x><button type="submit" class="site-search__close" aria-label="关闭搜索" data-astro-cid-7yy3665x><span aria-hidden="true" data-astro-cid-7yy3665x>×</span></button></form></header><div class="site-search__scroll" data-astro-cid-7yy3665x><p class="site-search__message" data-search-status role="status" data-astro-cid-7yy3665x></p><button type="button" class="site-search__retry" data-search-retry hidden data-astro-cid-7yy3665x>重试</button><div id="site-search-results" role="listbox" aria-label="搜索结果" hidden data-astro-cid-7yy3665x></div></div><footer class="site-search__keys" aria-hidden="true" data-astro-cid-7yy3665x><span data-astro-cid-7yy3665x><kbd data-astro-cid-7yy3665x>↑</kbd> <kbd data-astro-cid-7yy3665x>↓</kbd> 选择</span><span data-astro-cid-7yy3665x><kbd data-astro-cid-7yy3665x>↵</kbd> 打开</span><span data-astro-cid-7yy3665x><kbd data-astro-cid-7yy3665x>Esc</kbd> 关闭</span></footer></dialog><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.DuwvBLSs.js"></script></body></html><script type="module" src="/_astro/ProseLayout.astro_astro_type_script_index_0_lang.CKUWqIZh.js"></script>
+<p>放到国内，中资企业同类岗位大概折合 ¥300K-¥800K，需求也在快速往上涨。</p>
+<p>往上走的时候，有几个坑特别常见：</p>
+<ul>
+<li><strong>只写代码不聊客户</strong>：最后做出来的东西业务根本不用</li>
+<li><strong>只做咨询不动手写</strong>：停在“PPT 工程师”那一层</li>
+<li><strong>原型攒了一堆没一个上线</strong>：永远缺最后一口交付气</li>
+<li><strong>在一个行业耗太久</strong>：容易被贴死成“驻场运维”</li>
+<li><strong>怵着跟业务方对话</strong>：大概率会一直卡在初级</li>
+</ul>
+<h2 id="谁值得关注这个方向">谁值得关注这个方向</h2>
+<p>按我的理解，三类人最值得花时间看看 FDE：</p>
+<ul>
+<li><strong>有 2-5 年工程或产品背景、想往 AI 应用转的人</strong>：在当下的 AI 落地岗位里，这是门槛最高、天花板也够高的方向之一。</li>
+<li><strong>创业者或 CTO</strong>：就算不招 FDE，这套方法也能帮你躲开“在旧流程上硬糊一层 AI”的坑，先挖真问题再开工比什么都省钱。</li>
+<li><strong>给企业做 AI 方案的技术顾问</strong>：“驻场 + 拆数据流”这套打法能明显拉高上线率，少出那种演示很惊艳、一进生产就崩的事故。</li>
+</ul>
+<p>哪怕暂时不打算换赛道，FDE 这套思路也很值钱。Palantir 对自家 FDSE 有句挺准的形容：“这个角色类似于初创公司 CTO——在小型团队中端到端地执行高风险的交付任务。”</p>
+<p>我整理完这一个月资料，最大的感受是 AI 产品经理和 FDE 的边界正在变薄。当一个 PM 开始驻场、画数据流图、搓原型、盯交付直到客户用顺手，他干的就是 FDE 的活；反过来，当一个 FDE 开始排需求优先级、算商业账、定做什么不做什么，他也在干 PM 的活。说到底，头衔没那么重要，能把技术真变成业务结果的人最稀缺。</p>
+</div><nav class="article-nav" aria-label="相邻文章" data-astro-cid-spq2esju><a href="/writing/从hexo迁移到astro的心路历程/" class="article-nav-link interactive" rel="prev" data-direction="prev" data-astro-cid-spq2esju><span class="article-nav-label" data-astro-cid-spq2esju><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-spq2esju><path d="m12 5-7 7 7 7M5 12h14" data-astro-cid-spq2esju></path></svg>上一篇</span><span class="article-nav-title" data-astro-cid-spq2esju>No. 17: 从 Hexo 到 Astro——一次被推着走的迁移</span></a><a href="/writing/claude-cream-温暖编辑设计系统搭建实录/" class="article-nav-link interactive" rel="next" data-direction="next" data-astro-cid-spq2esju><span class="article-nav-label" data-astro-cid-spq2esju>下一篇<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-spq2esju><path d="m12 5 7 7-7 7M5 12h14" data-astro-cid-spq2esju></path></svg></span><span class="article-nav-title" data-astro-cid-spq2esju>No. 18: 从零搭一套跨平台设计系统——Claude Cream 心路实录</span></a></nav></main></div><dialog class="image-preview" aria-label="图片预览" data-astro-cid-2qahujgl><div class="image-preview-viewport" data-astro-cid-2qahujgl><button type="button" class="image-preview-size" aria-label="切换原图尺寸" aria-pressed="false" autofocus data-astro-cid-2qahujgl><img class="image-preview-image" alt="" data-astro-cid-2qahujgl></button></div></dialog><script type="module">var e=document.querySelector(`.image-preview`),t=e?.querySelector(`.image-preview-image`),n=e?.querySelector(`.image-preview-size`),r=e?.querySelector(`.image-preview-viewport`);e&&t&&n&&r&&typeof e.showModal==`function`&&(document.querySelectorAll(`.prose-body > img, .prose-body p > img:only-child, .prose-body figure > img`).forEach(n=>{if(n.closest(`a, button`))return;let r=document.createElement(`button`);r.type=`button`,r.className=`image-preview-trigger`,r.ariaLabel=n.alt?`放大图片：${n.alt}`:`放大图片`,r.setAttribute(`aria-haspopup`,`dialog`),n.before(r),r.append(n),r.addEventListener(`click`,()=>{t.alt=n.alt,t.src=n.src,r.focus({preventScroll:!0}),e.showModal()})}),n.addEventListener(`click`,e=>{if(n.ariaPressed===`true`){n.ariaPressed=`false`,r.scrollTo(0,0);return}let i=t.getBoundingClientRect(),a=e.detail?(e.clientX-i.left)/i.width:.5,o=e.detail?(e.clientY-i.top)/i.height:.5;n.ariaPressed=`true`,r.scrollTo(a*t.offsetWidth-r.clientWidth/2,o*t.offsetHeight-r.clientHeight/2)}),e.addEventListener(`click`,t=>{t.target===e&&e.close()}),e.addEventListener(`close`,()=>{n.ariaPressed=`false`,t.removeAttribute(`src`)}));</script><dialog class="site-search" id="site-search" aria-labelledby="site-search-title" data-astro-cid-bc2x4e7i><header class="site-search__header" data-astro-cid-bc2x4e7i><h2 class="sr-only" id="site-search-title" data-astro-cid-bc2x4e7i>站内搜索</h2><div class="site-search__field" data-astro-cid-bc2x4e7i><label class="sr-only" for="site-search-input" data-astro-cid-bc2x4e7i>搜索项目和文章</label><div class="site-search__input-scale" data-astro-cid-bc2x4e7i><input id="site-search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" aria-describedby="site-search-keys" placeholder="搜索标题、主题或章节" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-astro-cid-bc2x4e7i></div></div></header><form method="dialog" class="site-search__close-form" data-astro-cid-bc2x4e7i><button type="submit" class="site-search__close interactive pressable" aria-label="关闭搜索" data-astro-cid-bc2x4e7i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-bc2x4e7i><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" data-astro-cid-bc2x4e7i></path></svg></button></form><div class="site-search__summary" data-astro-cid-bc2x4e7i><p class="site-search__message" data-search-status role="status" data-astro-cid-bc2x4e7i></p><button type="button" class="site-search__action interactive" data-search-more aria-controls="site-search-results" hidden data-astro-cid-bc2x4e7i>查看全部结果</button></div><div class="site-search__scroll" data-astro-cid-bc2x4e7i><button type="button" class="site-search__action interactive" data-search-retry hidden data-astro-cid-bc2x4e7i>重试</button><button type="button" class="site-search__action interactive" data-search-clear hidden data-astro-cid-bc2x4e7i>清除关键词</button><div id="site-search-results" role="listbox" aria-label="搜索结果" hidden data-astro-cid-bc2x4e7i></div></div><footer class="site-search__keys" id="site-search-keys" data-astro-cid-bc2x4e7i><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↑</kbd><kbd data-astro-cid-bc2x4e7i>↓</kbd> 选择</span><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↵</kbd> 确认</span><span data-astro-cid-bc2x4e7i><kbd class="site-search__esc" data-astro-cid-bc2x4e7i>esc</kbd> 关闭</span></footer></dialog><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.vpCb8PMs.js"></script></body></html><script type="module" src="/_astro/ProseLayout.astro_astro_type_script_index_0_lang.Uez8a8dk.js"></script>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Inkforge Editorial Agent Logo">
+  <defs>
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf8f1"/>
+      <stop offset="100%" stop-color="#efeadb"/>
+    </linearGradient>
+    <linearGradient id="amberAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cf8d2a"/>
+      <stop offset="100%" stop-color="#a66712"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm paper rounded square canvas -->
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="url(#paperBg)" stroke="#29271d" stroke-width="10"/>
+
+  <!-- Subtle editorial inner frame -->
+  <rect x="46" y="46" width="420" height="420" rx="84" fill="none" stroke="#d8d2c3" stroke-width="3.5"/>
+
+  <!-- Subtle 4-corner editorial crop marks -->
+  <path d="M 88 106 H 112 M 100 94 V 118" stroke="#c9c2b0" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 400 106 H 424 M 412 94 V 118" stroke="#c9c2b0" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 88 406 H 112 M 100 394 V 418" stroke="#c9c2b0" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M 400 406 H 424 M 412 394 V 418" stroke="#c9c2b0" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Sculptural fountain nib (smooth Bezier shoulders, deep charcoal ink) -->
+  <path d="M 256 92
+           C 292 152, 344 206, 356 248
+           C 332 254, 322 274, 324 298
+           L 310 344
+           H 202
+           L 188 298
+           C 190 274, 180 254, 156 248
+           C 168 206, 220 152, 256 92
+           Z"
+        fill="#29271d"/>
+
+  <!-- Clean ink slit starting cleanly from top apex -->
+  <line x1="256" y1="88" x2="256" y2="236" stroke="#f5f3e9" stroke-width="9" stroke-linecap="butt"/>
+
+  <!-- Warm amber diamond breather hole (signature <= 15% accent) -->
+  <polygon points="256,216 280,248 256,280 232,248" fill="url(#amberAccent)"/>
+
+  <!-- Editorial collar bar + amber accent rule -->
+  <rect x="192" y="362" width="128" height="24" rx="8" fill="#29271d"/>
+  <rect x="216" y="400" width="80" height="12" rx="6" fill="url(#amberAccent)"/>
+</svg>

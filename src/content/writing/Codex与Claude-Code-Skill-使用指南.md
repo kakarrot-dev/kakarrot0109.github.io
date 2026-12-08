@@ -3,28 +3,26 @@ title: "No. 20: 把 Codex 和 Claude Code 武装起来——我日常使用的 2
 description: "我把日常使用的 26 个 Agent Skill、Plugin 和 CLI 分成八类，逐一说明用途、地址、Codex 与 Claude Code 安装方式，以及同类工具能否共存。"
 publishedAt: 2026-07-15
 tags:
-  - "AI Agent"
-  - "Codex"
-  - "Claude Code"
   - "Agent Skills"
+  - "Vibe Coding"
   - "效率工具"
 featured: false
 draft: false
 ---
 
-过去一段时间，我几乎每天都在 Codex 和 Claude Code 之间切换。
+这段时间，我几乎每天都在 Codex 和 Claude Code 之间切着用。
 
-写代码时，我希望 Agent 先理解问题、写计划、跑验证；做产品时，我又希望它能查资料、整理 Obsidian、写 PRD、画架构图、做演示。默认能力当然能完成不少工作，但真正决定使用体验的，往往是装在外面的那一层：**Skill、Plugin、CLI、MCP 和项目模板。**
+写代码时，我希望 Agent 先理清问题、定计划再跑验证；做产品时，又希望它能查资料、整理 Obsidian、写 PRD、画架构图或者出个演示。模型默认能力已经挺强，但真正决定用着顺不顺手的，往往是套在外面的那一层：Skill、Plugin、CLI、MCP 和项目模板。
 
-问题也从这里开始。GitHub 上的项目都说自己“开箱即用”，但有的只支持 Claude Code，有的通过 Agent Skills 标准兼容 Codex，有的根本不是 Skill，只是一个需要单独运行的应用。装得越多，重复命令、Hooks 冲突、规则打架也越常见。
+踩坑也是从这儿开始的。GitHub 上一堆项目都标榜“开箱即用”，装起来才发现有的只认 Claude Code，有的靠 Agent Skills 标准兼容 Codex，有的压根不是 Skill，是个要单跑的应用。装得一多，命令重名、Hooks 互相打架、规则互相覆盖就全冒出来了。
 
-我把自己日常使用和长期关注的清单重新核验了一遍，去掉一条重复项，最后留下 26 个项目。下面不做 Star 数排行榜，只回答四个实际问题：**它解决什么、去哪里找、Codex 和 Claude Code 怎么装、同类工具一起装会不会冲突。**
+所以我把自己日常在用和长期盯着看的清单重新核了一遍，删掉一条重复项，最后留了 26 个。这篇不排 Star 榜，只交代四个实际问题：干什么用、去哪找、Codex 和 Claude Code 怎么装、同类放一块会不会打架。
 
-> 本文信息核验于 2026 年 7 月 15 日。项目安装方式会变化，执行前仍应以官方 README 为准。文中的远程脚本命令都建议先打开脚本检查，再决定是否执行。
+> 本文信息核验于 2026 年 7 月 15 日。项目安装方式随时可能变，动手前还是以官方 README 为准；文里的远程安装脚本也建议先打开看看内容再跑。
 
-## 1. Skill 不是装得越多越好
+## Skill 不是装得越多越好
 
-我现在把 Agent 的扩展能力分成五种。分清类型，比记住命令更重要。
+我现在把 Agent 的扩展分成五类。动手装之前先分清它属于哪一类，比背安装命令有用得多：
 
 | 类型 | 本质 | 常见安装位置 | 主要风险 |
 | --- | --- | --- | --- |
@@ -34,20 +32,18 @@ draft: false
 | MCP | 给 Agent 暴露外部工具的协议服务 | 平台配置文件 | 服务名、端口和凭证冲突 |
 | Template / App | 一个完整项目或独立工作台 | 单独仓库、桌面应用 | 不应当作全局 Skill 安装 |
 
-所以，“同类安装多个是否冲突”不能只回答能或不能。我采用四个判断：
+所以问“同类装多个会不会冲突”，没法简单答能或不能。我平时按四档来判：
 
-按实际任务，我把清单分成八类：开发工作流、输出控制、代码理解、联网研究、Office 文档、页面与视觉、知识管理、产品与 Skill 创作。为了保持这套博客原有的阅读节奏，后文再合并到四个场景章节中介绍。
+- **无冲突**：各自管各自的边界，放心一起装。
+- **功能重叠**：干的活差不多，不会互相搞坏，用的时候挑一个就行。
+- **规则冲突**：都在教 Agent 怎么规划、怎么写、什么时候停，放一块模型容易左右互搏。
+- **技术冲突**：重复注册 Skill、Hooks、MCP、命令或 statusline，直接跑两次或者把配置覆盖掉。
 
-- **无冲突**：能力边界不同，可以同时存在。
-- **功能重叠**：都能做相似的事，但不会互相破坏，按任务选择即可。
-- **规则冲突**：都在规定 Agent 应该如何计划、写作或停止，模型可能收到相反指令。
-- **技术冲突**：会重复注册 Skill、Hooks、MCP、命令或 statusline，直接出现两次执行或配置覆盖。
-
-先用一张表看完 26 项，再决定是否继续往下读：
+按实际用途，这 26 项本来分属八类（开发工作流、输出控制、代码理解、联网研究、Office 文档、页面与视觉、知识管理、产品与 Skill 创作），下面我合并成四个使用场景来聊。先用一张总表扫一遍，挑你关心的往下看就行：
 
 | 项目 | 类型 | 主要用途 | 平台 | 共存结论 |
 | --- | --- | --- | --- | --- |
-| Superpowers | Plugin / Skills | 稳定开发闭环 | 双端原生 | 主工作流三选一 |
+| Superpowers | Plugin / Skills | 稳定开发流程 | 双端原生 | 主工作流三选一 |
 | Caveman | 风格 Skill | 压缩 Agent 表达 | 双端 | 避免覆盖强制汇报格式 |
 | Planning with Files | Skill + Hooks | 长任务跨会话 | 双端原生 | 不重复安装 Hooks |
 | ECC | Agent 框架 | 全套工程能力 | 双端原生 | 安装路径只选一种 |
@@ -74,7 +70,7 @@ draft: false
 | Anthropic Skills | 官方集合 | 文档与示例能力 | 双端 | 用 `--skill` 按需安装 |
 | Skill Creator | 官方 Skill | 创建和评估 Skill | 双端 | 同一项目只用一个生成流程 |
 
-## 2. 让开发过程更稳定
+## 让开发过程更稳定
 
 ### 1. Superpowers：把“先想清楚再动手”变成默认流程
 
@@ -99,7 +95,7 @@ Claude Code 可以直接安装官方插件：
 
 Codex App 在 Plugins 侧栏的 Coding 分类中安装；Codex CLI 可以输入 `/plugins`，搜索 Superpowers 后安装。使用时通常不需要背命令，直接描述“先梳理需求，再实现并验证”，它会根据任务触发对应 Skill。
 
-**冲突判断：规则冲突。** Superpowers、ECC 和 Planning with Files 都能接管计划与执行流程。它们可以同时装，但不要同时把三套规则设成强制主流程。我通常让 Superpowers 负责软件开发闭环，其他框架只按需调用。
+**冲突判断：规则冲突。** Superpowers、ECC 和 Planning with Files 都能接管计划和执行流程。一起装不会报错，但别把三套都设成强制主流程。我平时只让 Superpowers 管软件开发主线，另外两套按需叫出来用。
 
 ### 2. Caveman：让 Agent 少说套话，保留结论
 
@@ -260,7 +256,7 @@ codegraph init
 
 **冲突判断：功能重叠。** 与 Understand Anything 共存不会直接报错，但两套索引会占用磁盘和维护时间。代码库很大、需要持续语义检索时选 CodeGraph；想快速获得结构化全景时选 Understand Anything。
 
-## 3. 给 Agent 接上互联网
+## 给 Agent 接上互联网
 
 ### 8. Agent Reach：让一个入口覆盖多个内容平台
 
@@ -346,7 +342,7 @@ opencli hackernews top --limit 5
 
 **冲突判断：无冲突。** 它与 Agent Reach 是上下层关系：OpenCLI 提供具体平台能力，Agent Reach 负责发现和路由。真正需要注意的是浏览器登录态和权限，不要让 Agent 在未确认时执行写操作。
 
-## 4. 把想法变成页面、图片和演示
+## 把想法变成页面、图片和演示
 
 ### 11. PPT Master：生成真正可编辑的 PowerPoint
 
@@ -601,7 +597,7 @@ npx skills use tt-a1i/archify@archify --agent claude-code
 
 **冲突判断：无冲突。** 它与其他设计 Skill 只有表面重叠。Archify 负责技术关系，Frontend Design 负责页面审美，边界明确时可以组合。
 
-## 5. 管理文档、知识和产品工作
+## 管理文档、知识和产品工作
 
 ### 21. Obsidian Skills：先让 Agent 正确读写 Obsidian 文件
 
@@ -765,13 +761,12 @@ npx skills add anthropics/skills -g --skill skill-creator -a codex
 
 **冲突判断：规则冲突。** 与其他 Skill 生成器同时存在不会直接报错，但可能采用不同目录、Frontmatter 和评估方法。创建同一个 Skill 时只选一个主工作流，再分别用两端标准审查兼容性。
 
-## 6. Codex 与 Claude Code 怎么安装
+## Codex 与 Claude Code 怎么装不踩坑
 
-看完 26 项，真正需要记住的安装原则只有五条。
+26 个项目看下来，真正要记牢的安装规矩就五条：
 
-**第一，先确认它到底是什么。** Template 要新建项目，App 要单独运行，CLI 要安装二进制，MCP 要写配置，只有 Skill 才应该进入 Skills 目录。把所有 GitHub 仓库都复制到 `~/.codex/skills`，结果通常是一堆无法加载的文件。
-
-**第二，优先使用项目明确支持的平台入口。** Claude Code 有成熟的 Plugin Marketplace；Codex 同样在逐步提供插件能力，但很多项目仍通过 `npx skills`、`.agents/skills`、`.codex/skills` 或 MCP 接入。所谓“兼容”不一定意味着所有 Slash Command、Hooks 和 UI 都完全一致。
+1. **先分清它到底是什么**。Template 要新建项目，App 得单独跑，CLI 装二进制，MCP 写配置，只有 Skill 才进 Skills 目录。把 GitHub 仓库一股脑拷进 `~/.codex/skills`，最后只会攒出一堆根本加载不出来的废文件。
+2. **优先走项目明说支持的平台入口**。Claude Code 的 Plugin Marketplace 已经很成熟；Codex 也在补插件生态，但眼下不少项目还是走 `npx skills`、`.agents/skills`、`.codex/skills` 或 MCP。标着“兼容”不代表 Slash Command、Hooks 和 UI 全都一模一样。
 
 | 安装方式 | Codex | Claude Code | 适合场景 |
 | --- | --- | --- | --- |
@@ -781,21 +776,19 @@ npx skills add anthropics/skills -g --skill skill-creator -a codex
 | 全局 Skill | `~/.codex/skills` | `~/.claude/skills` | 几乎每个项目都需要 |
 | MCP 安装 | `codex mcp` 或配置文件 | `claude mcp` 或配置文件 | 本地 App、外部服务和工具调用 |
 
-**第三，同一个项目只选一种安装通道。** Plugin、`npx skills` 和手动复制不是三道都要做的步骤，而是三个替代入口。Last 30 Days 和 ECC 都明确记录过重复安装问题。
-
-**第四，默认先装项目级。** 一个 Obsidian Skill 没必要出现在前端仓库，一个 PM Skill 也没必要在每次修 Bug 时触发。只有确认跨项目高频使用后，再移动到全局目录。
-
-**第五，远程脚本先看再跑。** 最短的命令不一定是最安全的命令。遇到下面这种安装方式：
+3. **同一个项目只选一条安装通道**。Plugin、`npx skills` 和手动复制是三选一，不是串着做三遍。Last 30 Days 和 ECC 都踩过重复安装的坑。
+4. **默认先装在项目级**。写前端时没必要加载 Obsidian Skill，修 Bug 时也没必要挂着 PM Skill。真确认每个项目都在高频用，再挪去全局目录。
+5. **远程脚本先看再跑**。命令最短不代表最省心，遇到下面这种写法：
 
 ```bash
 curl <远程地址> | bash
 ```
 
-至少先打开脚本地址，确认它会下载什么、修改哪些目录、是否写入全局配置。能用 npm、Homebrew 或 Release 二进制时，我通常优先选择可查看版本和卸载路径的方式。
+至少先点开看看脚本会下什么、改哪些目录、动不动全局配置。有 npm、Homebrew 或 Release 二进制的时候，我一般优先选能看版本号、也好卸载的方式。
 
-## 7. 同类 Skill 安装多个会不会冲突
+## 同类 Skill 装多个会不会打架
 
-最后给出我实际采用的判断表。重点不是“能否同时存在”，而是**是否应该同时激活**。
+下面这张表是我自己平时对照用的。重点不是“能不能同时躺在硬盘里”，而是“该不该同时激活”：
 
 | 组合 | 冲突级别 | 影响 | 建议 |
 | --- | --- | --- | --- |
@@ -816,12 +809,8 @@ curl <远程地址> | bash
 | PM Skills + Product Manager Skills | 功能重叠 | 同名框架、触发重复、上下文增加 | 选一个主库，另一个补缺 |
 | Anthropic Skills 全量包 + 专用 Skill | 功能重叠 | 文档、前端、Skill 创建能力重复 | 使用 `--skill` 按需安装 |
 
-我以前也会把 Skill 数量当成能力数量。装了 30 个，好像 Agent 就有 30 种新本事。真正用久了才发现，**能力不是相加关系，而是路由关系。** 同一句“帮我做个产品方案”，如果五个 Skill 都觉得自己应该介入，模型拿到的不是五倍专业，而是五套优先级。
+以前我也把 Skill 数量当成战斗力，觉得装 30 个，Agent 就多了 30 样本事。用久了才发现，Skill 不是越多越强，更像是路由表——同一句“帮我做个产品方案”，如果五个 Skill 同时抢着举手，模型拿到的不是五倍专业，而是五套互相拧巴的优先级。
 
-现在我的做法是：每一类任务只有一个主 Skill，其他工具必须有明确边界。开发流程由一套框架负责；联网研究区分通用检索和 30 天时效研究；演示按 PPTX 与 HTML 分流；Obsidian 区分文件能力和知识管理方法；产品管理只保留一个主库。
+现在我给自己的规矩很简单：每一类活只留一个主 Skill，其余工具各守各的边界。开发流程定一套主框架，联网研究分通用检索和 30 天时效，演示按 PPTX 和 HTML 分流，Obsidian 分清文件读写和知识库方法，产品管理只留一个主库。
 
-这样做之后，Agent 反而更稳定。不是因为它知道得更少，而是因为它更清楚什么时候应该使用哪一种能力。
-
-**真正有价值的不是装了多少 Skill，而是每一种能力都有清楚的边界。**
-
-**标签：** #AI Agent · #Codex · #Claude Code · #Agent Skills · #效率工具
+这么收完以后，Agent 反而稳多了。不是因为它会的变少了，是因为它总算清楚什么时候该掏哪件家伙。

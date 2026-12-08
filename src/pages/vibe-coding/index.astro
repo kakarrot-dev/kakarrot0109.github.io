@@ -1,26 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import WorkCard from "@/components/WorkCard.astro";
+import WorkCard from "@/components/list/WorkCard.astro";
 import { getCollection } from "astro:content";
 
-const orderedSlugs = [
-  "wukong",
-  "kakarrot-website",
-  "claude-cream",
-  "obsidian-wiki",
-  "pm-ai-agent-book",
-  "tampermonkey",
-] as const;
-
-const publishedItems = (await getCollection("vibe-coding")).filter(
-  (item) => !item.data.draft
-);
-const itemsBySlug = new Map(publishedItems.map((item) => [item.id, item]));
-const ordered = orderedSlugs
-  .map((slug) => itemsBySlug.get(slug))
-  .filter((item): item is (typeof publishedItems)[number] => !!item);
-const rest = publishedItems.filter((item) => !orderedSlugs.includes(item.id as (typeof orderedSlugs)[number]));
-const items = [...ordered, ...rest];
+const items = (await getCollection("vibe-coding"))
+  .filter((item) => !item.data.draft)
+  .sort(
+    (a, b) =>
+      (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER)
+      || b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+  );
 ---
 
 <BaseLayout
@@ -45,7 +34,7 @@ const items = [...ordered, ...rest];
               title={work.data.title}
               summary={work.data.summary ?? work.data.description}
               href={`/vibe-coding/${work.id}/`}
-              cover={work.data.cover}
+              icon={work.data.logo}
               date={work.data.publishedAt}
               topic={work.data.topics[0]}
             />

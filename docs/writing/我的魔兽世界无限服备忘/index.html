@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fcfcfc"><script>
+      (function () {
+        const root = document.documentElement;
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let buttons = [];
+        let preference;
+
+        root.classList.add("js");
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") preference = stored;
+        } catch {
+          /* Storage may be disabled. */
+        }
+
+        function applyTheme(theme) {
+          const isDark = theme === "dark";
+          root.dataset.theme = theme;
+          root.classList.toggle("dark", isDark);
+          root.classList.toggle("light", !isDark);
+          themeColor.content = isDark ? "#101010" : "#fcfcfc";
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(isDark));
+            button.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+          }
+        }
+
+        applyTheme(preference ?? (colorScheme.matches ? "dark" : "light"));
+        colorScheme.addEventListener("change", ({ matches }) => {
+          if (!preference) applyTheme(matches ? "dark" : "light");
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          buttons = document.querySelectorAll("[data-theme-toggle]");
+          applyTheme(root.dataset.theme);
+          for (const button of buttons) {
+            button.addEventListener("click", () => {
+              preference = root.dataset.theme === "dark" ? "light" : "dark";
+              applyTheme(preference);
+              try {
+                localStorage.setItem("theme", preference);
+              } catch {
+                /* Storage may be disabled. */
+              }
+            });
+          }
+        });
+      })();
+    </script><title>No. 37: 我在魔兽世界无限服玩两个侏儒 | KAKARROT&#39;S BLOG</title><meta name="description" content="侏儒牧师和盗贼的三套天赋、双采 1 至 300 路线与矿锭表，以及大元帅和高督的 iMorph 外观。"><link rel="canonical" href="https://kakarrot.com/writing/我的魔兽世界无限服备忘/"><link rel="alternate" type="application/rss+xml" title="KAKARROT'S BLOG" href="https://kakarrot.com/rss.xml"><meta property="og:title" content="No. 37: 我在魔兽世界无限服玩两个侏儒"><meta property="og:description" content="侏儒牧师和盗贼的三套天赋、双采 1 至 300 路线与矿锭表，以及大元帅和高督的 iMorph 外观。"><meta property="og:url" content="https://kakarrot.com/writing/我的魔兽世界无限服备忘/"><meta property="og:type" content="article"><meta property="og:image" content="https://kakarrot.com/avatar.jpeg"><meta property="og:site_name" content="KAKARROT'S BLOG"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-12-04T00:00:00.000Z"><meta property="article:tag" content="魔兽世界"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="No. 37: 我在魔兽世界无限服玩两个侏儒"><meta name="twitter:description" content="侏儒牧师和盗贼的三套天赋、双采 1 至 300 路线与矿锭表，以及大元帅和高督的 iMorph 外观。"><meta name="twitter:image" content="https://kakarrot.com/avatar.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"No. 37: 我在魔兽世界无限服玩两个侏儒","description":"侏儒牧师和盗贼的三套天赋、双采 1 至 300 路线与矿锭表，以及大元帅和高督的 iMorph 外观。","url":"https://kakarrot.com/writing/我的魔兽世界无限服备忘/","datePublished":"2026-12-04T00:00:00.000Z","dateModified":"2026-12-04T00:00:00.000Z","author":{"@type":"Person","name":"Kakarrot","url":"https://kakarrot.com"},"publisher":{"@type":"Person","name":"Kakarrot"},"image":"https://kakarrot.com/avatar.jpeg","keywords":"魔兽世界"}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-T1TKDDHVNN"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T1TKDDHVNN");
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BXNkLVlH.css"><style>.article-nav[data-astro-cid-spq2esju]{gap:calc(var(--spacing) * 6);border-block-start:var(--line-divider);grid-template-columns:repeat(2,minmax(0,1fr));margin-block-start:calc(var(--spacing) * 16);padding-block-start:calc(var(--spacing) * 12);display:grid}.article-nav-link[data-astro-cid-spq2esju]{align-content:start;gap:calc(var(--spacing) / 2);inline-size:100%;max-inline-size:calc(var(--spacing) * 40);color:var(--color-gray-1100);grid-area:1/1;font-size:.9375rem;font-weight:500;text-decoration:none;display:grid}.article-nav-link[data-astro-cid-spq2esju][data-direction=next]{text-align:end;grid-column:2;justify-self:end;justify-items:end}.article-nav-label[data-astro-cid-spq2esju]{align-items:center;gap:var(--spacing);color:var(--color-gray-900);transition:color var(--dur-fast) ease-out;display:inline-flex}.article-nav-label[data-astro-cid-spq2esju] svg[data-astro-cid-spq2esju]{inline-size:calc(var(--spacing) * 4);block-size:calc(var(--spacing) * 4)}.article-nav-title[data-astro-cid-spq2esju]{overflow-wrap:anywhere}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible){color:var(--color-gray-1200)}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible) .article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}@media (width>=40rem){.article-nav-link[data-astro-cid-spq2esju]{max-inline-size:calc(var(--spacing) * 80)}}@media (prefers-contrast:more){.article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}}.article-toc[data-astro-cid-rtwlboiq]{border-block-end:var(--line-divider);margin-block-end:20px}.article-toc[data-astro-cid-rtwlboiq] summary[data-astro-cid-rtwlboiq]{width:fit-content;min-block-size:var(--nav-h);color:var(--color-muted);font-size:var(--text-small);cursor:pointer;align-content:center}.toc-list[data-astro-cid-rtwlboiq]{margin:0;padding:0 0 8px;list-style:none}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{min-height:44px;color:var(--color-body);font-size:var(--text-small);overflow-wrap:anywhere;border-inline-start:2px solid #0000;align-items:center;padding:8px 12px;line-height:1.5;text-decoration:none;display:flex}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]:is(:hover,:focus-visible,[aria-current=location]){color:var(--color-primary-text)}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq][aria-current=location]{border-inline-start-color:currentColor}.toc-subsection[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{padding-inline-start:24px}
+</style><link rel="stylesheet" href="/_astro/ProseLayout.DLFs1dY6.css"></head><body><div class="shell main-full" data-astro-cid-fbbco62y><header class="reading-toolbar" data-astro-cid-fbbco62y><a href="/writing/" class="icon-button interactive pressable" aria-label="返回写作" data-tooltip="返回写作" data-site-search-fallback data-astro-cid-fbbco62y><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-fbbco62y><path d="m10.5 6.3-5.4 5.4 5.4 5.4m-5.4-5.4h7.8a5.4 5.4 0 0 1 5.4 5.4" data-astro-cid-fbbco62y></path></svg></a><button type="button" class="icon-button interactive pressable" aria-label="复制永久链接" data-tooltip="复制永久链接" data-copy-permalink hidden data-astro-cid-fbbco62y><span class="copy-mark" data-permalink-icon aria-hidden="true" data-astro-cid-fbbco62y></span></button><p class="reading-copy-status sr-only" role="status" aria-live="polite" data-permalink-status data-astro-cid-fbbco62y></p></header><main class="reading-main article-body" data-astro-cid-fbbco62y><header class="article-header" data-astro-cid-fbbco62y><h1 class="article-title" data-astro-cid-fbbco62y>No. 37: 我在魔兽世界无限服玩两个侏儒</h1><p class="article-dates" data-astro-cid-fbbco62y><span data-astro-cid-fbbco62y>发布 <time datetime="2026-12-04" data-astro-cid-fbbco62y>2026.12.04</time></span></p></header><details class="article-toc" data-astro-cid-rtwlboiq><summary class="interactive" data-astro-cid-rtwlboiq>文章目录</summary><nav aria-label="文章目录" data-astro-cid-rtwlboiq><ul class="toc-list" role="list" data-astro-cid-rtwlboiq><li data-astro-cid-rtwlboiq><a href="#%E7%89%A7%E5%B8%88%E5%92%8C%E7%9B%97%E8%B4%BC%E7%9A%84%E4%B8%89%E5%A5%97%E5%A4%A9%E8%B5%8B" data-astro-cid-rtwlboiq>牧师和盗贼的三套天赋</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%89%A7%E5%B8%88--%E7%A5%9E%E5%9C%A3-pve-17340" data-astro-cid-rtwlboiq>侏儒牧师 · 神圣 PvE 17/34/0</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%89%A7%E5%B8%88--%E6%88%92%E5%BE%8B-pvp-34170" data-astro-cid-rtwlboiq>侏儒牧师 · 戒律 PvP 34/17/0</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%9B%97%E8%B4%BC--%E6%88%98%E6%96%97%E7%BB%83%E7%BA%A7-14343" data-astro-cid-rtwlboiq>侏儒盗贼 · 战斗练级 14/34/3</a></li><li data-astro-cid-rtwlboiq><a href="#%E9%87%87%E7%9F%BF%E5%92%8C%E9%87%87%E8%8D%AF-1-%E5%88%B0-300" data-astro-cid-rtwlboiq>采矿和采药 1 到 300</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E9%87%87%E7%9F%BF%E8%B7%AF%E7%BA%BF" data-astro-cid-rtwlboiq>采矿路线</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E9%87%87%E8%8D%AF%E8%B7%AF%E7%BA%BF" data-astro-cid-rtwlboiq>采药路线</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E7%9F%BF%E7%9F%B3%E6%80%8E%E4%B9%88%E5%8F%98%E6%88%90%E9%94%AD" data-astro-cid-rtwlboiq>矿石怎么变成锭</a></li><li data-astro-cid-rtwlboiq><a href="#pvp-%E5%A4%96%E8%A7%82%E5%92%8C-imorph-%E4%BB%A3%E7%A0%81" data-astro-cid-rtwlboiq>PvP 外观和 iMorph 代码</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%89%A7%E5%B8%88--%E8%81%94%E7%9B%9F%E5%85%83%E5%B8%85%E7%9A%84%E5%A4%A9%E8%81%8C" data-astro-cid-rtwlboiq>侏儒牧师 · 联盟元帅的天职</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%89%A7%E5%B8%88--%E9%83%A8%E8%90%BD%E7%9D%A3%E5%86%9B%E7%9A%84%E5%A4%A9%E8%81%8C" data-astro-cid-rtwlboiq>侏儒牧师 · 部落督军的天职</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%9B%97%E8%B4%BC--%E8%81%94%E7%9B%9F%E5%85%83%E5%B8%85%E7%9A%84%E5%88%B6%E6%9C%8D" data-astro-cid-rtwlboiq>侏儒盗贼 · 联盟元帅的制服</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E4%BE%8F%E5%84%92%E7%9B%97%E8%B4%BC--%E9%83%A8%E8%90%BD%E7%9D%A3%E5%86%9B%E7%9A%84%E5%88%B6%E6%9C%8D" data-astro-cid-rtwlboiq>侏儒盗贼 · 部落督军的制服</a></li><li class="toc-subsection" data-astro-cid-rtwlboiq><a href="#%E6%8D%A2%E4%B8%AA%E6%AD%A6%E5%99%A8%E5%85%89%E6%95%88" data-astro-cid-rtwlboiq>换个武器光效</a></li></ul></nav></details><div class="prose prose-body" data-astro-cid-fbbco62y><p>以前给巫妖王之怒留过一份插件和按键备份。这次回艾泽拉斯，大号玩侏儒牧师，小号玩侏儒盗贼，干脆把平时最常翻回去查的东西攒到一篇里：牧师下本和打战场各留一张天赋图，盗贼按等级一步步点，采矿采药练到哪，直接看表找下一张图。</p>
+<p>这篇资料核对于 2026 年 12 月 4 日，对应国服《魔兽世界》“无限”。国服 11 月 5 日上线，角色上限 60 级，首批团本 12 月 10 日开。 <a href="https://wow.blizzard.cn/news/24315820/">国服上线公告</a> · <a href="https://wow.blizzard.cn/news/24303009/">首批团本公告</a></p>
+<h2 id="牧师和盗贼的三套天赋">牧师和盗贼的三套天赋</h2>
+<h3 id="侏儒牧师--神圣-pve-17340">侏儒牧师 · 神圣 PvE 17/34/0</h3>
+<p>戒律出 17 点拿心灵专注和冥想，神圣点出救赎之魂和愈合祷言。图里神圣延伸留在 <strong>1/2</strong>。</p>
+<p><img src="/images/writing/wow-forever-notes/holy-pve.webp" alt="侏儒牧师神圣 PvE，戒律 17 点，神圣 34 点，暗影 0 点"></p>
+<p><a href="https://theforeverera.com/zh-cn/talents/priest/#00500503103-03505103130121531-">打开神圣 PvE 加点</a></p>
+<h3 id="侏儒牧师--戒律-pvp-34170">侏儒牧师 · 戒律 PvP 34/17/0</h3>
+<p>戒律点出灵魂守护、苦修和能量灌注，神圣补法术屏障、神恩回复和灵感。</p>
+<p><img src="/images/writing/wow-forever-notes/discipline-pvp.webp" alt="侏儒牧师戒律 PvP，戒律 34 点，神圣 17 点，暗影 0 点"></p>
+<p><a href="https://theforeverera.com/zh-cn/talents/priest/#005305231333011031-00550133-">打开戒律 PvP 加点</a></p>
+<h3 id="侏儒盗贼--战斗练级-14343">侏儒盗贼 · 战斗练级 14/34/3</h3>
+<p>练级老老实实走战斗。按 10 级拿第一点的节奏，<strong>20 级出还击，30 级出剑刃乱舞，40 级出冲动</strong>。下面按图里最终配点顺着加，恶意留 <strong>3/5</strong>，武器专家留 <strong>1/2</strong>。</p>
+<p><img src="/images/writing/wow-forever-notes/rogue-leveling.webp" alt="侏儒盗贼战斗练级，奇袭 14 点，战斗 34 点，敏锐 3 点"></p>
+<table>
+<thead>
+<tr>
+<th>角色等级</th>
+<th>加点顺序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 至 20</td>
+<td>高效打击 2 → 闪电反射 5 → 偏斜 3 → 还击 1</td>
+</tr>
+<tr>
+<td>21 至 30</td>
+<td>精确 3 → 耐久 2 → 强化疾跑 2 → 沉着 2 → 剑刃乱舞 1</td>
+</tr>
+<tr>
+<td>31 至 40</td>
+<td>双武器专精 2 → 劈斩 5 → 完美处刑 1 → 武器专家 1 → 冲动 1</td>
+</tr>
+<tr>
+<td>41 至 50</td>
+<td>侵略 3 → 冷酷攻击 2 → 恶意 3 → 无情 2</td>
+</tr>
+<tr>
+<td>51 至 60</td>
+<td>无情再补 1 → 强化切割 3 → 精力 2 → 鲜血飞溅 1 → 调整 3</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://theforeverera.com/zh-cn/talents/rogue/#02330321-0250332212011321501-3">打开战斗练级加点</a> · <a href="https://wow.blizzard.cn/news/24301514/">牧师职业改动</a> · <a href="https://wow.blizzard.cn/news/24310968/">潜行者职业改动</a></p>
+<h2 id="采矿和采药-1-到-300">采矿和采药 1 到 300</h2>
+<p>两只侏儒都从丹莫罗起步。下面表里的数字是<strong>专业技能点</strong>，括号里是对应节点的最低采集技能。四档专业训练的上限依次是 <strong>75、150、225、300</strong>，快满了就回铁炉堡学下一档：采矿找大熔炉区的吉尔弗拉姆·石趾（50.4，26.0），采药找雷纳·石枝（55.6，58.0）。</p>
+<p>要是同一个号练双采，顺着丹莫罗、洛克莫丹、湿地、阿拉希高地一路推过去最省事，跑图时来回切“寻找矿物”和“寻找草药”就行。 <a href="https://www.wowhead.com/forever/cn/guide/professions/mining/overview-leveling">无限服采矿训练师</a> · <a href="https://www.wowhead.com/forever/cn/guide/professions/herbalism/overview-leveling">无限服草药学训练师</a></p>
+<h3 id="采矿路线">采矿路线</h3>
+<p>包里别忘了带矿工锄，沿着山脚、地图边缘和洞口绕。同一个矿脉能挖出好几份材料，但最多只涨一点技能。 <a href="https://www.wowhead.com/forever/guide/professions/mining/overview-leveling">无限服矿脉、门槛和产物</a></p>
+<table>
+<thead>
+<tr>
+<th>技能区间</th>
+<th>主要矿脉</th>
+<th>去哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-64</td>
+<td>铜矿（1）</td>
+<td>丹莫罗。先绕卡拉诺斯周边，顺路看古博拉采掘场。</td>
+</tr>
+<tr>
+<td>65-124</td>
+<td>锡矿（65）、银矿（75）</td>
+<td>洛克莫丹或赤脊山。湿地可采火岩矿（65），阿拉希高地洞穴有次级血石矿（75）。</td>
+</tr>
+<tr>
+<td>125-174</td>
+<td>铁矿（125）、金矿（155）</td>
+<td>湿地、阿拉希高地或荆棘谷。</td>
+</tr>
+<tr>
+<td>175-229</td>
+<td>秘银矿（175），顺挖金矿</td>
+<td>荒芜之地、塔纳利斯或辛特兰。</td>
+</tr>
+<tr>
+<td>230-244</td>
+<td>继续挖秘银，见到真银矿（230）或黑铁矿脉（230）就挖</td>
+<td>荒芜之地可采真银，灼热峡谷和燃烧平原可采黑铁。</td>
+</tr>
+<tr>
+<td>245-274</td>
+<td>小型瑟银矿（245）</td>
+<td>灼热峡谷、燃烧平原或安戈洛环形山。</td>
+</tr>
+<tr>
+<td>275-299</td>
+<td>富瑟银矿（275），路过继续挖小型瑟银</td>
+<td>安戈洛环形山、冬泉谷或东瘟疫之地。富矿可出奥术水晶。</td>
+</tr>
+<tr>
+<td>300</td>
+<td>沉重的瑟银矿（300）</td>
+<td>上海加尔山地表，留意还可能挖到沥青铀矿和邪能水晶。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.wowhead.com/forever/object=1732/tin-vein">锡矿分布</a> · <a href="https://www.wowhead.com/forever/object=2653/lesser-bloodstone-deposit">次级血石矿分布</a> · <a href="https://www.wowhead.com/forever/object=566779/heavy-thorium-vein">沉重的瑟银矿分布与采集记录</a></p>
+<h3 id="采药路线">采药路线</h3>
+<table>
+<thead>
+<tr>
+<th>技能区间</th>
+<th>主要草药与顺手采集</th>
+<th>去哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-69</td>
+<td>宁神花（1）、银叶草（1）、地根草（15）、魔皇草（50）</td>
+<td>丹莫罗起步，50 后去洛克莫丹找魔皇草。</td>
+</tr>
+<tr>
+<td>70-114</td>
+<td>石南草（70）、荆棘藻（85）、跌打草（100）</td>
+<td>洛克莫丹采石南草和跌打草。想采荆棘藻就去黑海岸沿岸下水。</td>
+</tr>
+<tr>
+<td>115-169</td>
+<td>野钢花（115）、墓地苔（120）、皇血草（125）、活根草（150）、枯叶草（160）</td>
+<td>湿地找山边、墓地和水边，160 后可转阿拉希高地找枯叶草。</td>
+</tr>
+<tr>
+<td>170-204</td>
+<td>金棘草（170）、卡德加的胡须（185）、冬刺草（195）</td>
+<td>阿拉希高地或荆棘谷继续绕，冬刺草去奥特兰克山脉的雪地。</td>
+</tr>
+<tr>
+<td>205-229</td>
+<td>火焰花（205）、紫莲花（210）、阿尔萨斯之泪（220）</td>
+<td>塔纳利斯野外采火焰花，遗迹找紫莲花，可附带野藤。220 后也可转费伍德森林。</td>
+</tr>
+<tr>
+<td>230-269</td>
+<td>太阳草（230）、盲目草（235）、幽灵菇（245）、格罗姆之血（250）、黄金参（260）</td>
+<td>费伍德森林采太阳草、格罗姆之血和黄金参。盲目草去悲伤沼泽水边，幽灵菇去辛特兰洞穴。</td>
+</tr>
+<tr>
+<td>270-299</td>
+<td>梦叶草（270）、山鼠草（280）、瘟疫花（285）、冰盖草（290）</td>
+<td>费伍德森林可采前三种。东瘟疫之地也能采瘟疫花，冬泉谷可同时采山鼠草和冰盖草。</td>
+</tr>
+<tr>
+<td>300</td>
+<td>黑莲花（300）、梦魇草（300）、恶魔贤者（300）</td>
+<td>黑莲花看燃烧平原、东瘟疫之地、希利苏斯、冬泉谷，后两种去海加尔山地表，还可能采到死亡莲花。</td>
+</tr>
+</tbody>
+</table>
+<p>找梦魇草和恶魔贤者时，记得地图切到海加尔山地表。 <a href="https://www.wowhead.com/forever/cn/guide/professions/herbalism/overview-leveling">草药分布与生长地形</a> · <a href="https://www.wowhead.com/forever/object=566788/marefoil">梦魇草点位</a> · <a href="https://www.wowhead.com/forever/object=566786/demonsage">恶魔贤者点位</a></p>
+<h3 id="矿石怎么变成锭">矿石怎么变成锭</h3>
+<p>熔炼能顺手帮采矿补点。1-139 可以拿铜、锡、青铜、银和铁交替冲，<strong>140-154 老实出门挖矿</strong>，155-184 再用金矿补一截，185 以后就只能靠挖矿涨点了。下面默认都是普通熔炉，有特殊要求的单独标出来了。 <a href="https://www.wowhead.com/forever/cn/guide/professions/mining/overview-leveling">无限服熔炼技能与变灰阈值</a></p>
+<table>
+<thead>
+<tr>
+<th>成品</th>
+<th>最低专业技能</th>
+<th>材料和地点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>铜锭</td>
+<td>采矿 1</td>
+<td>铜矿石 ×1。</td>
+</tr>
+<tr>
+<td>锡锭</td>
+<td>采矿 65</td>
+<td>锡矿石 ×1。</td>
+</tr>
+<tr>
+<td>青铜锭 ×2</td>
+<td>采矿 65</td>
+<td>铜锭 ×1 ＋ 锡锭 ×1。</td>
+</tr>
+<tr>
+<td>银锭</td>
+<td>采矿 75</td>
+<td>银矿石 ×1。</td>
+</tr>
+<tr>
+<td>铁锭</td>
+<td>采矿 125</td>
+<td>铁矿石 ×1。</td>
+</tr>
+<tr>
+<td>金锭</td>
+<td>采矿 155</td>
+<td>金矿石 ×1。</td>
+</tr>
+<tr>
+<td>钢锭</td>
+<td>采矿 165</td>
+<td>铁锭 ×1 ＋ 煤块 ×1。</td>
+</tr>
+<tr>
+<td>秘银锭</td>
+<td>采矿 175</td>
+<td>秘银矿石 ×1。</td>
+</tr>
+<tr>
+<td>真银锭</td>
+<td>采矿 230</td>
+<td>真银矿石 ×1。</td>
+</tr>
+<tr>
+<td>黑铁锭</td>
+<td>采矿 230</td>
+<td>黑铁矿石 ×8。到黑石深渊找格鲁雷尔学熔炼，用副本内的黑铁熔炉。</td>
+</tr>
+<tr>
+<td>瑟银锭</td>
+<td>采矿 250</td>
+<td>瑟银矿石 ×1。小型瑟银矿在 245 就能开挖。</td>
+</tr>
+<tr>
+<td>艾泽拉斯金锭</td>
+<td>采矿 275</td>
+<td>沥青铀矿 ×2 ＋ 煤块 ×1。沥青铀矿可从瑟银矿脉挖出。</td>
+</tr>
+<tr>
+<td>沉重的瑟银锭</td>
+<td>采矿 300</td>
+<td>沉重的瑟银矿石 ×1。用营地的熔火铸造厂，蓝图出自黑石深渊弗莱拉斯大使。</td>
+</tr>
+<tr>
+<td>奥金锭</td>
+<td>炼金 275</td>
+<td>瑟银锭 ×1 ＋ 奥术水晶 ×1，由炼金转化。</td>
+</tr>
+<tr>
+<td>军团石锭</td>
+<td>炼金 275</td>
+<td>沉重的瑟银锭 ×1 ＋ 邪能水晶 ×1，由炼金转化。</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://www.wowhead.com/forever/cn/spell=14891/%E7%86%94%E7%82%BC%E9%BB%91%E9%93%81">黑铁熔炼</a> · <a href="https://foreverdb.net/item/249426-pitchblende">沥青铀矿来源</a> · <a href="https://www.wowhead.com/forever/spell=1249637/smelt-azerothium">艾泽拉斯金配方</a> · <a href="https://www.wowhead.com/forever/spell=1306126/smelt-heavy-thorium">重瑟银配方</a> · <a href="https://www.wowhead.com/forever/spell=17187/transmute-arcanite">奥金转化</a> · <a href="https://www.wowhead.com/forever/spell=1317279/transmute-legionite">军团石转化</a></p>
+<h2 id="pvp-外观和-imorph-代码">PvP 外观和 iMorph 代码</h2>
+<p>我的两个侏儒都在联盟。要在游戏里收军衔外观，牧师看 <strong>少校的天职 → 元帅的天职</strong>，盗贼看 <strong>少校的制服 → 元帅的制服</strong>。蓝装 55 级就能穿，没有军衔门槛，去暴风城勇士大厅找军需官看价，部分部件要战场印记。紫装得 60 级，拿对应的蓝件加无畏印记升级。<strong>R13 解锁最后两件头和胸，R14 解锁武器。</strong> 联盟 R14 是大元帅，部落 R14 是高阶督军，平时都叫高督。 <a href="https://wow.blizzard.cn/news/24303316/">国服 PvP 规则</a> · <a href="https://wuxianwow.com/pvp">国服套装与部件</a> · <a href="https://www.wowhead.com/forever/guide/pvp-overview-ranking-rewards">荣誉装购买与军需官</a></p>
+<p>下面四段各是一套外观，可以直接整段存进 iMorphManager 预设。逐条敲的话，<code>.item</code> 后面跟装备栏号和物品 ID，<code>.enchant</code> 后面跟手位和视觉 ID。主副手在 <code>.item</code> 里是 <code>16</code>、<code>17</code>，在 <code>.enchant</code> 里是 <code>1</code>、<code>2</code>。拿灼热武器举个例子，客户端附魔 ID 是 <code>803</code>，命令里填的是视觉 ID <code>25</code>。 <a href="https://www.imorph.dev/download">iMorph 版本</a> · <a href="https://github.com/EfkaBz/iMorphRack_Forever/blob/main/iMorphRack_Forever/modules/Items.lua#L13-L23">武器附魔命令源码</a> · <a href="https://www.curseforge.com/wow/addons/imorphmanager">iMorphManager 预设说明</a></p>
+<p>先说好，这些命令是按无限服客户端 <code>1.60.1.71139</code> 和配套工具资料对出来的，没在国服游戏里实测过显示效果。iMorph 只改本机画面，装备和附魔属性照常算；高督那两套是部落模型搭配，跨阵营原生幻化也没实测。国服会罚未经授权的第三方软件，平时自己收外观、换装，老老实实用游戏里幻化师更省心。 <a href="https://wow.blizzard.cn/news/24303313/">官方幻化规则</a> · <a href="https://wow.blizzard.cn/news/20261112/43836_1319439.html">国服处罚公告</a></p>
+<p>四套用的都是第一赛季精锐装。开头的 <code>.reset</code> 会清掉当前角色之前套上的 iMorph 外观。牧师按双手法杖搭，盗贼按双持搭。 <a href="https://wuxianwow.com/pvp">赛季装备和部件</a> · <a href="https://wago.tools/db2/ItemSparse/csv?build=1.60.1.71139&amp;locale=zhCN">游戏物品数据</a> · <a href="https://www.curseforge.com/wow/addons/imorphmanager/files/9253669">预设命令参考</a></p>
+<h3 id="侏儒牧师--联盟元帅的天职">侏儒牧师 · 联盟元帅的天职</h3>
+<p>元帅的天职配精锐大元帅的手杖。主手给柔白光 <code>103</code>，就是十字军和治疗法术 +55 共用那个效果。 <a href="https://theforeverera.com/zh-cn/items/272850/">精锐大元帅的手杖</a></p>
+<pre class="astro-code astro-code-themes quiet-light quiet-dark" style="--shiki-light:var(--syntax-light-default);--shiki-dark:var(--syntax-dark-default);--shiki-light-bg:var(--color-preview-bg);--shiki-dark-bg:var(--color-preview-bg); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>.reset</span></span>
+<span class="line"><span>.item 1 273421</span></span>
+<span class="line"><span>.item 3 273423</span></span>
+<span class="line"><span>.item 5 273424</span></span>
+<span class="line"><span>.item 7 273422</span></span>
+<span class="line"><span>.item 8 273426</span></span>
+<span class="line"><span>.item 10 273427</span></span>
+<span class="line"><span>.item 16 272850</span></span>
+<span class="line"><span>.enchant 1 103</span></span></code></pre>
+<h3 id="侏儒牧师--部落督军的天职">侏儒牧师 · 部落督军的天职</h3>
+<p>督军的天职配精锐高阶督军的战斗法杖。主手用白色霜焰 <code>126</code>，给戒律牧留一套冷色调。 <a href="https://theforeverera.com/zh-cn/items/272603/">精锐高阶督军的战斗法杖</a></p>
+<pre class="astro-code astro-code-themes quiet-light quiet-dark" style="--shiki-light:var(--syntax-light-default);--shiki-dark:var(--syntax-dark-default);--shiki-light-bg:var(--color-preview-bg);--shiki-dark-bg:var(--color-preview-bg); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>.reset</span></span>
+<span class="line"><span>.item 1 273434</span></span>
+<span class="line"><span>.item 3 273433</span></span>
+<span class="line"><span>.item 5 273435</span></span>
+<span class="line"><span>.item 7 273436</span></span>
+<span class="line"><span>.item 8 273429</span></span>
+<span class="line"><span>.item 10 273431</span></span>
+<span class="line"><span>.item 16 272603</span></span>
+<span class="line"><span>.enchant 1 126</span></span></code></pre>
+<h3 id="侏儒盗贼--联盟元帅的制服">侏儒盗贼 · 联盟元帅的制服</h3>
+<p>元帅的制服配精锐大元帅的长剑和迅捷之刃。主手红焰 <code>25</code>，副手蓝焰 <code>27</code>，双剑亮起来一眼就能分清主副手。 <a href="https://theforeverera.com/zh-cn/items/272693/">长剑</a> · <a href="https://theforeverera.com/zh-cn/items/272859/">迅捷之刃</a></p>
+<pre class="astro-code astro-code-themes quiet-light quiet-dark" style="--shiki-light:var(--syntax-light-default);--shiki-dark:var(--syntax-dark-default);--shiki-light-bg:var(--color-preview-bg);--shiki-dark-bg:var(--color-preview-bg); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>.reset</span></span>
+<span class="line"><span>.item 1 272764</span></span>
+<span class="line"><span>.item 3 272766</span></span>
+<span class="line"><span>.item 5 272762</span></span>
+<span class="line"><span>.item 7 272765</span></span>
+<span class="line"><span>.item 8 272755</span></span>
+<span class="line"><span>.item 10 272763</span></span>
+<span class="line"><span>.item 16 272693</span></span>
+<span class="line"><span>.item 17 272859</span></span>
+<span class="line"><span>.enchant 1 25</span></span>
+<span class="line"><span>.enchant 2 27</span></span></code></pre>
+<h3 id="侏儒盗贼--部落督军的制服">侏儒盗贼 · 部落督军的制服</h3>
+<p>督军的制服配精锐高阶督军之剑和迅捷之刃，两把都用低亮紫光 <code>107</code>，武器轮廓能看得更清楚。 <a href="https://theforeverera.com/zh-cn/items/272452/">高阶督军之剑</a> · <a href="https://theforeverera.com/zh-cn/items/272684/">迅捷之刃</a></p>
+<pre class="astro-code astro-code-themes quiet-light quiet-dark" style="--shiki-light:var(--syntax-light-default);--shiki-dark:var(--syntax-dark-default);--shiki-light-bg:var(--color-preview-bg);--shiki-dark-bg:var(--color-preview-bg); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>.reset</span></span>
+<span class="line"><span>.item 1 272526</span></span>
+<span class="line"><span>.item 3 272527</span></span>
+<span class="line"><span>.item 5 272528</span></span>
+<span class="line"><span>.item 7 272529</span></span>
+<span class="line"><span>.item 8 272523</span></span>
+<span class="line"><span>.item 10 272525</span></span>
+<span class="line"><span>.item 16 272452</span></span>
+<span class="line"><span>.item 17 272684</span></span>
+<span class="line"><span>.enchant 1 107</span></span>
+<span class="line"><span>.enchant 2 107</span></span></code></pre>
+<h3 id="换个武器光效">换个武器光效</h3>
+<table>
+<thead>
+<tr>
+<th>视觉 ID</th>
+<th>光效</th>
+<th>我会怎么搭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>25</code></td>
+<td>灼热武器，橙红火焰</td>
+<td>盗贼主手，最醒目</td>
+</tr>
+<tr>
+<td><code>27</code></td>
+<td>冷光，蓝色火焰</td>
+<td>盗贼副手，和主手凑一对冰火</td>
+</tr>
+<tr>
+<td><code>103</code></td>
+<td>十字军、治疗法术 +55 共用的柔白光</td>
+<td>想让牧师的袍子和杖头更显眼时用</td>
+</tr>
+<tr>
+<td><code>107</code></td>
+<td>生命偷取的紫光</td>
+<td>暗皮套，或者想让两把剑用同一种光时用</td>
+</tr>
+<tr>
+<td><code>126</code></td>
+<td>冰冷武器的霜白火焰</td>
+<td>戒律牧的大元帅手杖</td>
+</tr>
+</tbody>
+</table>
+<p>比如想把盗贼两把剑都换成紫光，敲 <code>.enchant 1 107</code> 和 <code>.enchant 2 107</code> 就行。 <a href="https://wago.tools/db2/SpellItemEnchantment/csv?build=1.60.1.71139&amp;locale=zhCN">无限服附魔表</a> · <a href="https://wago.tools/db2/ItemVisuals/csv?build=1.60.1.71139">无限服视觉表</a> · <a href="https://www.imorph.dev/gallery/2506558705">蓝焰双持预览</a></p>
+</div><nav class="article-nav" aria-label="相邻文章" data-astro-cid-spq2esju><a href="/writing/我又把全部文章放回了首页/" class="article-nav-link interactive" rel="prev" data-direction="prev" data-astro-cid-spq2esju><span class="article-nav-label" data-astro-cid-spq2esju><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-spq2esju><path d="m12 5-7 7 7 7M5 12h14" data-astro-cid-spq2esju></path></svg>上一篇</span><span class="article-nav-title" data-astro-cid-spq2esju>No. 36: 我又把「全部文章」放回了首页</span></a><a href="/writing/inkforge-content-workflow/" class="article-nav-link interactive" rel="next" data-direction="next" data-astro-cid-spq2esju><span class="article-nav-label" data-astro-cid-spq2esju>下一篇<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-spq2esju><path d="m12 5 7 7-7 7M5 12h14" data-astro-cid-spq2esju></path></svg></span><span class="article-nav-title" data-astro-cid-spq2esju>No. 38: 我为什么把创作流程做成了 Inkforge</span></a></nav></main></div><dialog class="image-preview" aria-label="图片预览" data-astro-cid-2qahujgl><div class="image-preview-viewport" data-astro-cid-2qahujgl><button type="button" class="image-preview-size" aria-label="切换原图尺寸" aria-pressed="false" autofocus data-astro-cid-2qahujgl><img class="image-preview-image" alt="" data-astro-cid-2qahujgl></button></div></dialog><script type="module">var e=document.querySelector(`.image-preview`),t=e?.querySelector(`.image-preview-image`),n=e?.querySelector(`.image-preview-size`),r=e?.querySelector(`.image-preview-viewport`);e&&t&&n&&r&&typeof e.showModal==`function`&&(document.querySelectorAll(`.prose-body > img, .prose-body p > img:only-child, .prose-body figure > img`).forEach(n=>{if(n.closest(`a, button`))return;let r=document.createElement(`button`);r.type=`button`,r.className=`image-preview-trigger`,r.ariaLabel=n.alt?`放大图片：${n.alt}`:`放大图片`,r.setAttribute(`aria-haspopup`,`dialog`),n.before(r),r.append(n),r.addEventListener(`click`,()=>{t.alt=n.alt,t.src=n.src,r.focus({preventScroll:!0}),e.showModal()})}),n.addEventListener(`click`,e=>{if(n.ariaPressed===`true`){n.ariaPressed=`false`,r.scrollTo(0,0);return}let i=t.getBoundingClientRect(),a=e.detail?(e.clientX-i.left)/i.width:.5,o=e.detail?(e.clientY-i.top)/i.height:.5;n.ariaPressed=`true`,r.scrollTo(a*t.offsetWidth-r.clientWidth/2,o*t.offsetHeight-r.clientHeight/2)}),e.addEventListener(`click`,t=>{t.target===e&&e.close()}),e.addEventListener(`close`,()=>{n.ariaPressed=`false`,t.removeAttribute(`src`)}));</script><dialog class="site-search" id="site-search" aria-labelledby="site-search-title" data-astro-cid-bc2x4e7i><header class="site-search__header" data-astro-cid-bc2x4e7i><h2 class="sr-only" id="site-search-title" data-astro-cid-bc2x4e7i>站内搜索</h2><div class="site-search__field" data-astro-cid-bc2x4e7i><label class="sr-only" for="site-search-input" data-astro-cid-bc2x4e7i>搜索项目和文章</label><div class="site-search__input-scale" data-astro-cid-bc2x4e7i><input id="site-search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" aria-describedby="site-search-keys" placeholder="搜索标题、主题或章节" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-astro-cid-bc2x4e7i></div></div></header><form method="dialog" class="site-search__close-form" data-astro-cid-bc2x4e7i><button type="submit" class="site-search__close interactive pressable" aria-label="关闭搜索" data-astro-cid-bc2x4e7i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-bc2x4e7i><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" data-astro-cid-bc2x4e7i></path></svg></button></form><div class="site-search__summary" data-astro-cid-bc2x4e7i><p class="site-search__message" data-search-status role="status" data-astro-cid-bc2x4e7i></p><button type="button" class="site-search__action interactive" data-search-more aria-controls="site-search-results" hidden data-astro-cid-bc2x4e7i>查看全部结果</button></div><div class="site-search__scroll" data-astro-cid-bc2x4e7i><button type="button" class="site-search__action interactive" data-search-retry hidden data-astro-cid-bc2x4e7i>重试</button><button type="button" class="site-search__action interactive" data-search-clear hidden data-astro-cid-bc2x4e7i>清除关键词</button><div id="site-search-results" role="listbox" aria-label="搜索结果" hidden data-astro-cid-bc2x4e7i></div></div><footer class="site-search__keys" id="site-search-keys" data-astro-cid-bc2x4e7i><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↑</kbd><kbd data-astro-cid-bc2x4e7i>↓</kbd> 选择</span><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↵</kbd> 确认</span><span data-astro-cid-bc2x4e7i><kbd class="site-search__esc" data-astro-cid-bc2x4e7i>esc</kbd> 关闭</span></footer></dialog><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.vpCb8PMs.js"></script></body></html><script type="module" src="/_astro/ProseLayout.astro_astro_type_script_index_0_lang.Uez8a8dk.js"></script>
