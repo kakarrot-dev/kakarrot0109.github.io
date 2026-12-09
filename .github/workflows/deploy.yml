@@ -27,6 +27,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run check:content
+
       - run: npm run check
 
       - run: npm run build

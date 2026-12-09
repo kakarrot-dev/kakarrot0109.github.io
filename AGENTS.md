@@ -39,8 +39,8 @@
 ```text
 src/
   content.config.ts       Content Collections schema
-  content/vibe-coding/    作品页 Markdown（title 用全角冒号，结尾用 ## 当前状态）
-  content/writing/        文章页 Markdown（新文用英文 kebab-case slug，16 个规范标签）
+  content/vibe-coding/    作品页 Markdown（项目名：一句话定位，以 ## 当前状态 结尾）
+  content/writing/        文章页 Markdown（No. N: 文章标题，期号唯一，16 个规范标签）
   components/
     layout/               Nav · Footer · SeoHead · ThemeToggle · SocialIcon
     list/                 IndexRow · WorkCard · ArticleRow
@@ -67,3 +67,4 @@ docs/                     Astro 生产构建输出目录（GitHub Pages 发布�
    - **覆盖更新** `AGENTS.md`，保持目录速查与工程约定不过时；
    - **增量更新** `Changelog.md`，在顶部按日期追加本次变更记录。
 3. **禁止破坏构建与发布链路**：不手改 `docs/` 产物；所有外链图片必须本地化进 `public/images/`，不得留外部图床直链。
+4. `writing` 和 `vibe-coding` 的源文件直接放在对应栏目目录，文件名为完整的 `title` 加 `.md`，保留期号、空格、大小写及标点。每篇显式填写栏目内唯一的 `slug`。改标题时同步改文件名，保留原 `slug` 和已发布网址。

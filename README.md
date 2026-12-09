@@ -61,10 +61,13 @@ npm run check:content && npm run check && npm run build
 
 1. **写作调性**：第一人称口语复盘、场景与结论先行、短段落、说人话，参考 [Inkforge 项目复盘](https://kakarrot.com/writing/inkforge-content-workflow/)。
 2. **新增内容**：
-   - 作品放 `src/content/vibe-coding/<slug>.md`，填写 `cover`、可选 `logo` / `order` / `shortTitle`，以 `## 当前状态` 结尾。
-   - 文章放 `src/content/writing/<kebab-case-slug>.md`，从 16 个规范标签中选 2–4 个，顶部头图通过 `cover` / `coverAlt` 声明。
-3. **零外链图片**：所有图片本地存放在 `public/images/<collection>/<slug>/`（位图 `.webp`，矢量 `.svg`），正文统一用标准 Markdown 语法插入。
+   - 两个栏目的文件名均为完整的 `title` 加 `.md`，包括期号、空格及标点。每篇在 frontmatter 填写独立的 `slug`。改标题时同步重命名文件，保留原 `slug` 和网址。
+   - 作品放 `src/content/vibe-coding/`，标题写作 `项目名：一句话定位`，填写 `cover`、可选 `logo` / `order` / `shortTitle`，以 `## 当前状态` 结尾。
+   - 文章放 `src/content/writing/`，标题写作 `No. N: 文章标题`，保留唯一期号。从 16 个规范标签中选 2–4 个，顶部头图通过 `cover` / `coverAlt` 声明。
+3. **零外链图片**：新增配图按 frontmatter 的 `slug` 存放在 `public/images/<collection>/<slug>/`（位图 `.webp`，矢量 `.svg`），改标题时无需移动。
 4. **自动验收**：运行 `npm run check:content` 确保 0 报错后再提交。
+
+Windows 文件名不能包含文章期号里的半角冒号 `:`。在 Windows 上协作时，请把仓库检出到 WSL 的 Linux 文件系统（如 `~/src/`）。
 
 ## Project Structure
 

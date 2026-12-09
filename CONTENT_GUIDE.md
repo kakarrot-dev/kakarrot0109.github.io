@@ -18,23 +18,37 @@
 
 ## 2. 两类栏目定位与标准骨架
 
+### 文件名、标题与永久链接
+
+文章和作品直接放在各自栏目目录。复制 frontmatter 中完整的 `title` 作为文件名，再加 `.md`。期号、空格、大小写、引号、全角和半角标点都要逐字保留。作品有 `shortTitle` 时，文件名仍取完整的 `title`。
+
+| 栏目 | 文件名（完整标题 + 扩展名） | frontmatter 的 `slug` |
+| --- | --- | --- |
+| writing | `No. 38: 我为什么把创作流程做成了 Inkforge.md` | `inkforge-content-workflow` |
+| vibe-coding | `Inkforge：小红书和 X 的自媒体工坊.md` | `inkforge` |
+
+每篇都必须显式填写栏目内唯一的 `slug`，它是永久链接 `/<collection>/<slug>/` 的最后一段。新内容建议用简短的英文 kebab-case（如 `inkforge-content-workflow`）。已发布内容沿用原网址中的 `slug`，历史中文地址也保留。比如《用户注册那些事》继续使用 `slug: "用户注册那些事"`。
+
+改标题时同步重命名文件，保持 `slug` 和图片路径不变。Windows 文件名不能包含文章期号中的半角冒号 `:`。在 Windows 上使用 WSL 时，应将仓库检出到 Linux 文件系统（如 `~/src/`），避开 `/mnt/c/`。
+
 ### 2.1 `vibe-coding`（作品页）
 
 - **定位**：给读者快速看懂“这是什么、为什么做、现在能用吗、去哪看代码”。
-- **文件命名**：英文 kebab-case，与目录名保持一致，例如 `src/content/vibe-coding/inkforge.md`。
+- 作品标题采用 `项目名：一句话定位`，中间用全角冒号，两侧不加空格。可选的 `shortTitle` 填项目简称，供首页展示。
 - **Frontmatter 规范**：
   ```yaml
   ---
-  title: "项目名：一句话定位" # 统一使用全角冒号“：”，不用破折号
-  shortTitle: "项目名"        # 可选，首页精简展示用
+  title: "Inkforge：小红书和 X 的自媒体工坊"
+  slug: "inkforge"
+  shortTitle: "Inkforge"       # 可选，首页精简展示用
   description: "一两句说清项目做什么、解决什么问题"
   summary: "列表页展示的一句话简介（建议 25 字以内）"
   publishedAt: 2026-12-08
   topics:
     - "AI Agent"
     - "Vibe Coding"
-  cover: "/images/vibe-coding/<slug>/cover.webp"
-  logo: "/images/vibe-coding/<slug>/logo.webp" # 可选；有独立标志时填写
+  cover: "/images/vibe-coding/inkforge/cover.webp"
+  logo: "/images/vibe-coding/inkforge/logo.svg" # 可选；有独立标志时填写
   order: 1                                     # 可选；数字越小越靠前，未填按发布时间倒序
   featured: true
   draft: false
@@ -48,15 +62,16 @@
 ### 2.2 `writing`（写作页）
 
 - **定位**：记录真实思考、产品判断、工程实践与个人备忘。
-- **文件命名**：新文章统一使用**英文 kebab-case slug**（如 `inkforge-content-workflow.md`）；历史中文文件名保持原样以防外链 404。
+- 文章标题采用 `No. N: 文章标题`，期号用不带前导零的正整数，半角冒号后留一个半角空格。新文章取当前最大期号加一，已发布文章保留原编号。
 - **Frontmatter 规范**：
   ```yaml
   ---
-  title: "No. 39: 文章标题"
+  title: "No. 38: 我为什么把创作流程做成了 Inkforge"
+  slug: "inkforge-content-workflow"
   description: "一两句概括核心问题与结论，用于列表摘要和 SEO"
   publishedAt: 2026-12-08
   updatedAt: 2026-12-10 # 可选，有实质性修订时填写
-  cover: "/images/writing/<slug>/cover.webp" # 可选，顶部头图
+  cover: "/images/writing/inkforge-content-workflow/cover.webp" # 可选，顶部头图
   coverAlt: "对头图画面的简短描述"          # 可选
   tags:
     - "Vibe Coding"
@@ -87,7 +102,7 @@
 ## 4. 插图与 Logo 规范
 
 1. **零外链图片**：所有插图、封面、Logo 必须本地化存放在仓库中，禁止直接引用 GitHub Raw、知乎或其他外部图床 URL。
-2. **统一存放路径**：全站图片统一放进 `public/images/<collection>/<slug>/`：
+2. **统一存放路径**：新增配图放进 `public/images/<collection>/<slug>/`，目录名取 frontmatter 的 `slug`。改标题时保留已有的图片目录和引用路径。
    - 封面：`cover.webp`（推荐 `1600×1000`）
    - Logo：`logo.webp` 或 `logo.svg`
    - 正文配图：语义化英文文件名，位图统一转 `.webp`，矢量用 `.svg`

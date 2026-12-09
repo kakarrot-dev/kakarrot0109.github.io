@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fcfcfc"><script>
+      (function () {
+        const root = document.documentElement;
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let buttons = [];
+        let preference;
+
+        root.classList.add("js");
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") preference = stored;
+        } catch {
+          /* Storage may be disabled. */
+        }
+
+        function applyTheme(theme) {
+          const isDark = theme === "dark";
+          root.dataset.theme = theme;
+          root.classList.toggle("dark", isDark);
+          root.classList.toggle("light", !isDark);
+          themeColor.content = isDark ? "#101010" : "#fcfcfc";
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(isDark));
+            button.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+          }
+        }
+
+        applyTheme(preference ?? (colorScheme.matches ? "dark" : "light"));
+        colorScheme.addEventListener("change", ({ matches }) => {
+          if (!preference) applyTheme(matches ? "dark" : "light");
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          buttons = document.querySelectorAll("[data-theme-toggle]");
+          applyTheme(root.dataset.theme);
+          for (const button of buttons) {
+            button.addEventListener("click", () => {
+              preference = root.dataset.theme === "dark" ? "light" : "dark";
+              applyTheme(preference);
+              try {
+                localStorage.setItem("theme", preference);
+              } catch {
+                /* Storage may be disabled. */
+              }
+            });
+          }
+        });
+      })();
+    </script><title>No. 39: 从被老板吹成“啥都会”到 AI 模型崇拜，人类为什么总把难题外包给一个神 | KAKARROT&#39;S BLOG</title><meta name="description" content="从一场没接触过真实用户的职场对话，到晚上听正确君拆韦东奕与梁文锋，再一路打通夫妻亲子、远古图腾与今天的 AI 模型崇拜：拆解人类反复掉进“造神—毁神”死循环的四个心理学机制，附一套周一就能用的反造神自检清单。"><link rel="canonical" href="https://kakarrot.com/writing/why-we-deify-people-and-ai-models/"><link rel="alternate" type="application/rss+xml" title="KAKARROT'S BLOG" href="https://kakarrot.com/rss.xml"><meta property="og:title" content="No. 39: 从被老板吹成“啥都会”到 AI 模型崇拜，人类为什么总把难题外包给一个神"><meta property="og:description" content="从一场没接触过真实用户的职场对话，到晚上听正确君拆韦东奕与梁文锋，再一路打通夫妻亲子、远古图腾与今天的 AI 模型崇拜：拆解人类反复掉进“造神—毁神”死循环的四个心理学机制，附一套周一就能用的反造神自检清单。"><meta property="og:url" content="https://kakarrot.com/writing/why-we-deify-people-and-ai-models/"><meta property="og:type" content="article"><meta property="og:image" content="https://kakarrot.com/avatar.jpeg"><meta property="og:site_name" content="KAKARROT'S BLOG"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-12-09T00:00:00.000Z"><meta property="article:tag" content="AI 产品经理"><meta property="article:tag" content="AI 工程"><meta property="article:tag" content="产品设计"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="No. 39: 从被老板吹成“啥都会”到 AI 模型崇拜，人类为什么总把难题外包给一个神"><meta name="twitter:description" content="从一场没接触过真实用户的职场对话，到晚上听正确君拆韦东奕与梁文锋，再一路打通夫妻亲子、远古图腾与今天的 AI 模型崇拜：拆解人类反复掉进“造神—毁神”死循环的四个心理学机制，附一套周一就能用的反造神自检清单。"><meta name="twitter:image" content="https://kakarrot.com/avatar.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"No. 39: 从被老板吹成“啥都会”到 AI 模型崇拜，人类为什么总把难题外包给一个神","description":"从一场没接触过真实用户的职场对话，到晚上听正确君拆韦东奕与梁文锋，再一路打通夫妻亲子、远古图腾与今天的 AI 模型崇拜：拆解人类反复掉进“造神—毁神”死循环的四个心理学机制，附一套周一就能用的反造神自检清单。","url":"https://kakarrot.com/writing/why-we-deify-people-and-ai-models/","datePublished":"2026-12-09T00:00:00.000Z","dateModified":"2026-12-09T00:00:00.000Z","author":{"@type":"Person","name":"Kakarrot","url":"https://kakarrot.com"},"publisher":{"@type":"Person","name":"Kakarrot"},"image":"https://kakarrot.com/avatar.jpeg","keywords":"AI 产品经理, AI 工程, 产品设计"}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-T1TKDDHVNN"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T1TKDDHVNN");
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BXNkLVlH.css"><style>.article-nav[data-astro-cid-spq2esju]{gap:calc(var(--spacing) * 6);border-block-start:var(--line-divider);grid-template-columns:repeat(2,minmax(0,1fr));margin-block-start:calc(var(--spacing) * 16);padding-block-start:calc(var(--spacing) * 12);display:grid}.article-nav-link[data-astro-cid-spq2esju]{align-content:start;gap:calc(var(--spacing) / 2);inline-size:100%;max-inline-size:calc(var(--spacing) * 40);color:var(--color-gray-1100);grid-area:1/1;font-size:.9375rem;font-weight:500;text-decoration:none;display:grid}.article-nav-link[data-astro-cid-spq2esju][data-direction=next]{text-align:end;grid-column:2;justify-self:end;justify-items:end}.article-nav-label[data-astro-cid-spq2esju]{align-items:center;gap:var(--spacing);color:var(--color-gray-900);transition:color var(--dur-fast) ease-out;display:inline-flex}.article-nav-label[data-astro-cid-spq2esju] svg[data-astro-cid-spq2esju]{inline-size:calc(var(--spacing) * 4);block-size:calc(var(--spacing) * 4)}.article-nav-title[data-astro-cid-spq2esju]{overflow-wrap:anywhere}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible){color:var(--color-gray-1200)}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible) .article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}@media (width>=40rem){.article-nav-link[data-astro-cid-spq2esju]{max-inline-size:calc(var(--spacing) * 80)}}@media (prefers-contrast:more){.article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}}.article-toc[data-astro-cid-rtwlboiq]{border-block-end:var(--line-divider);margin-block-end:20px}.article-toc[data-astro-cid-rtwlboiq] summary[data-astro-cid-rtwlboiq]{width:fit-content;min-block-size:var(--nav-h);color:var(--color-muted);font-size:var(--text-small);cursor:pointer;align-content:center}.toc-list[data-astro-cid-rtwlboiq]{margin:0;padding:0 0 8px;list-style:none}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{min-height:44px;color:var(--color-body);font-size:var(--text-small);overflow-wrap:anywhere;border-inline-start:2px solid #0000;align-items:center;padding:8px 12px;line-height:1.5;text-decoration:none;display:flex}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]:is(:hover,:focus-visible,[aria-current=location]){color:var(--color-primary-text)}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq][aria-current=location]{border-inline-start-color:currentColor}.toc-subsection[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{padding-inline-start:24px}
+</style><link rel="stylesheet" href="/_astro/ProseLayout.DLFs1dY6.css"></head><body><div class="shell main-full" data-astro-cid-fbbco62y><header class="reading-toolbar" data-astro-cid-fbbco62y><a href="/writing/" class="icon-button interactive pressable" aria-label="返回写作" data-tooltip="返回写作" data-site-search-fallback data-astro-cid-fbbco62y><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-fbbco62y><path d="m10.5 6.3-5.4 5.4 5.4 5.4m-5.4-5.4h7.8a5.4 5.4 0 0 1 5.4 5.4" data-astro-cid-fbbco62y></path></svg></a><button type="button" class="icon-button interactive pressable" aria-label="复制永久链接" data-tooltip="复制永久链接" data-copy-permalink hidden data-astro-cid-fbbco62y><span class="copy-mark" data-permalink-icon aria-hidden="true" data-astro-cid-fbbco62y></span></button><p class="reading-copy-status sr-only" role="status" aria-live="polite" data-permalink-status data-astro-cid-fbbco62y></p></header><main class="reading-main article-body" data-astro-cid-fbbco62y><header class="article-header" data-astro-cid-fbbco62y><h1 class="article-title" data-astro-cid-fbbco62y>No. 39: 从被老板吹成“啥都会”到 AI 模型崇拜，人类为什么总把难题外包给一个神</h1><p class="article-dates" data-astro-cid-fbbco62y><span data-astro-cid-fbbco62y>发布 <time datetime="2026-12-09" data-astro-cid-fbbco62y>2026.12.09</time></span></p></header><details class="article-toc" data-astro-cid-rtwlboiq><summary class="interactive" data-astro-cid-rtwlboiq>文章目录</summary><nav aria-label="文章目录" data-astro-cid-rtwlboiq><ul class="toc-list" role="list" data-astro-cid-rtwlboiq><li data-astro-cid-rtwlboiq><a href="#%E6%8A%8A%E6%AD%A3%E7%A1%AE%E5%90%9B%E7%9A%84-33-%E5%88%86%E9%92%9F%E6%8B%86%E6%88%90%E4%B8%80%E6%8A%8A%E6%89%8B%E6%9C%AF%E5%88%80%E9%80%A0%E7%A5%9E%E5%88%B0%E6%AF%81%E7%A5%9E%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%AA%E6%AD%BB%E5%BE%AA%E7%8E%AF" data-astro-cid-rtwlboiq>把正确君的 33 分钟拆成一把手术刀：造神到毁神为什么是个死循环</a></li><li data-astro-cid-rtwlboiq><a href="#%E8%81%8C%E5%9C%BA%E7%8E%B0%E5%9C%BA%E4%B8%8E%E8%87%AA%E6%88%91%E7%85%A7%E9%95%9C%E5%AD%90%E6%88%91%E5%88%9A%E5%90%90%E6%A7%BD%E5%AE%8C%E8%A2%AB%E9%80%A0%E7%A5%9E%E8%BD%AC%E6%89%8B%E5%B0%B1%E7%BB%99%E5%88%AB%E4%BA%BA%E9%80%A0%E4%BA%86%E7%A5%9E" data-astro-cid-rtwlboiq>职场现场与自我照镜子：我刚吐槽完被造神，转手就给别人造了神</a></li><li data-astro-cid-rtwlboiq><a href="#%E9%80%A0%E7%A5%9E%E6%97%A0%E5%A4%84%E4%B8%8D%E5%9C%A8%E5%9B%9B%E5%A5%97%E5%9C%BA%E6%99%AF%E8%B7%91%E7%9A%84%E6%98%AF%E5%90%8C%E4%B8%80%E8%A1%8C%E8%B4%A3%E4%BB%BB%E5%A4%96%E5%8C%85%E4%BB%A3%E7%A0%81" data-astro-cid-rtwlboiq>造神无处不在：四套场景，跑的是同一行“责任外包”代码</a></li><li data-astro-cid-rtwlboiq><a href="#%E4%BB%8E%E8%BF%9C%E5%8F%A4%E5%9B%BE%E8%85%BE%E5%88%B0-ai-%E6%A8%A1%E5%9E%8B%E5%B4%87%E6%8B%9C%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B2%A1%E4%BA%BA%E6%8B%9C-mysql%E5%94%AF%E7%8B%AC%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8C%89%E4%B8%AD%E4%BA%86%E5%9B%BE%E8%85%BE%E5%BC%80%E5%85%B3" data-astro-cid-rtwlboiq>从远古图腾到 AI 模型崇拜：为什么没人拜 MySQL，唯独大模型按中了图腾开关</a></li><li data-astro-cid-rtwlboiq><a href="#%E8%AF%B8%E7%A5%9E%E7%9A%84%E9%BB%84%E6%98%8F%E4%B9%8B%E5%90%8E%E4%B8%80%E5%A5%97%E5%91%A8%E4%B8%80%E5%B0%B1%E8%83%BD%E7%94%A8%E7%9A%84%E5%8F%8D%E9%80%A0%E7%A5%9E-3-%E6%AD%A5%E8%87%AA%E6%A3%80%E6%B8%85%E5%8D%95" data-astro-cid-rtwlboiq>诸神的黄昏之后：一套周一就能用的“反造神 3 步自检清单”</a></li><li data-astro-cid-rtwlboiq><a href="#%E6%9C%80%E5%90%8E%E7%95%99%E4%B8%A4%E6%9D%A1%E8%AF%9A%E5%AE%9E%E8%BE%B9%E7%95%8C" data-astro-cid-rtwlboiq>最后留两条诚实边界</a></li></ul></nav></details><div class="prose prose-body" data-astro-cid-fbbco62y><figure class="project-cover border-overlay"><img src="/images/writing/why-we-deify-people-and-ai-models/cover.webp" alt="暖纸铜版画风格：工程师工作台蓝图上裂开的机械神像底座，一枚琥珀金色铅垂悬在裂缝正前方校准偏差" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async"></figure><p>昨天下午，我刚和同事吐槽完项目连一个真实用户都没接触、token 扣扣搜搜、每天把那点功能翻来覆去地拆了合。转头同事告诉我，老板之前面试他时一直在吹我——设计、产品、技术“全都要”，甚至“啥都会”。</p>
+<p>晚上开车回家，我点开 YouTube 上正确君（<code>@MrCorrrect</code>）那期<a href="https://www.youtube.com/watch?v=eGc_kvfyzPM">讲韦东奕卖教辅的视频</a>（也可看<a href="https://x.com/MrCorrrect/status/2093712065479545183">正确君在 X 上的原推</a>）。听到一半，后背突然一凉。</p>
+<p>白天我还在微信里跟同事开玩笑：“你没问梁文锋咋来咱公司了？”晚上视频里，正确君正好把梁文锋和韦东奕放在一起拆解“机械降神”。</p>
+<p>我竟然也成了别人眼里的“神”？</p>
+<p>一路开回家，我想通了一件比吃瓜刺骨得多的事：<strong>造神从来不是热搜里的奇观。从职场画饼、夫妻亲子、日常主观判断，到远古图腾和今天 AI 圈每天上演的模型崇拜，底层代码一行都没改过。</strong></p>
+<p><strong>造神外包的从来不只是焦虑，还有最值钱的两样东西：主体性和责任。</strong> 只要把一个人或一个 AI 模型捧上神坛，事情搞砸了，就不用自己背锅。</p>
+<p>文末我整理了一套带具体场景话术的“<strong>反造神 3 步自检清单</strong>”，不管你是在带团队、处关系，还是在给业务评估 AI 模型，周一上班就能直接拿来用。</p>
+<h2 id="把正确君的-33-分钟拆成一把手术刀造神到毁神为什么是个死循环">把正确君的 33 分钟拆成一把手术刀：造神到毁神为什么是个死循环</h2>
+<p>正确君那期视频之所以比普通吃瓜评论深得多，在于他用了 5 个极硬的分析动作：换主语照妖（普通教授编练习册很正常，换成韦东奕就变“怎么开始赚钱了”）、把神还原成人（拆开“IMO 有答案的迷宫”与“偏微分方程无地图的森林”）、纵横对照（胡适对照陈景润 + 扫地僧）、跨行抽公因式（钟南山、张文宏、梁文锋、韦东奕），再拉一条 30 年时间轴看神格折旧加速（韩寒 10 年 → 刘翔 4 年 → 丁真几周 → 姜萍同步开播）。</p>
+<p>拧干之后，他真正递给我们的是一套在任何场景都能用的 4 步底层公式：</p>
+<ol>
+<li><strong>焦虑起手（因果是反的）</strong>：不是因为某人完美大家才造神，而是<strong>先有自己解不开的复杂黑箱，再找一个具象的人填进去</strong>，向他索要确定性。在心理学上，这叫 <strong>控制错觉（Illusion of Control）</strong>——人受不了“我无能为力”，供起一个神，至少觉得局面还在掌控里。</li>
+<li><strong>光环效应 + 单方面写说明书</strong>：外行看不懂偏微分方程，但看得懂吃馒头、不爱钱。大脑很省电，拿到 1 个正面特征，就会触发 <strong>光环效应（Halo Effect）</strong>，自动把没见过的 9 个维度涂满金漆，再单方面替他签发一份“纯洁 / 全能说明书”。</li>
+<li><strong>心理契约违约</strong>：韦东奕没承诺过不卖书，丁真没承诺过不抽电子烟。等对方做了一件再正常不过的普通人事，旁观者触发的不是事实纠错，而是组织行为学里说的 <strong>心理契约违约（Psychological Contract Breach）</strong>——拿着自己单方面拟的隐形合同，去抓对方违约。</li>
+<li><strong>向下比较修复自尊</strong>：造神（向上比较）修复<strong>外部世界</strong>，让你觉得还有希望；毁神（向下比较）修复<strong>内部自尊</strong>——牛顿炒股也亏钱，天才也爱钱，原来我没那么差。积木搭得越高，塌下来越爽。</li>
+</ol>
+<p><img src="/images/writing/why-we-deify-people-and-ai-models/deification-engine.webp" alt="造神到毁神 4 步死循环机制图与 30 年神格折旧加速时间轴"></p>
+<p>最残酷的是最后一步之后：塌房带来的心理平衡只管一阵子，原来的黑箱问题根本没解决。于是焦虑回潮，大家转身寻找下一个神。</p>
+<p>这套机器离开热搜照样运转。甚至就在昨天下午，它刚在我自己头上完整跑了一遍。</p>
+<h2 id="职场现场与自我照镜子我刚吐槽完被造神转手就给别人造了神">职场现场与自我照镜子：我刚吐槽完被造神，转手就给别人造了神</h2>
+<p>下午和同事聊系统时，我们俩卡在同一个痛点上：团队缺针对具体问题的定量测试，我也没接触过一个真实可落地的用户场景。</p>
+<p>同事引用了一句挺宏大的话，大意是“好的设计原则要穿越模型迭代周期”，然后补了句：老板估计觉得你该干这种事，而不是局限在用户和实现层面。</p>
+<p>我直接回了他：连基本 token 都扣扣搜搜，还聊这个？接着我把产品经理和设计师的真实分工列了一遍——需求、功能、UI、UX、数据、售前、增长——问他，你说老板要的是哪一种？</p>
+<p>他回我三个字：“全部要。”</p>
+<p>紧接着又补了句：“甚至想让你懂技术。”他回忆自己笔试那天，一边给 Claude Code 点确认，一边听老板在旁边吹招来的产品经理“啥都会”“技术也懂”。入职前，老板也确实一直想让我当合伙人；我当时明确拒绝了管理层和合伙人头衔，说先把具体事情干成再谈别的。</p>
+<p>用上面的公式一套，这场荒诞一下就透明了。</p>
+<p>面对“没用户、没闭环、不知道怎么做才对”的系统级难题，最累的做法是跑客户、定边界、搭评测、砍需求；最省力的做法就是<strong>机械降神</strong>——靠光环效应把“产品 + 设计 + 技术 + 穿越周期的范式”全塞进一个岗位标签里。只要相信招来的是个全能救世主，就获得了控制错觉；万一最后没跑通，责任也能顺理成章地外包出去。</p>
+<p>可真正让我坐不住的，不是老板怎么看我，而是我往下翻了半屏聊天记录，看到了我自己打的几句话。</p>
+<p>同事以为公司给我开了超高工资，我顺手回他：</p>
+<blockquote>
+<p>“那种人不看工资的，只看平台和价值。”</p>
+</blockquote>
+<p>我甚至自己给自己出了道题：除非一年给 1 亿年薪，估计有大佬来。结果下一秒我又亲手补了句：</p>
+<blockquote>
+<p>“真正图这 1 亿的人，认知也不会成为 AI 大佬。”</p>
+</blockquote>
+<p>打完这句话的 4 个小时后，我在车里听见正确君问：为什么大家那么需要韦东奕不爱钱？</p>
+<p>我当场哑火。</p>
+<p>我白天刚刚反感老板给我贴全能标签，转头就在同一场对话里，替一群我根本没共事过的“AI 大佬”单方面签发了一份心理契约——默认顶尖高手就该视金钱如粪土；一旦假设他为了 1 亿年薪动心，我就立刻取消了他的“大佬”资格。</p>
+<p>原来造神不需要你是老板，也不需要你在热搜评论区。<strong>只要你在脑子里用一个完美标签代替了具体了解，你就在造神。</strong></p>
+<p><img src="/images/writing/why-we-deify-people-and-ai-models/workplace-chat.webp" alt="下午与同事的微信对话脱敏截图：没有体感、没有反馈、没有产出、没有循环"></p>
+<h2 id="造神无处不在四套场景跑的是同一行责任外包代码">造神无处不在：四套场景，跑的是同一行“责任外包”代码</h2>
+<p>顺着这条线往下看，生活里大量让人筋疲力尽的烂账，其实都是同一个程序换了皮肤。</p>
+<p><img src="/images/writing/why-we-deify-people-and-ai-models/four-scenes-loop.webp" alt="四套日常场景里的同一行责任外包代码四象限卡片墙"></p>
+<p><strong>老板与员工之间</strong>：方向没想清、业务跑不通，老板把高薪招来的“空降兵”捧成救世主，不给真实权限也不给用户闭环，只等奇迹发生。三个月没出奇迹，迅速从“全能人才”跌成“水货”，再换下一个神——业务本身的问题，从来没人真正拆过。</p>
+<p><strong>夫妻之间</strong>：恋爱时把伴侣当成情绪兜底器与人生避风港，私下签好一份“永远情绪稳定、永远懂我委屈”的隐形心理契约。婚后对方只要露出一次普通人的疲惫、自私或无能，委屈瞬间翻成违约审判：“你变了，我看错人了。”</p>
+<p><strong>父母与孩子之间</strong>：更常见的是双向造神。父母把没走通的阶层焦虑押在孩子身上，把试卷分数等同于人格价值；孩子小时候把父母当成无所不能的靠山，长大后发现父母也有局限和软弱，轻则长久失望，重则彻底幻灭。</p>
+<p><strong>主观判断里</strong>：我们对行业大 V、开源作者甚至陌生人，只要看不懂他的真实工作细节，就本能地抓一两个外显特征（低调、朴素、说话硬气），靠光环效应一次性补完整个形象。</p>
+<p>这四个场景背后，藏着人类戒不掉造神的真正原因：<strong>造神是逃避“承担责任与支付拆解成本”的最廉价手段。</strong> 只要把确定性外包给一个具体的人，失败时你就只需要指着那个“塌房的神”说一声“我看错你了”，而不必面对真正难啃的现实。</p>
+<h2 id="从远古图腾到-ai-模型崇拜为什么没人拜-mysql唯独大模型按中了图腾开关">从远古图腾到 AI 模型崇拜：为什么没人拜 MySQL，唯独大模型按中了图腾开关</h2>
+<p>把时间轴拉长到文明尺度，这件事在今天的 AI 行业里正以最高频的方式重演。</p>
+<p>远古部落面对雷电、瘟疫和歉收，那是完全无法拆解的自然黑箱。人受不了纯粹的失控感，于是刻出图腾、供起神明；求雨不灵时，古人甚至会把神像抬出去暴晒鞭打。</p>
+<p>可你有没有想过一个问题：<strong>MySQL、Nginx、Excel 同样复杂，为什么从来没人拜传统软件，唯独 AI 大模型一发布，全网就开始造神？</strong></p>
+<p>因为传统软件是确定性的——输入 A 永远输出 B，报错了就查日志修代码，它没有“神性”的空间。</p>
+<p>但 AI 大模型同时踩中了三个跟远古“神谕”完全重合的特征：<strong>概率黑箱 + 拟人对话 + 偶发涌现奇迹</strong>。</p>
+<p>心理学里有一个极其经典的实验，叫斯金纳的“<strong>鸽子迷信实验</strong>”（间歇性强化，Intermittent Reinforcement）：给箱子里的鸽子随机、不可预测地掉落食物，鸽子很快就会把掉食物前一秒自己碰巧做的动作（转圈、点头、拍翅膀）当成“召唤食物的仪式”，疯狂重复。</p>
+<p><strong>不可预测的偶发奖励，比稳定奖励更能催生迷信与崇拜。</strong></p>
+<p>远古求雨，十次里碰巧灵一次，图腾就被封神了；今天的 AI 圈几乎一模一样：</p>
+<ul>
+<li>早期写 Prompt 真的像念咒语——让模型“深呼吸”、威胁它“做不好扣工资”，因为偶尔撞出过一次惊艳结果；</li>
+<li>每次新一代模型发布，朋友圈和 X 信息流立刻把 Benchmark 跑分当成现代人的算命签，今天喊“某某圣”，跳票两周就开始骂；</li>
+<li>更普遍的现场是：<strong>无数团队不肯花 2 天看 50 条真实用户的 bad case、不建评测集、不做上下文治理，却愿意花 2 个月等下一代基座模型发布来“自动修好”烂业务。</strong></li>
+</ul>
+<p><img src="/images/writing/why-we-deify-people-and-ai-models/totem-to-ai.webp" alt="传统确定性软件与概率性 AI 大模型触发斯金纳间歇性强化开关的左右双翼对比图"></p>
+<p>一旦把模型真放进生产环境，发现它有幻觉、会遗忘约束、token 成本算不过账，舆论立刻像古人鞭打求雨不灵的神像一样瞬间反噬——“AI 全是泡沫”“也就这水平”“智商税”。</p>
+<p>把模型当神供着的人，和把员工当全能神招进来的人，犯的是同一个错：<strong>拒绝把问题拆小，拒绝把东西放进真实世界里验收。</strong></p>
+<h2 id="诸神的黄昏之后一套周一就能用的反造神-3-步自检清单">诸神的黄昏之后：一套周一就能用的“反造神 3 步自检清单”</h2>
+<p>正确君在视频结尾借瓦格纳《诸神的黄昏》抛了一个很扎心的问题：当神终于都倒下了，剩下的是什么？</p>
+<p>只有两种可能。一种是<strong>成熟（人的黎明）</strong>——数学家就是数学家，可以很强也可以卖练习册；一种是<strong>犬儒（谁都不信的长夜）</strong>——看到谁优秀都说“肯定是包装”，看到谁用 AI 都说“全是智商税”。</p>
+<p>真正的成熟，不是把所有神砸烂然后冷嘲热讽，而是把神请下神坛，<strong>老老实实翻开那本练习册，看看题出得好不好</strong>。</p>
+<p>下面是我给自己定的一套“<strong>反造神 3 步自检清单</strong>”，带具体场景话术：</p>
+<pre class="astro-code astro-code-themes quiet-light quiet-dark" style="--shiki-light:var(--syntax-light-default);--shiki-dark:var(--syntax-dark-default);--shiki-light-bg:var(--color-preview-bg);--shiki-dark-bg:var(--color-preview-bg); overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>【反造神 3 步自检清单 · 带场景话术】</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>1. 拆黑箱（破除光环效应：把“人格评价”强行翻译成“边界条件”）</span></span>
+<span class="line"><span>   - 对老板 / 协作方：不说“我都能接”，改成“当前资源下，这周我先拿 1 个具体场景交付 X，其余 Y 和 Z 暂不在本次范围”。</span></span>
+<span class="line"><span>   - 对 AI 模型：不问“哪个模型最强”，改成“拿我业务里 20 条真实 bad case 跑一遍，谁的通过率和成本最稳”。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>2. 撕说明书（阻止心理契约违约：把没签字的期待摆上台面）</span></span>
+<span class="line"><span>   - 对亲密关系 / 同事：感到失望时先自查——对方违背的是“明确答应过的事”，还是我脑补出来的“应该”？</span></span>
+<span class="line"><span>   - 对自己：每当想给某人贴“绝不看钱 / 肯定水货”的标签，立刻停住，检查自己掌握的一手事实有几条。</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>3. 留退路（对抗控制错觉与犬儒：在神化与全盘否定之间卡住“真实可用区”）</span></span>
+<span class="line"><span>   - 给人和模型都预留“会出错、要成本、有上限”的容错位，不因一次失手判死刑。</span></span>
+<span class="line"><span>   - 验收标准永远盯住“最小真实闭环”：不听穿越周期的宏大范式，先让 1 个真实用户用上、拿到 1 条真实反馈。</span></span></code></pre>
+<h2 id="最后留两条诚实边界">最后留两条诚实边界</h2>
+<p>写完这篇，我先把自己的两处边界交代清楚：</p>
+<ol>
+<li><strong>职场现场只代表我这一侧的视角</strong>：我只亲历了自己和同事的对话、以及项目还没接上真实用户的憋屈，并没有在场听过老板面试时的原话。我无意评判任何具体个人，想拆的只是“业务无闭环 + 信息不对称”时，我们每个人都容易掉进去的造神与责任外包结构。</li>
+<li><strong>去神化不等于滑向犬儒</strong>：撕掉对人、对关系、对 AI 模型的完美滤镜后，最容易滑向的不是清醒，而是“公司全是草台班子 / AI 全是泡沫”。承认模型有幻觉、承认产品经理不能包打天下、承认高手也会谈钱，不是为了证明它们没用，而是为了终于能在真实边界里把事干成。</li>
+</ol>
+<p>下次我再想顺口打出“那种人不看工资的”之前，我会先把后半句咽回去。</p>
+<p>不造神，不毁神，也别站上神坛。</p>
+<p><em>本文首发于 <a href="https://x.com/Kakarrot_me/status/2130552877362057342">X Articles</a>，排版已按本站阅读规范重新适配。</em></p>
+</div><nav class="article-nav" aria-label="相邻文章" data-astro-cid-spq2esju><a href="/writing/inkforge-content-workflow/" class="article-nav-link interactive" rel="prev" data-direction="prev" data-astro-cid-spq2esju><span class="article-nav-label" data-astro-cid-spq2esju><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-spq2esju><path d="m12 5-7 7 7 7M5 12h14" data-astro-cid-spq2esju></path></svg>上一篇</span><span class="article-nav-title" data-astro-cid-spq2esju>No. 38: 我为什么把创作流程做成了 Inkforge</span></a></nav></main></div><dialog class="image-preview" aria-label="图片预览" data-astro-cid-2qahujgl><div class="image-preview-viewport" data-astro-cid-2qahujgl><button type="button" class="image-preview-size" aria-label="切换原图尺寸" aria-pressed="false" autofocus data-astro-cid-2qahujgl><img class="image-preview-image" alt="" data-astro-cid-2qahujgl></button></div></dialog><script type="module">var e=document.querySelector(`.image-preview`),t=e?.querySelector(`.image-preview-image`),n=e?.querySelector(`.image-preview-size`),r=e?.querySelector(`.image-preview-viewport`);e&&t&&n&&r&&typeof e.showModal==`function`&&(document.querySelectorAll(`.prose-body > img, .prose-body p > img:only-child, .prose-body figure > img`).forEach(n=>{if(n.closest(`a, button`))return;let r=document.createElement(`button`);r.type=`button`,r.className=`image-preview-trigger`,r.ariaLabel=n.alt?`放大图片：${n.alt}`:`放大图片`,r.setAttribute(`aria-haspopup`,`dialog`),n.before(r),r.append(n),r.addEventListener(`click`,()=>{t.alt=n.alt,t.src=n.src,r.focus({preventScroll:!0}),e.showModal()})}),n.addEventListener(`click`,e=>{if(n.ariaPressed===`true`){n.ariaPressed=`false`,r.scrollTo(0,0);return}let i=t.getBoundingClientRect(),a=e.detail?(e.clientX-i.left)/i.width:.5,o=e.detail?(e.clientY-i.top)/i.height:.5;n.ariaPressed=`true`,r.scrollTo(a*t.offsetWidth-r.clientWidth/2,o*t.offsetHeight-r.clientHeight/2)}),e.addEventListener(`click`,t=>{t.target===e&&e.close()}),e.addEventListener(`close`,()=>{n.ariaPressed=`false`,t.removeAttribute(`src`)}));</script><dialog class="site-search" id="site-search" aria-labelledby="site-search-title" data-astro-cid-bc2x4e7i><header class="site-search__header" data-astro-cid-bc2x4e7i><h2 class="sr-only" id="site-search-title" data-astro-cid-bc2x4e7i>站内搜索</h2><div class="site-search__field" data-astro-cid-bc2x4e7i><label class="sr-only" for="site-search-input" data-astro-cid-bc2x4e7i>搜索项目和文章</label><div class="site-search__input-scale" data-astro-cid-bc2x4e7i><input id="site-search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" aria-describedby="site-search-keys" placeholder="搜索标题、主题或章节" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-astro-cid-bc2x4e7i></div></div></header><form method="dialog" class="site-search__close-form" data-astro-cid-bc2x4e7i><button type="submit" class="site-search__close interactive pressable" aria-label="关闭搜索" data-astro-cid-bc2x4e7i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-bc2x4e7i><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" data-astro-cid-bc2x4e7i></path></svg></button></form><div class="site-search__summary" data-astro-cid-bc2x4e7i><p class="site-search__message" data-search-status role="status" data-astro-cid-bc2x4e7i></p><button type="button" class="site-search__action interactive" data-search-more aria-controls="site-search-results" hidden data-astro-cid-bc2x4e7i>查看全部结果</button></div><div class="site-search__scroll" data-astro-cid-bc2x4e7i><button type="button" class="site-search__action interactive" data-search-retry hidden data-astro-cid-bc2x4e7i>重试</button><button type="button" class="site-search__action interactive" data-search-clear hidden data-astro-cid-bc2x4e7i>清除关键词</button><div id="site-search-results" role="listbox" aria-label="搜索结果" hidden data-astro-cid-bc2x4e7i></div></div><footer class="site-search__keys" id="site-search-keys" data-astro-cid-bc2x4e7i><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↑</kbd><kbd data-astro-cid-bc2x4e7i>↓</kbd> 选择</span><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↵</kbd> 确认</span><span data-astro-cid-bc2x4e7i><kbd class="site-search__esc" data-astro-cid-bc2x4e7i>esc</kbd> 关闭</span></footer></dialog><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.vpCb8PMs.js"></script></body></html><script type="module" src="/_astro/ProseLayout.astro_astro_type_script_index_0_lang.Uez8a8dk.js"></script>

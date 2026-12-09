@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseFrontmatter } from 'astro/markdown';
 
 const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -29,36 +30,6 @@ const errors = [];
 
 function addError(file, message) {
   errors.push(`${path.relative(ROOT, file)}: ${message}`);
-}
-
-function parseFrontmatter(content) {
-  const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) return { fm: '', body: content, data: {} };
-  const fm = match[1];
-  const body = match[2];
-  const data = {};
-
-  const lines = fm.split('\n');
-  let currentKey = null;
-  for (const line of lines) {
-    const listMatch = line.match(/^\s+-\s*(.+)$/);
-    if (listMatch && currentKey) {
-      if (!Array.isArray(data[currentKey])) data[currentKey] = [];
-      data[currentKey].push(listMatch[1].trim().replace(/^["']|["']$/g, ''));
-      continue;
-    }
-    const kvMatch = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
-    if (kvMatch) {
-      currentKey = kvMatch[1];
-      const rawVal = kvMatch[2].trim();
-      if (rawVal === '') {
-        data[currentKey] = [];
-      } else {
-        data[currentKey] = rawVal.replace(/^["']|["']$/g, '');
-      }
-    }
-  }
-  return { fm, body, data };
 }
 
 function stripNonProse(body) {
@@ -143,12 +114,38 @@ function checkCommonBody(file, body) {
 
 function checkCollection(dir, type) {
   const fullDir = path.join(ROOT, 'src/content', dir);
-  const files = fs.readdirSync(fullDir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).sort();
+  const files = fs.globSync('**/[^_]*.{md,mdx}', { cwd: fullDir }).sort();
+  const articleNumbers = new Map();
+  const permalinks = new Map();
 
   for (const filename of files) {
     const file = path.join(fullDir, filename);
+    if (!fs.statSync(file).isFile()) continue;
+    if (path.dirname(filename) !== '.') {
+      addError(file, '文件须直接放在栏目目录下');
+    }
+
     const content = fs.readFileSync(file, 'utf8');
-    const { body, data } = parseFrontmatter(content);
+    let parsed;
+    try {
+      parsed = parseFrontmatter(content);
+    } catch (error) {
+      addError(file, `frontmatter 解析失败：${error.message}`);
+      continue;
+    }
+    const { content: body, frontmatter: data } = parsed;
+    const title = typeof data.title === 'string' ? data.title : '';
+    if (path.parse(filename).name !== title) {
+      addError(file, '去掉扩展名后的文件名必须与完整 title 逐字一致，包括编号、空格与标点');
+    }
+    const slug = data.slug;
+    if (typeof slug !== 'string' || !slug.trim()) {
+      addError(file, '须显式填写非空字符串 slug 以固定永久链接');
+    } else if (permalinks.has(slug)) {
+      addError(file, `永久链接 /${dir}/${slug}/ 已用于 ${permalinks.get(slug)}`);
+    } else {
+      permalinks.set(slug, filename);
+    }
 
     checkCommonBody(file, body);
 
@@ -156,8 +153,9 @@ function checkCollection(dir, type) {
     if (data.logo) checkLocalAsset(file, 'logo', data.logo);
 
     if (type === 'vibe-coding') {
-      if (data.title && data.title.includes('—')) {
-        addError(file, `vibe-coding 标题应使用全角冒号“：”而非破折号“—”：${data.title}`);
+      const parts = title.match(/^([^：]+)：(.+)$/);
+      if (!parts || parts[1] !== parts[1].trim() || parts[2] !== parts[2].trim() || title.includes('—')) {
+        addError(file, 'vibe-coding 标题应使用“项目名：一句话定位”格式，使用全角冒号');
       }
       if (!data.cover) {
         addError(file, 'vibe-coding 缺少 cover 字段');
@@ -168,6 +166,15 @@ function checkCollection(dir, type) {
     }
 
     if (type === 'writing') {
+      const number = title.match(/^No\. ([1-9]\d*): \S.*$/)?.[1];
+      if (!number) {
+        addError(file, 'writing 标题应使用“No. N: 文章标题”格式，N 为无前导零的正整数');
+      } else if (articleNumbers.has(number)) {
+        addError(file, `writing 编号 No. ${number} 已用于 ${articleNumbers.get(number)}`);
+      } else {
+        articleNumbers.set(number, filename);
+      }
+
       const tags = Array.isArray(data.tags) ? data.tags : [];
       if (tags.length === 0 || tags.length > 4) {
         addError(file, `writing 标签数量应为 1–4 个（当前 ${tags.length} 个）`);
