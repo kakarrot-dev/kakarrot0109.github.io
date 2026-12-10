@@ -5,11 +5,10 @@ interface Props {
   summary?: string;
   date?: { iso: string; label: string; topic?: string };
   icon?: string;
-  titlePrefix?: string;
   heading?: boolean;
 }
 
-const { title, href, summary, date, icon, titlePrefix, heading = false } = Astro.props;
+const { title, href, summary, date, icon, heading = false } = Astro.props;
 const Title = heading ? "h2" : "span";
 const Wrapper = heading ? "div" : "span";
 ---
@@ -27,7 +26,7 @@ const Wrapper = heading ? "div" : "span";
     </span>
     <Wrapper class="index-copy">
       <Title class="index-title">
-        {titlePrefix && <span class="sr-only">{titlePrefix}{" "}</span>}{title}<span class="row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg></span>
+        {title}<span class="row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg></span>
       </Title>
       {summary && <span class="index-meta">{summary}</span>}
       {date && (date.topic ? (
