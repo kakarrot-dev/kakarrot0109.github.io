@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fcfcfc"><script>
+      (function () {
+        const root = document.documentElement;
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let buttons = [];
+        let preference;
+
+        root.classList.add("js");
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") preference = stored;
+        } catch {
+          /* Storage may be disabled. */
+        }
+
+        function applyTheme(theme) {
+          const isDark = theme === "dark";
+          root.dataset.theme = theme;
+          root.classList.toggle("dark", isDark);
+          root.classList.toggle("light", !isDark);
+          themeColor.content = isDark ? "#101010" : "#fcfcfc";
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(isDark));
+            button.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+          }
+        }
+
+        applyTheme(preference ?? (colorScheme.matches ? "dark" : "light"));
+        colorScheme.addEventListener("change", ({ matches }) => {
+          if (!preference) applyTheme(matches ? "dark" : "light");
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          buttons = document.querySelectorAll("[data-theme-toggle]");
+          applyTheme(root.dataset.theme);
+          for (const button of buttons) {
+            button.addEventListener("click", () => {
+              preference = root.dataset.theme === "dark" ? "light" : "dark";
+              applyTheme(preference);
+              try {
+                localStorage.setItem("theme", preference);
+              } catch {
+                /* Storage may be disabled. */
+              }
+            });
+          }
+        });
+      })();
+    </script><title>No. 40: 魔兽世界无限服，两个侏儒的满级 PvP 专业清单 | KAKARROT&#39;S BLOG</title><meta name="description" content="联盟戒律牧师选工程和裁缝，盗贼选工程和炼金。两号各做哪些拾绑饰品，哪些地精道具买来就能用，什么时候才值得洗工程。"><link rel="canonical" href="https://kakarrot.com/writing/wow-forever-pvp-engineering/"><link rel="alternate" type="application/rss+xml" title="KAKARROT'S BLOG" href="https://kakarrot.com/rss.xml"><meta property="og:title" content="No. 40: 魔兽世界无限服，两个侏儒的满级 PvP 专业清单"><meta property="og:description" content="联盟戒律牧师选工程和裁缝，盗贼选工程和炼金。两号各做哪些拾绑饰品，哪些地精道具买来就能用，什么时候才值得洗工程。"><meta property="og:url" content="https://kakarrot.com/writing/wow-forever-pvp-engineering/"><meta property="og:type" content="article"><meta property="og:image" content="https://kakarrot.com/avatar.jpeg"><meta property="og:site_name" content="KAKARROT'S BLOG"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-12-11T00:00:00.000Z"><meta property="article:tag" content="魔兽世界"><meta property="article:tag" content="个人博客"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="No. 40: 魔兽世界无限服，两个侏儒的满级 PvP 专业清单"><meta name="twitter:description" content="联盟戒律牧师选工程和裁缝，盗贼选工程和炼金。两号各做哪些拾绑饰品，哪些地精道具买来就能用，什么时候才值得洗工程。"><meta name="twitter:image" content="https://kakarrot.com/avatar.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"No. 40: 魔兽世界无限服，两个侏儒的满级 PvP 专业清单","description":"联盟戒律牧师选工程和裁缝，盗贼选工程和炼金。两号各做哪些拾绑饰品，哪些地精道具买来就能用，什么时候才值得洗工程。","url":"https://kakarrot.com/writing/wow-forever-pvp-engineering/","datePublished":"2026-12-11T00:00:00.000Z","dateModified":"2026-12-11T00:00:00.000Z","author":{"@type":"Person","name":"Kakarrot","url":"https://kakarrot.com"},"publisher":{"@type":"Person","name":"Kakarrot"},"image":"https://kakarrot.com/avatar.jpeg","keywords":"魔兽世界, 个人博客"}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-T1TKDDHVNN"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T1TKDDHVNN");
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BXNkLVlH.css"><style>.article-nav[data-astro-cid-spq2esju]{gap:calc(var(--spacing) * 6);border-block-start:var(--line-divider);grid-template-columns:repeat(2,minmax(0,1fr));margin-block-start:calc(var(--spacing) * 16);padding-block-start:calc(var(--spacing) * 12);display:grid}.article-nav-link[data-astro-cid-spq2esju]{align-content:start;gap:calc(var(--spacing) / 2);inline-size:100%;max-inline-size:calc(var(--spacing) * 40);color:var(--color-gray-1100);grid-area:1/1;font-size:.9375rem;font-weight:500;text-decoration:none;display:grid}.article-nav-link[data-astro-cid-spq2esju][data-direction=next]{text-align:end;grid-column:2;justify-self:end;justify-items:end}.article-nav-label[data-astro-cid-spq2esju]{align-items:center;gap:var(--spacing);color:var(--color-gray-900);transition:color var(--dur-fast) ease-out;display:inline-flex}.article-nav-label[data-astro-cid-spq2esju] svg[data-astro-cid-spq2esju]{inline-size:calc(var(--spacing) * 4);block-size:calc(var(--spacing) * 4)}.article-nav-title[data-astro-cid-spq2esju]{overflow-wrap:anywhere}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible){color:var(--color-gray-1200)}.article-nav-link[data-astro-cid-spq2esju]:is(:hover,:focus-visible) .article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}@media (width>=40rem){.article-nav-link[data-astro-cid-spq2esju]{max-inline-size:calc(var(--spacing) * 80)}}@media (prefers-contrast:more){.article-nav-label[data-astro-cid-spq2esju]{color:var(--color-gray-1100)}}.article-toc[data-astro-cid-rtwlboiq]{border-block-end:var(--line-divider);margin-block-end:20px}.article-toc[data-astro-cid-rtwlboiq] summary[data-astro-cid-rtwlboiq]{width:fit-content;min-block-size:var(--nav-h);color:var(--color-muted);font-size:var(--text-small);cursor:pointer;align-content:center}.toc-list[data-astro-cid-rtwlboiq]{margin:0;padding:0 0 8px;list-style:none}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{min-height:44px;color:var(--color-body);font-size:var(--text-small);overflow-wrap:anywhere;border-inline-start:2px solid #0000;align-items:center;padding:8px 12px;line-height:1.5;text-decoration:none;display:flex}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]:is(:hover,:focus-visible,[aria-current=location]){color:var(--color-primary-text)}.toc-list[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq][aria-current=location]{border-inline-start-color:currentColor}.toc-subsection[data-astro-cid-rtwlboiq] a[data-astro-cid-rtwlboiq]{padding-inline-start:24px}
+</style><link rel="stylesheet" href="/_astro/ProseLayout.DLFs1dY6.css"></head><body><div class="shell main-full" data-astro-cid-fbbco62y><header class="reading-toolbar" data-astro-cid-fbbco62y><a href="/writing/" class="icon-button interactive pressable" aria-label="返回写作" data-tooltip="返回写作" data-site-search-fallback data-astro-cid-fbbco62y><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-fbbco62y><path d="m10.5 6.3-5.4 5.4 5.4 5.4m-5.4-5.4h7.8a5.4 5.4 0 0 1 5.4 5.4" data-astro-cid-fbbco62y></path></svg></a><button type="button" class="icon-button interactive pressable" aria-label="复制永久链接" data-tooltip="复制永久链接" data-copy-permalink hidden data-astro-cid-fbbco62y><span class="copy-mark" data-permalink-icon aria-hidden="true" data-astro-cid-fbbco62y></span></button><p class="reading-copy-status sr-only" role="status" aria-live="polite" data-permalink-status data-astro-cid-fbbco62y></p></header><main class="reading-main article-body" data-astro-cid-fbbco62y><header class="article-header" data-astro-cid-fbbco62y><h1 class="article-title" data-astro-cid-fbbco62y>No. 40: 魔兽世界无限服，两个侏儒的满级 PvP 专业清单</h1><p class="article-dates" data-astro-cid-fbbco62y><span data-astro-cid-fbbco62y>发布 <time datetime="2026-12-11" data-astro-cid-fbbco62y>2026.12.11</time></span></p></header><details class="article-toc" data-astro-cid-rtwlboiq><summary class="interactive" data-astro-cid-rtwlboiq>文章目录</summary><nav aria-label="文章目录" data-astro-cid-rtwlboiq><ul class="toc-list" role="list" data-astro-cid-rtwlboiq><li data-astro-cid-rtwlboiq><a href="#%E4%B8%A4%E4%B8%AA%E5%8F%B7%E5%90%84%E8%87%AA%E5%8E%BB%E9%93%81%E7%82%89%E5%A0%A1%E5%81%9A%E4%BB%80%E4%B9%88" data-astro-cid-rtwlboiq>两个号各自去铁炉堡做什么</a></li><li data-astro-cid-rtwlboiq><a href="#%E8%BF%9B%E6%88%98%E5%9C%BA%E5%89%8D%E5%93%AA%E4%BA%9B%E9%81%93%E5%85%B7%E7%9B%B4%E6%8E%A5%E4%B9%B0" data-astro-cid-rtwlboiq>进战场前，哪些道具直接买</a></li><li data-astro-cid-rtwlboiq><a href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E6%89%8D%E5%80%BC%E5%BE%97%E4%BB%8E%E4%BE%8F%E5%84%92%E8%BD%AC%E5%9C%B0%E7%B2%BE" data-astro-cid-rtwlboiq>什么时候才值得从侏儒转地精</a></li><li data-astro-cid-rtwlboiq><a href="#%E6%88%92%E5%BE%8B%E7%89%A7%E7%9A%84%E8%A3%81%E7%BC%9D%E5%85%88%E7%9C%8B%E8%BA%AB%E4%B8%8A%E7%BC%BA%E5%93%AA%E4%B8%80%E4%BB%B6" data-astro-cid-rtwlboiq>戒律牧的裁缝，先看身上缺哪一件</a></li><li data-astro-cid-rtwlboiq><a href="#%E7%9B%97%E8%B4%BC%E7%9A%84%E7%82%BC%E9%87%91%E6%8C%89%E4%B8%80%E5%9C%BA%E6%80%8E%E4%B9%88%E6%89%93%E6%9D%A5%E5%A4%87%E8%8D%AF" data-astro-cid-rtwlboiq>盗贼的炼金，按一场怎么打来备药</a></li></ul></nav></details><div class="prose prose-body" data-astro-cid-fbbco62y><p>如果我的侏儒牧师只想带一组地精工兵炸药进战场，工程练到 <strong>205</strong>，去拍卖行买就行。可要是想让牧师和盗贼一人带一条侏儒死亡射线，就得两个人都去铁炉堡学侏儒工程，各做各的。前者限制谁能造，后者做出来就绑定。这是我给两个号安排满级专业的起点。<a href="https://www.zockify.com/forever/professions/engineering/specializations/">两派工程的制造与使用条件</a></p>
+<p>上一篇记了这两个联盟侏儒的天赋和双采路线。到了 60 级，我给<strong>戒律牧师留工程和裁缝，盗贼留工程和炼金</strong>。这份清单按 2026 年 12 月 11 日的国服“无限”整理。侏儒的种族特长能让工程装置的故障或反冲几率降低 20%，选地精分支也享受这项收益。旧世攻略里那 15 点额外工程技能，在这里已经取消了。<a href="/writing/%E6%88%91%E7%9A%84%E9%AD%94%E5%85%BD%E4%B8%96%E7%95%8C%E6%97%A0%E9%99%90%E6%9C%8D%E5%A4%87%E5%BF%98/">两个侏儒的练级备忘</a> · <a href="https://wow.blizzard.cn/news/24304075/">国服种族说明</a> · <a href="https://wuxianwow.com/race/7">侏儒种族特长数据</a></p>
+<h2 id="两个号各自去铁炉堡做什么">两个号各自去铁炉堡做什么</h2>
+<p>我心里的“完美工程学”，是登录牧师或盗贼，想带的战场道具都能拿出来。最先要解决的是<strong>另一个号做完也寄不过来的两件饰品</strong>。</p>
+<p>从零学工程，先去铁炉堡工匠区找耶玛。工程到 <strong>200</strong>，找同区的宾斯匹德接“侏儒工程学”，再找<strong>工匠大师欧沃斯巴克</strong>（69.5，50.3）签“保密协议”、交“工作成果”。每个号要 <strong>6 根秘银管、1 只精确瞄准镜、2 个高级假人</strong>，可以直接买成品。两号一起备货就是 12 根、2 只、4 个。<a href="https://wowhandbook.com/zh/professions/engineering/specializations/">联盟专精任务</a></p>
+<p>去加基森开技能上限这趟也要算进去。找<strong>巴兹克·布拉斯温</strong>（52.3，27.7）学过大师级工程，技能才能超过 225。点数够了再回铁炉堡跟欧沃斯巴克学下面两件饰品。<a href="https://wowhandbook.com/zh/professions/engineering/trainers/">工程训练师与坐标</a></p>
+<table>
+<thead>
+<tr>
+<th>每个号亲手做</th>
+<th>一件要备什么</th>
+<th>拿到后怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>侏儒作战小鸡，工程 230</td>
+<td>秘银外壳 ×1、真银锭 ×6、秘银锭 ×6、秘银杆 ×2、黄金能量核心 ×1、翡翠 ×2</td>
+<td>召出机械小鸡助战，最长 90 秒。盗贼打算靠致盲脱身时，先别放鸡，免得它把人啄醒。</td>
+</tr>
+<tr>
+<td>侏儒死亡射线，工程 240</td>
+<td>秘银管 ×2、不牢固的扳机 ×1、死灵精华 ×1、亡灵腐液 ×4、秘银杆 ×1</td>
+<td>消耗自己的血量蓄力，留给有队友控制目标的时候。牧师正被集火时，先保命更划算。</td>
+</tr>
+</tbody>
+</table>
+<p>两件都是拾取绑定。<strong>每号共需 3 根秘银杆，两号一共 6 根</strong>。这是锻造零件，和工程师自己搓的秘银管是两件东西。出门前我会先找铁匠或查拍卖行，省得站到铁砧前才发现买错了。<a href="https://azeroth.wiki/forever/creatures/tinkmaster-overspark">训练师配方门槛</a> · <a href="https://theforeverera.com/zh-cn/recipes/engineering/gnomish-battle-chicken/">小鸡材料</a> · <a href="https://theforeverera.com/zh-cn/recipes/engineering/gnomish-death-ray/">死亡射线材料</a> · <a href="https://wuxianwow.com/item/9060">秘银杆</a></p>
+<h2 id="进战场前哪些道具直接买">进战场前，哪些道具直接买</h2>
+<p>下表数字都是<strong>使用成品</strong>所需的通用工程点数。可交易的装备要趁穿上之前寄给另一个号。两人都留侏儒工程，也能照这张表备货。<a href="https://www.wow-professions.com/forever/gnomish-vs-goblin-engineering">工程分支物品表</a> · <a href="https://wowhandbook.com/zh/pvp/utility-items/">无限服 PvP 道具与使用条件</a></p>
+<table>
+<thead>
+<tr>
+<th>成品</th>
+<th>谁能供货</th>
+<th>我会留给哪一刻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>铁皮手雷（175）／瑟银手榴弹（260）</td>
+<td>通用工程，两号都能做</td>
+<td>戒律牧被近战贴住，手雷争取最多 3 秒，往柱子后走一步再读治疗。控制受伤会断，目标身上挂着痛时尤其要小心。</td>
+</tr>
+<tr>
+<td>侏儒撒网器（210）</td>
+<td>侏儒工程，装备绑定</td>
+<td>定住追兵，给牧师腾出读条的距离。装置也可能反过来网住自己。</td>
+</tr>
+<tr>
+<td>侏儒洗脑帽（215）／地精火箭头盔（235）</td>
+<td>各自分支制造，都是可交易的布甲头</td>
+<td>洗脑帽尝试控制敌人。火箭头盔能冲过去控住一个人，也会短暂击倒自己。盗贼守旗点想拖住第二个人，可以事先换上火箭头。</td>
+</tr>
+<tr>
+<td>侏儒防护腰带（215）</td>
+<td>侏儒工程，装备绑定</td>
+<td>吸收伤害，过载时可能把自己放逐。它是皮甲，只给盗贼备，牧师穿不了。<a href="https://theforeverera.com/zh-cn/recipes/engineering/gnomish-harm-prevention-belt/">防护腰带</a></td>
+</tr>
+<tr>
+<td>地精工兵炸药（205）</td>
+<td>地精工程，可按组买</td>
+<td>几个敌人围着旗子时炸一圈。自己也吃伤害，残血时别把这一包算进保命手段。</td>
+</tr>
+<tr>
+<td>地精迫击炮（205）</td>
+<td>地精工程，装备绑定</td>
+<td>两个号都能买来打范围控制。用完装药，重新装填要地精工程。打得勤的人才值得为它换分支。</td>
+</tr>
+<tr>
+<td>侏儒火箭靴（225）／地精火箭靴（无工程要求）</td>
+<td>侏儒靴找侏儒工程师，地精靴找会图纸的工程师。成品都能交易</td>
+<td>用来赶增援或追人。地精靴有机会炸毁，给小号备一双时我会先看成品价。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>野外我会多带一件超低温寒冰偏斜器。</strong> 两个分支工程到 260 都能用，对冰法时提前开，能争取 5 秒冰霜法术反射。战场里要守阿拉希的旗，我反倒会优先留手雷打断开旗。散开打和挤在一个旗点打，值得占的饰品位也不同。<a href="https://wowhandbook.com/zh/pvp/utility-items/">寒冰偏斜器与战场道具</a> · <a href="https://wuxianwow.com/item/4390">铁皮手雷</a> · <a href="https://wuxianwow.com/item/10646">工兵炸药的敌我伤害</a></p>
+<p>到了 <strong>300</strong>，两派都能做“无限”新增的<strong>侏儒变鸡器</strong>。图纸要贸易声望尊敬和 360 商人青睐，成品拾取绑定，两个号想用就各自做。它有 5 分钟冷却，可能反噬。面板写的变形时间是 15 秒，我会看对方实际脱控的时机再接技能。打算换分支的号，可以把这笔图纸钱留到最后。<a href="https://wowhandbook.com/zh/professions/engineering/trainers/">图纸售价</a> · <a href="https://theforeverera.com/zh-cn/items/260824/">变鸡器成品与材料</a></p>
+<h2 id="什么时候才值得从侏儒转地精">什么时候才值得从侏儒转地精</h2>
+<p>如果只是排战场，<strong>两个号做到小鸡和射线，都可以停在侏儒分支</strong>。转地精多出来的东西，我最在意的是能给两个号长期供应工兵炸药，能给自己已经绑定的迫击炮装填，还能亲手做<strong>地精炸弹箱和地精龙枪</strong>。后两件饰品也都是拾取绑定，炸弹箱放出追敌的机械炸弹，龙枪向面前扇形喷火，只有转过去的那个号能添上它们。<a href="https://wowhandbook.com/zh/professions/engineering/specializations/">地精拾绑与可交易物品</a> · <a href="https://wow.blizzard.cn/news/24315281/">国服迫击炮重载修正</a></p>
+<p>真要多收这两件，我会只挑<strong>盗贼</strong>先试，牧师继续用现成的地精货。<strong>截至 12 月 11 日，我没查到能核验的国服转分支实录。</strong> 同版本外服有侏儒转地精成功的反馈，也有人重新练到 225、选了地精，结果还是侏儒。12 月 6 日还有人报告反向切换也拿回了原分支。已经学了稀有图纸的角色，我会等国服有同版本的成功记录再动。<a href="https://www.reddit.com/r/wowforever/comments/1y08sgr/soothsaying_for_dummies/">侏儒转地精的玩家记录</a> · <a href="https://us.forums.blizzard.com/en/wow/t/engineering-specialization-bug/2441618">反向切换的故障报告</a></p>
+<p>我把“无限”专精指南里的换法记在下面。<a href="https://www.zockify.com/forever/professions/engineering/specializations/">工程专精切换步骤</a></p>
+<ol>
+<li><strong>先做完“工作成果”，把想留的拾绑成品放进包里。</strong> 小鸡和射线各做一件，想收藏侏儒护目镜也在这时做。只签了保密协议就遗忘，可能卡在原任务。</li>
+<li><strong>遗忘的是整门工程学。</strong> 技能点和学过的工程图纸会清空，已做的饰品留在角色身上。重新学工程练到 200，再去塔纳利斯热砂港北边的小屋（65.3，18.5），读桌上的《如何安抚僵尸》（Soothsaying for Dummies），看清选项写的是哪个分支。若读完仍显示侏儒，先停在这里，继续烧材料也不能证明切换成功。</li>
+<li><strong>确认专业显示地精工程，再去加基森找尼克斯·斯普克斯宾学配方。</strong> 常规换法免交第二份入会材料。重练到 230，小鸡又能用，也可以做地精炸弹箱。到 240 可添地精龙枪。死亡射线成品本身没有专精门槛。两个分支的老传送器仍要求当前专精，留地精走永望镇，留侏儒走加基森，侏儒的世界放大器也要求保留侏儒专精。<a href="https://www.wow-professions.com/forever/gnomish-vs-goblin-engineering">成品与当前专精限制</a></li>
+</ol>
+<h2 id="戒律牧的裁缝先看身上缺哪一件">戒律牧的裁缝，先看身上缺哪一件</h2>
+<p><strong>信念外衣</strong>是我最想把裁缝留在牧师身上的理由。裁缝 295 学图样，成品拾取绑定，57 级可穿。14 耐力、16 精神、最多 73 点治疗，对刚满级还在换荣誉装的戒律牧很实在。不过一件要吃掉 8 块月布、2 个正义宝珠和 2 颗金珍珠。胸部快换军装时，我会把材料先留下。<a href="https://wuxianwow.com/recipe/10442">信念外衣配方与属性</a> · <a href="https://gearinsight.app/wow/forever/db/item/14154">成品绑定条件</a></p>
+<p>脚部还空着，可以看“无限”新增的<strong>镀金凉鞋</strong>。裁缝 235，学图样后在营地纺车制作，成品同样拾绑。13 耐力、9 智力和 31 点治疗，适合站在后排加血。要去抢点就提前换火箭靴，两双占的是同一个位置。<a href="https://theforeverera.com/zh-cn/recipes/tailoring/gilded-sandals/">镀金凉鞋</a></p>
+<p>给盗贼做东西，我会先缝<strong>红色魔纹包</strong>。国服调整后是 14 格，做一个要 5 个魔纹布卷，正好装药水、手雷和备用饰品。另一件值得留的是<strong>黑色魔纹之靴</strong>，每做一双侏儒或地精火箭靴都要用一双当底子。<a href="https://wow.blizzard.cn/news/24315281/">国服背包改动</a> · <a href="https://theforeverera.com/zh-cn/guides/professions/engineering/">两种火箭靴的材料</a></p>
+<h2 id="盗贼的炼金按一场怎么打来备药">盗贼的炼金，按一场怎么打来备药</h2>
+<p>守阿拉希旗点时，我会在掠食感知和自由行动之间先选一瓶。喝了掠食感知去找潜行者，接下来 2 分钟就喝不了自由行动。敌人已经在往我这边赶，留着药水冷却接第一轮控制更值。<a href="https://theforeverera.com/zh-cn/consumables/">“无限”消耗品的共用冷却</a></p>
+<table>
+<thead>
+<tr>
+<th>成品</th>
+<th>我会怎么分给两个号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由行动药剂（炼金 150）</td>
+<td>两号都带。盗贼准备冲进人群前喝，接下来 30 秒可防昏迷和移动限制。已经被减速再喝，原来的减速还在。每瓶用 2 份黑口鱼油、1 份荆棘藻和 1 个铅瓶。<a href="https://wuxianwow.com/recipe/4004">配方与效果</a></td>
+</tr>
+<tr>
+<td>迅捷药水（炼金 60）</td>
+<td>给需要赶到旗点的那个号。15 秒内移速提高 50%，牧师尤其受用。<a href="https://wuxianwow.com/item/2459">迅捷药水</a></td>
+</tr>
+<tr>
+<td>掠食感知药水（炼金 195）</td>
+<td>盗贼在阿拉希守点时自己喝。提高潜行侦测 90 秒，站定 3 秒后有机会看到移动中潜行者的踪迹。看到轨迹再报方向，比对着空地乱扔手雷划算。<a href="https://wuxianwow.com/item/250327">掠食感知药水</a></td>
+</tr>
+<tr>
+<td>猫鼬药剂（炼金 280）</td>
+<td>盗贼自己留。25 敏捷和 2% 暴击，国服“无限”的持续时间是 30 分钟。<a href="https://theforeverera.com/zh-cn/items/13452/">猫鼬药剂</a></td>
+</tr>
+<tr>
+<td>特效法力药水（炼金 295）</td>
+<td>做完寄给牧师，每瓶回 1350–2250 法力。盗贼自己用能量，守点时包里多留一瓶自由行动更合适。<a href="https://wuxianwow.com/item/13444">特效法力药水</a></td>
+</tr>
+</tbody>
+</table>
+<p>这两个专业真正能一起做的，还有前面那双<strong>地精火箭靴</strong>。牧师缝 1 双黑色魔纹之靴，盗贼学到炼金 210 后，找地精工程师买燃油配方，在营地发酵桶做 2 份地精火箭燃油，再备 2 根秘银管、4 张重皮和 1 个不牢固的扳机，请会图纸的工程师组装。如果拍卖行里的靴子比这堆材料便宜，我就直接买，把布留给牧师缝包。<a href="https://wuxianwow.com/recipe/6004">发酵桶与燃油</a> · <a href="https://wowforever.go-huu.com/zh/professions/engineering/engineering-159">地精火箭靴配方</a></p>
+</div><nav class="article-nav" aria-label="相邻文章" data-astro-cid-spq2esju><a href="/writing/why-we-deify-people-and-ai-models/" class="article-nav-link interactive" rel="prev" data-direction="prev" data-astro-cid-spq2esju><span class="article-nav-label" data-astro-cid-spq2esju><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-spq2esju><path d="m12 5-7 7 7 7M5 12h14" data-astro-cid-spq2esju></path></svg>上一篇</span><span class="article-nav-title" data-astro-cid-spq2esju>No. 39: 我们为什么总把人和 AI 模型捧上神坛</span></a></nav></main></div><dialog class="image-preview" aria-label="图片预览" data-astro-cid-2qahujgl><div class="image-preview-viewport" data-astro-cid-2qahujgl><button type="button" class="image-preview-size" aria-label="切换原图尺寸" aria-pressed="false" autofocus data-astro-cid-2qahujgl><img class="image-preview-image" alt="" data-astro-cid-2qahujgl></button></div></dialog><script type="module">var e=document.querySelector(`.image-preview`),t=e?.querySelector(`.image-preview-image`),n=e?.querySelector(`.image-preview-size`),r=e?.querySelector(`.image-preview-viewport`);e&&t&&n&&r&&typeof e.showModal==`function`&&(document.querySelectorAll(`.prose-body > img, .prose-body p > img:only-child, .prose-body figure > img`).forEach(n=>{if(n.closest(`a, button`))return;let r=document.createElement(`button`);r.type=`button`,r.className=`image-preview-trigger`,r.ariaLabel=n.alt?`放大图片：${n.alt}`:`放大图片`,r.setAttribute(`aria-haspopup`,`dialog`),n.before(r),r.append(n),r.addEventListener(`click`,()=>{t.alt=n.alt,t.src=n.src,r.focus({preventScroll:!0}),e.showModal()})}),n.addEventListener(`click`,e=>{if(n.ariaPressed===`true`){n.ariaPressed=`false`,r.scrollTo(0,0);return}let i=t.getBoundingClientRect(),a=e.detail?(e.clientX-i.left)/i.width:.5,o=e.detail?(e.clientY-i.top)/i.height:.5;n.ariaPressed=`true`,r.scrollTo(a*t.offsetWidth-r.clientWidth/2,o*t.offsetHeight-r.clientHeight/2)}),e.addEventListener(`click`,t=>{t.target===e&&e.close()}),e.addEventListener(`close`,()=>{n.ariaPressed=`false`,t.removeAttribute(`src`)}));</script><dialog class="site-search" id="site-search" aria-labelledby="site-search-title" data-astro-cid-bc2x4e7i><header class="site-search__header" data-astro-cid-bc2x4e7i><h2 class="sr-only" id="site-search-title" data-astro-cid-bc2x4e7i>站内搜索</h2><div class="site-search__field" data-astro-cid-bc2x4e7i><label class="sr-only" for="site-search-input" data-astro-cid-bc2x4e7i>搜索项目和文章</label><div class="site-search__input-scale" data-astro-cid-bc2x4e7i><input id="site-search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" aria-describedby="site-search-keys" placeholder="搜索标题、主题或章节" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-astro-cid-bc2x4e7i></div></div></header><form method="dialog" class="site-search__close-form" data-astro-cid-bc2x4e7i><button type="submit" class="site-search__close interactive pressable" aria-label="关闭搜索" data-astro-cid-bc2x4e7i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-bc2x4e7i><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" data-astro-cid-bc2x4e7i></path></svg></button></form><div class="site-search__summary" data-astro-cid-bc2x4e7i><p class="site-search__message" data-search-status role="status" data-astro-cid-bc2x4e7i></p><button type="button" class="site-search__action interactive" data-search-more aria-controls="site-search-results" hidden data-astro-cid-bc2x4e7i>查看全部结果</button></div><div class="site-search__scroll" data-astro-cid-bc2x4e7i><button type="button" class="site-search__action interactive" data-search-retry hidden data-astro-cid-bc2x4e7i>重试</button><button type="button" class="site-search__action interactive" data-search-clear hidden data-astro-cid-bc2x4e7i>清除关键词</button><div id="site-search-results" role="listbox" aria-label="搜索结果" hidden data-astro-cid-bc2x4e7i></div></div><footer class="site-search__keys" id="site-search-keys" data-astro-cid-bc2x4e7i><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↑</kbd><kbd data-astro-cid-bc2x4e7i>↓</kbd> 选择</span><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↵</kbd> 确认</span><span data-astro-cid-bc2x4e7i><kbd class="site-search__esc" data-astro-cid-bc2x4e7i>esc</kbd> 关闭</span></footer></dialog><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.vpCb8PMs.js"></script></body></html><script type="module" src="/_astro/ProseLayout.astro_astro_type_script_index_0_lang.Uez8a8dk.js"></script>
