@@ -2,6 +2,12 @@
 
 记录 [kakarrot.com](https://kakarrot.com) 的重要功能、内容工程与架构更新。每次核心更新后按时间倒序增量追加。
 
+## 2026-12-15
+
+### Vibe Coding 作品更新
+- 依据本地项目的当前用法更新 8 篇作品介绍。AI PM Workbench 更名为“案头”，保留原网址 `/vibe-coding/ai-pm-workbench/`、发布日期和排序。
+- 更新项目标识，为 Obsidian Wiki 和《AI Agent 产品经理实战》补齐 Logo。README 增加明暗流程图和作品维护入口。
+
 ## 2026-12-09
 
 ### 内容文件名与标题

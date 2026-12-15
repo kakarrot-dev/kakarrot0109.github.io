@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Obsidian Wiki">
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#f5f3e9" stroke="#29271d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="36" y="25" width="56" height="31" rx="5" fill="#2c6f75"/>
+    <path d="M29 69V43q0-5 5-5h60q5 0 5 5v26" fill="#f8f7f2" stroke="#29271d" stroke-width="5"/>
+    <path d="M46 51h36" stroke="#b7791f" stroke-width="5"/>
+    <path d="M18 59h92l-5 36q-1 7-8 7H31q-7 0-8-7Z" fill="#29271d"/>
+    <rect x="43" y="69" width="42" height="20" rx="4" fill="#f5f3e9"/>
+    <path d="M55 79h18" stroke="#b7791f" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="8" fill="#f5f3e9"/>
-  <rect x="8" y="5" width="5.5" height="30" rx="1" fill="#29271d"/>
-  <path d="M15.5 6.5 31.5 17.2l-3.6 3.4L15.5 12.2Z" fill="#b7791f"/>
-  <path d="M15.5 20.5 31.2 34.5h-5.2L15.5 25.2Z" fill="#29271d"/>
-  <rect x="30.5" y="30.5" width="4" height="4" rx="0.7" fill="#b7791f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="kakarrot.com">
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#f5f3e9" stroke="#29271d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="24" width="16" height="80" rx="3" fill="#29271d"/>
+    <path d="M50 27 94 56 83 66 50 43Z" fill="#b7791f"/>
+    <path d="M50 63 93 104H76L50 78Z" fill="#29271d"/>
+    <rect x="93" y="91" width="12" height="12" rx="2" fill="#b7791f"/>
+  </g>
 </svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="悟空">
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#f5f3e9" stroke="#29271d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="27" cy="68" r="13" fill="#b7791f" stroke="#29271d" stroke-width="5"/>
+    <circle cx="101" cy="68" r="13" fill="#b7791f" stroke="#29271d" stroke-width="5"/>
+    <path d="M26 64Q24 37 49 29L64 14 67 26 83 21 82 32Q106 42 102 65C101 88 86 107 64 107S27 88 26 64Z" fill="#29271d"/>
+    <path d="M64 64C45 41 22 66 45 83Q48 97 64 97T83 83C106 66 83 41 64 64Z" fill="#f5f3e9"/>
+    <path d="M22 51Q46 37 64 53 82 37 106 51" stroke="#b7791f" stroke-width="8"/>
+    <path d="M48 69l6 4m26-4-6 4" stroke="#29271d" stroke-width="6"/>
+    <path d="M60 84q4 4 8 0" stroke="#29271d" stroke-width="4"/>
+  </g>
+</svg>

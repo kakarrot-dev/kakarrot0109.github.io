@@ -2,8 +2,8 @@
 title: "AI Employee OS：数字员工的本地桌面工作台"
 slug: "ai-employee-os"
 shortTitle: "AI Employee OS"
-description: "基于 OpenMausBot 的桌面工作台，可以从员工广场打开对话，另有事项处理原型"
-summary: "在桌面上浏览数字员工和打开对话。"
+description: "在桌面端找数字员工对话、分派事项、跟进结果。启用飞书专员后，还能在本机个人工作区填写和发起支持的审批。"
+summary: "找数字员工办事，跟进进度，核对后发起审批。"
 publishedAt: 2026-08-06
 topics:
   - "AI Agent"
@@ -11,32 +11,30 @@ topics:
   - "Electron"
   - "TypeScript"
 cover: "/images/vibe-coding/ai-employee-os/cover.webp"
-logo: "/images/vibe-coding/ai-employee-os/logo.webp"
+logo: "/images/vibe-coding/ai-employee-os/logo.svg"
 order: 3
 featured: true
 draft: false
 ---
 
-AI Employee OS 是我在做的本地数字员工工作台。我想把两件事拆开又接上：桌面端像通讯录一样管员工和对话，事项原型则用来验证怎么把一件持续要办的事单独记下进度和交付。
+“我能发起哪些飞书审批？”这句话可以直接问飞书专员。可要是交代了一件得来回补材料的事，过两天想看进度，我就不想一条条翻聊天记录了。
 
-## 从聊一句到办一件事
+所以我给 AI Employee OS 留了两个入口。“员工广场”里可以搜岗位、看简介、打开会话，目前只列出绑定了飞书审批或咖啡登记工具的员工。要跟进一件事，我会打开侧栏的“办事事项”。
 
-第一版 Demo 跑通的是员工身份、多轮对话和本地执行。往下走，我主要在补两块：一是让每个员工有自己独立的对话，二是让不是一问一答就能结束的工作，能有专门的地方记进度。
+## 哪些工作值得单独记一笔
 
-## 桌面工作空间
+比如请数字员工检查报价，我从“通用办事”进去，写好要求，选负责的员工。材料还没齐，可以先存成草稿，等附件补上再提交。之后从“我的事项”就能看进度、补信息，最后确认结果。
 
-工作台按通讯录的思路列出本地员工。你可以在员工广场里搜人、看岗位简介，顺手点开对话。
+代码里有“报价检查专员”和“审批督办专员”两个角色预设，它们不会自动出现在广场里。按这些预设配置的员工会根据我提供的材料整理疑点和建议，价格、交期和审批结果仍由人来定。
 
-事项原型目前先放在隔离环境里，用模拟 Agent 跑通了从草稿、执行到复核、完成的整条路。事项列表和详情页已经写好，桌面菜单的入口还没接进去。
+## 飞书审批在哪一步真正发出去
 
-## 技术基线
+在本机个人工作区启用飞书专员、完成账号授权后，“办事事项”会列出当前账号能发起的审批。能在客户端办的，选模板、填字段、选审批人。遇到专用控件或需要上传新文件的情况，就回飞书原表填写。
 
-当前开发版基于 OpenMausBot 社区代码，桌面端用 Electron、React 和 TypeScript，重点还在员工入口和事项流程上继续改。[OpenMausBot 上游仓库](https://github.com/milind-soni/OpenMausBot)
+点“核对申请”能看到申请人、字段值和审批人。**点“确认并发起飞书审批”才会真的提交。** 成功后可以拿着实例编号去飞书查进度。如果没收到回执，我会先去飞书的“我发起的”核对。
 
 ## 当前状态
 
-开发代码都在仓库里，桌面安装包还没正式发。第一版 Demo 当初砍掉了什么、为什么这么选，记在复盘文章里。
+项目基于 [OpenMausBot](https://github.com/milind-soni/OpenMausBot) 社区版开发，桌面端用 Electron、React 和 TypeScript。现在可以用 Node.js 24 或更高版本从源码启动，真实对话需要在本机配置 Agent CLI。项目还没发布桌面安装包。
 
-[查看 GitHub 仓库](https://github.com/kakarrot-dev/AI-Employee-OS)
-
-[阅读首版复盘《我把 AI Employee OS 第一版砍到只剩一条主线》](/writing/我把-ai-employee-os-第一版砍到只剩一条主线/)
+[查看 GitHub 仓库](https://github.com/kakarrot-dev/AI-Employee-OS) · [阅读首版复盘《我把 AI Employee OS 第一版砍到只剩一条主线》](/writing/我把-ai-employee-os-第一版砍到只剩一条主线/)

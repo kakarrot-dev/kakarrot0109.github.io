@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AI Employee OS">
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#f5f3e9" stroke="#29271d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 88 37 38q1-6 8-6h35q7 0 8 7l9 53H31q-8 0-6-4Z" fill="#f8f7f2" stroke="#29271d" stroke-width="5"/>
+    <path d="M18 58h25c10 0 13-24 23-24h15L66 65q-4 10-14 10H18Z" fill="#b7791f"/>
+    <path d="M80 35c5 0 6 5 7 10l7 45" stroke="#29271d" stroke-width="5"/>
+    <circle cx="89" cy="78" r="23" fill="#2c6f75" stroke="#f5f3e9" stroke-width="5"/>
+    <path d="m79 78 7 7 13-15" stroke="#f8f7f2" stroke-width="6"/>
+  </g>
+</svg>

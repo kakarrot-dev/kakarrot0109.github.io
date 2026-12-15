@@ -1,38 +1,45 @@
 <div align="center">
-  <img src="./public/logo.svg" width="84" alt="Kakarrot Logo" />
+  <img src="public/images/vibe-coding/kakarrot-website/logo.svg" width="88" height="88" alt="Kakarrot Logo" />
   <h1>kakarrot.com</h1>
-  <p><b>Quiet Column · AI 产品经理的个人站、写作归档与 Vibe Coding 作品集。</b></p>
+  <p><b>我的个人博客，记录 AI 产品的开发过程、项目近况和设计取舍。</b></p>
   <p>
-    <a href="https://kakarrot.com">Website</a> ·
+    <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7.4-b7791f?style=flat-square&amp;labelColor=403d36" alt="Astro 7.4" /></a>
+    <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node-%3E%3D22.23.4-2c6f75?style=flat-square&amp;labelColor=403d36" alt="Node.js 22.23.4 或更新版本" /></a>
+    <a href="./DESIGN.md"><img src="https://img.shields.io/badge/Design-Quiet%20Column%203.1-29271d?style=flat-square&amp;labelColor=403d36" alt="Quiet Column 3.1" /></a>
+    <a href="./.github/workflows/deploy.yml"><img src="https://img.shields.io/badge/Deploy-GitHub%20Pages-4b6f3d?style=flat-square&amp;labelColor=403d36" alt="GitHub Pages" /></a>
+  </p>
+  <p>
+    <a href="https://kakarrot.com/">首页</a> ·
     <a href="https://kakarrot.com/vibe-coding/">Vibe Coding</a> ·
     <a href="https://kakarrot.com/writing/">Writing</a> ·
     <a href="https://kakarrot.com/rss.xml">RSS</a> ·
-    <a href="./Changelog.md">Changelog</a>
+    <a href="./Changelog.md">更新日志</a>
   </p>
-  <a href="https://astro.build"><img src="https://img.shields.io/badge/Astro-7.4-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro 7.4" /></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node-%3E%3D22.23.4-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 22.23.4" /></a>
-  <a href="https://pages.github.com"><img src="https://img.shields.io/badge/Deploy-GitHub%20Pages-222222?style=flat-square&logo=github" alt="GitHub Pages" /></a>
-  <a href="./DESIGN.md"><img src="https://img.shields.io/badge/Design-Quiet%20Column%203.1-555555?style=flat-square" alt="Quiet Column 3.1" /></a>
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="./public/images/readme/home-themes.webp" width="960" alt="kakarrot.com 明暗双主题预览" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/images/readme/banner-dark.svg" />
+    <img src="public/images/readme/banner-light.svg" width="1000" alt="搜索关键词，浏览作品，再沿着作品页的链接阅读开发复盘" />
+  </picture>
 </div>
 
-## Sections
+## 从哪里开始
 
-| Route | Collection / Source | What it does |
+想知道一个项目现在能做什么，先看 [Vibe Coding](src/content/vibe-coding/)。想了解当时为什么这样设计，再顺着作品页末尾的链接去 [Writing](src/content/writing/) 读复盘。比如[案头](https://kakarrot.com/vibe-coding/ai-pm-workbench/)介绍了怎样验收原型，[首版复盘](https://kakarrot.com/writing/我为什么做了一个-ai-产品经理工作台/)则记录了工作台最初的样子。
+
+| 入口 | 源文件或目录 | 用途 |
 | :--- | :--- | :--- |
 | [`/`](https://kakarrot.com/) | `src/pages/index.astro` | 个人简介、归档入口、精选 Vibe Coding 作品与近期文章。 |
-| [`/vibe-coding/`](https://kakarrot.com/vibe-coding/) | `src/content/vibe-coding/` | AI 协作做出来的工具、站点与实验，由 frontmatter `order` 与 `logo` 驱动。 |
+| [`/vibe-coding/`](https://kakarrot.com/vibe-coding/) | `src/content/vibe-coding/` | 按 `order` 排列项目，首页展示前 5 个标记为 `featured` 的作品。 |
 | [`/writing/`](https://kakarrot.com/writing/) | `src/content/writing/` | 按年份组织的思考、产品复盘与工程笔记，支持 16 个规范标签筛选。 |
 | [`/about/`](https://kakarrot.com/about/) | `src/pages/about.astro` | 经历时间线、做事原则与可折叠设备清单。 |
 | [`/rss.xml`](https://kakarrot.com/rss.xml) | `src/pages/rss.xml.ts` | 汇集已发布的 Writing 与 Vibe Coding 订阅源。 |
 | [`/search.json`](https://kakarrot.com/search.json) | `src/pages/search.json.ts` | 构建时生成的全站搜索索引（`⌘K` / `Ctrl+K`），支持直达二级、三级章节。 |
 
-## Quick Start
+## 本地预览
 
 需要 **Node.js `>= 22.23.4`** 与 `npm`。
 
@@ -41,7 +48,7 @@ npm ci
 npm run dev          # 本地开发：http://localhost:4321
 ```
 
-| Command | Description |
+| 命令 | 用途 |
 | :--- | :--- |
 | `npm run dev` | 启动本地开发服务器 |
 | `npm run check:content` | 校验 `vibe-coding` 与 `writing` 是否符合 [CONTENT_GUIDE.md](./CONTENT_GUIDE.md) |
@@ -55,9 +62,9 @@ npm run dev          # 本地开发：http://localhost:4321
 npm run check:content && npm run check && npm run build
 ```
 
-## Content Workflow
+## 更新作品和文章
 
-所有内容编写、排版、图片、Logo 与标签均遵循 [CONTENT_GUIDE.md](./CONTENT_GUIDE.md)：
+更新作品时，先核对项目 README 和当前可用功能，再更新简介、操作示例和状态。作品的 `summary` 会出现在列表和搜索结果里，`description` 用于页面摘要和 RSS。完整字段见 [内容规范](./CONTENT_GUIDE.md)。
 
 1. **写作调性**：第一人称口语复盘、场景与结论先行、短段落、说人话，参考 [Inkforge 项目复盘](https://kakarrot.com/writing/inkforge-content-workflow/)。
 2. **新增内容**：
@@ -69,7 +76,7 @@ npm run check:content && npm run check && npm run build
 
 Windows 文件名不能包含文章期号里的半角冒号 `:`。在 Windows 上协作时，请把仓库检出到 WSL 的 Linux 文件系统（如 `~/src/`）。
 
-## Project Structure
+## 仓库结构
 
 ```text
 .
@@ -99,11 +106,13 @@ Windows 文件名不能包含文章期号里的半角冒号 `:`。在 Windows �
 └── CLAUDE.md                    Claude Code 入口（指向 AGENTS.md）
 ```
 
-## Design & Stack
+## 设计与技术选型
 
-全站基于 **Quiet Column 3.1**（见 [DESIGN.md](./DESIGN.md)）：692px 单列阅读外壳、中性灰明暗双主题、1px 细线层级、点击放大图片预览、代码块高亮复制与按需懒加载 Mermaid 图表。
+站点使用 [Quiet Column 3.1](./DESIGN.md) 的 692px 单列布局和中性灰明暗主题，支持放大图片、复制代码和按需加载 Mermaid 图表。项目标识和本页流程图使用 [Claude Cream](https://github.com/kakarrot-dev/claude-cream/blob/main/tokens/tokens.json) 配色。
 
-| Layer | Choice |
+![kakarrot.com 最新首页的浅色与深色预览](public/images/readme/home-themes.webp)
+
+| 层级 | 选型 |
 | :--- | :--- |
 | Framework | [Astro 7.4](https://astro.build)（纯静态输出，零前端框架运行时） |
 | Styling | Tailwind CSS 4 + `src/styles/global.css` 设计令牌 |
@@ -111,11 +120,11 @@ Windows 文件名不能包含文章期号里的半角冒号 `:`。在 Windows �
 | Diagrams | Mermaid（仅在包含图表时客户端懒加载，随明暗主题重绘） |
 | Deploy | GitHub Actions → GitHub Pages（`master` 分支自动构建发布） |
 
-## Maintenance Rules
+## 维护与发布
 
 - **核心更新同步**：每次核心更新后，覆盖更新 [README.md](./README.md) 与 [AGENTS.md](./AGENTS.md)，并向 [Changelog.md](./Changelog.md) 增量追加本次变更记录。
 - **发布流程**：本地完成 `npm run check:content && npm run check && npm run build` 后推送 `master`，由 [deploy.yml](./.github/workflows/deploy.yml) 自动部署至 [kakarrot.com](https://kakarrot.com)。
 
-## License
+## 许可
 
 源码与站点原创内容版权归作者所有，未经许可请勿复制整站用于商业用途。第三方依赖遵循各自开源许可证。

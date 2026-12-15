@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">kakarrot.com · 搜索关键词 → 浏览作品 → 阅读复盘</title>
+  <desc id="desc">按 ⌘K 或 Ctrl+K 查找，了解用法和当前进展，回看当时的选择与取舍</desc>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="7" height="7" fill="#f5f3e9"/>
+      <path d="M0 0v7" stroke="#8d8575" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="340" rx="20" fill="#f5f3e9"/>
+  <g stroke-linecap="round" stroke-linejoin="round" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <path d="M337 113h128m264 0h128" fill="none" stroke="#8d8575" stroke-dasharray="2 9" stroke-width="3"/>
+    <path d="m461 105 12 8-12 8m392-16 12 8-12 8" fill="none" stroke="#8a5a12" stroke-width="4"/>
+    <g transform="translate(208 113)">
+      <g transform="rotate(-6)">
+        <rect x="-87" y="-43" width="159" height="116" rx="10" fill="url(#hatch)"/>
+        <rect x="-91" y="-50" width="158" height="111" rx="10" fill="#f8f7f2" stroke="#29271d" stroke-width="4"/>
+        <path d="M-87 35H65" fill="none" stroke="#29271d" stroke-width="3"/>
+        <rect x="-66" y="-33" width="19" height="18" rx="3" fill="#2c6f75"/>
+        <rect x="-33" y="-33" width="19" height="18" rx="3" fill="#2c6f75"/>
+        <rect x="0" y="-33" width="19" height="18" rx="3" fill="#2c6f75"/>
+        <rect x="33" y="-33" width="19" height="18" rx="3" fill="#2c6f75"/>
+        <rect x="-66" y="0" width="85" height="20" rx="4" fill="#b7791f"/>
+        <rect x="32" y="0" width="20" height="20" rx="3" fill="#29271d"/>
+      </g>
+      <path d="M64 16 96 48" fill="none" stroke="#29271d" stroke-width="14"/>
+      <circle cx="43" cy="-9" r="37" fill="#f8f7f2" stroke="#29271d" stroke-width="6"/>
+      <circle cx="43" cy="-9" r="28" fill="none" stroke="#b7791f" stroke-width="4"/>
+    </g>
+    <text x="208" y="248" font-weight="650" font-size="35" fill="#29271d">搜索关键词</text>
+    <text x="208" y="291" font-size="23" fill="#6d675b">按 ⌘K 或 Ctrl+K 查找</text>
+    <g transform="translate(600 113)">
+      <g transform="rotate(-8)">
+        <rect x="-73" y="-53" width="77" height="119" rx="3" fill="url(#hatch)" stroke="#29271d" stroke-width="3"/>
+        <rect x="-68" y="-51" width="28" height="114" rx="4" fill="#b7791f" stroke="#29271d" stroke-width="4"/>
+        <rect x="-39" y="-57" width="28" height="120" rx="4" fill="#f8f7f2" stroke="#29271d" stroke-width="4"/>
+        <path d="M-59-37h10M-31-43h12M-31 45h12" fill="none" stroke="#29271d" stroke-width="3"/>
+      </g>
+      <g transform="rotate(-20 34 60)">
+        <rect x="20" y="-52" width="41" height="113" rx="4" fill="#2c6f75" stroke="#29271d" stroke-width="4"/>
+        <rect x="28" y="-37" width="25" height="25" rx="1" fill="#f8f7f2"/>
+        <path d="M31 45h20" fill="none" stroke="#f8f7f2" stroke-width="4"/>
+      </g>
+      <path d="M-92 66H92" fill="none" stroke="#29271d" stroke-width="5"/>
+    </g>
+    <text x="600" y="248" font-weight="650" font-size="35" fill="#29271d">浏览作品</text>
+    <text x="600" y="291" font-size="23" fill="#6d675b">了解用法和当前进展</text>
+    <g transform="translate(992 113)">
+      <g transform="rotate(5)">
+        <rect x="-55" y="-52" width="116" height="124" rx="4" fill="url(#hatch)"/>
+        <rect x="-61" y="-62" width="116" height="124" rx="5" fill="#f8f7f2" stroke="#29271d" stroke-width="4"/>
+        <path d="M-70 -40h17" fill="none" stroke="#29271d" stroke-width="5"/>
+        <path d="M-70 -17h17" fill="none" stroke="#29271d" stroke-width="5"/>
+        <path d="M-70 6h17" fill="none" stroke="#29271d" stroke-width="5"/>
+        <path d="M-70 29h17" fill="none" stroke="#29271d" stroke-width="5"/>
+        <rect x="-34" y="-43" width="44" height="9" rx="4" fill="#b7791f"/>
+        <path d="M-34 -16h65" fill="none" stroke="#29271d" stroke-width="3"/>
+        <path d="M-34 -2h56" fill="none" stroke="#29271d" stroke-width="3"/>
+        <path d="M-34 12h36" fill="none" stroke="#29271d" stroke-width="3"/>
+      </g>
+      <g transform="translate(60 5) rotate(38)">
+        <path d="M-12-49H12V34L0 61-12 34Z" fill="#2c6f75" stroke="#29271d" stroke-width="3"/>
+        <path d="M-12 34H12L0 61Z" fill="#f8f7f2" stroke="#29271d" stroke-width="3"/>
+        <path d="M-12-32h24" fill="none" stroke="#29271d" stroke-width="3"/>
+      </g>
+      <path d="M-33 41H19" fill="none" stroke="#b7791f" stroke-width="4"/>
+    </g>
+    <text x="992" y="248" font-weight="650" font-size="35" fill="#29271d">阅读复盘</text>
+    <text x="992" y="291" font-size="23" fill="#6d675b">回看当时的选择与取舍</text>
+  </g>
+</svg>

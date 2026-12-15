@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="案头">
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#f5f3e9" stroke="#29271d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 34Q46 28 64 46 82 28 110 34v60Q86 87 64 103 42 87 18 94Z" fill="#29271d"/>
+    <path d="M64 49v44" stroke="#f5f3e9" stroke-width="5"/>
+    <path d="M78 37q9-4 19-4v39l-10-7-9 7Z" fill="#b7791f"/>
+  </g>
+</svg>
