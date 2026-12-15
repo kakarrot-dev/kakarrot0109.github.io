@@ -41,6 +41,8 @@
 
 ## 本地预览
 
+**Windows 用户请先在 WSL 的 Linux 文件系统里克隆仓库**（如 `~/src/`）。文章期号里的半角冒号 `:` 不能用于 Windows 文件名。
+
 需要 **Node.js `>= 22.23.4`** 与 `npm`。
 
 ```bash
@@ -73,8 +75,6 @@ npm run check:content && npm run check && npm run build
    - 文章放 `src/content/writing/`，标题写作 `No. N: 文章标题`，保留唯一期号。从 16 个规范标签中选 2–4 个，顶部头图通过 `cover` / `coverAlt` 声明。
 3. **零外链图片**：新增配图按 frontmatter 的 `slug` 存放在 `public/images/<collection>/<slug>/`（位图 `.webp`，矢量 `.svg`），改标题时无需移动。
 4. **自动验收**：运行 `npm run check:content` 确保 0 报错后再提交。
-
-Windows 文件名不能包含文章期号里的半角冒号 `:`。在 Windows 上协作时，请把仓库检出到 WSL 的 Linux 文件系统（如 `~/src/`）。
 
 ## 仓库结构
 
