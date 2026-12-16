@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Repo Docs</title>
+  <rect width="128" height="128" rx="28" fill="#f5f3e9"/>
+  <path fill="#29271d" d="M15 35Q15 34 16 33.5C28 27 49 26 62 35V100C49 92 32 92 17 98Q15 99 15 96Z"/>
+  <path fill="#b7791f" d="M66 35Q73 30 84 29V46L91 40L98 46V29Q106 30 112 33.5Q113 34 113 35V96Q113 99 111 98C96 92 79 92 66 100Z"/>
+  <g fill="#f5f3e9">
+    <path d="M28 46V79H48M28 61H48" fill="none" stroke="#f5f3e9" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="23" y="41" width="10" height="10" rx="2"/>
+    <rect x="42" y="55" width="12" height="12" rx="2"/>
+    <rect x="42" y="73" width="12" height="12" rx="2"/>
+  </g>
+</svg>

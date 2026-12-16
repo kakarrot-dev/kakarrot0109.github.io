@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#fcfcfc"><script>
+      (function () {
+        const root = document.documentElement;
+        const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let buttons = [];
+        let preference;
+
+        root.classList.add("js");
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") preference = stored;
+        } catch {
+          /* Storage may be disabled. */
+        }
+
+        function applyTheme(theme) {
+          const isDark = theme === "dark";
+          root.dataset.theme = theme;
+          root.classList.toggle("dark", isDark);
+          root.classList.toggle("light", !isDark);
+          themeColor.content = isDark ? "#101010" : "#fcfcfc";
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(isDark));
+            button.title = isDark ? "切换到浅色模式" : "切换到深色模式";
+          }
+        }
+
+        applyTheme(preference ?? (colorScheme.matches ? "dark" : "light"));
+        colorScheme.addEventListener("change", ({ matches }) => {
+          if (!preference) applyTheme(matches ? "dark" : "light");
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          buttons = document.querySelectorAll("[data-theme-toggle]");
+          applyTheme(root.dataset.theme);
+          for (const button of buttons) {
+            button.addEventListener("click", () => {
+              preference = root.dataset.theme === "dark" ? "light" : "dark";
+              applyTheme(preference);
+              try {
+                localStorage.setItem("theme", preference);
+              } catch {
+                /* Storage may be disabled. */
+              }
+            });
+          }
+        });
+      })();
+    </script><title>Repo Docs：规划仓库目录，起草项目文档 | KAKARROT&#39;S BLOG</title><meta name="description" content="Repo Docs 是一款适用于 Codex 和 Claude Code 的技能。它根据项目介绍或已有仓库内容规划根目录，起草 GitHub 简介、README.md 和 AGENTS.md。"><link rel="canonical" href="https://kakarrot.com/vibe-coding/repo-docs/"><link rel="alternate" type="application/rss+xml" title="KAKARROT'S BLOG" href="https://kakarrot.com/rss.xml"><meta property="og:title" content="Repo Docs：规划仓库目录，起草项目文档"><meta property="og:description" content="Repo Docs 是一款适用于 Codex 和 Claude Code 的技能。它根据项目介绍或已有仓库内容规划根目录，起草 GitHub 简介、README.md 和 AGENTS.md。"><meta property="og:url" content="https://kakarrot.com/vibe-coding/repo-docs/"><meta property="og:type" content="article"><meta property="og:image" content="https://kakarrot.com/avatar.jpeg"><meta property="og:site_name" content="KAKARROT'S BLOG"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-12-16T00:00:00.000Z"><meta property="article:tag" content="Agent Skills"><meta property="article:tag" content="Vibe Coding"><meta property="article:tag" content="效率工具"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Repo Docs：规划仓库目录，起草项目文档"><meta name="twitter:description" content="Repo Docs 是一款适用于 Codex 和 Claude Code 的技能。它根据项目介绍或已有仓库内容规划根目录，起草 GitHub 简介、README.md 和 AGENTS.md。"><meta name="twitter:image" content="https://kakarrot.com/avatar.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Repo Docs：规划仓库目录，起草项目文档","description":"Repo Docs 是一款适用于 Codex 和 Claude Code 的技能。它根据项目介绍或已有仓库内容规划根目录，起草 GitHub 简介、README.md 和 AGENTS.md。","url":"https://kakarrot.com/vibe-coding/repo-docs/","datePublished":"2026-12-16T00:00:00.000Z","dateModified":"2026-12-16T00:00:00.000Z","author":{"@type":"Person","name":"Kakarrot","url":"https://kakarrot.com"},"publisher":{"@type":"Person","name":"Kakarrot"},"image":"https://kakarrot.com/avatar.jpeg","keywords":"Agent Skills, Vibe Coding, 效率工具"}</script><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script async src="https://www.googletagmanager.com/gtag/js?id=G-T1TKDDHVNN"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T1TKDDHVNN");
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.BXNkLVlH.css"><link rel="stylesheet" href="/_astro/ProseLayout.DLFs1dY6.css"></head><body><div class="shell main-full" data-astro-cid-fbbco62y><header class="reading-toolbar" data-astro-cid-fbbco62y><a href="/vibe-coding/" class="icon-button interactive pressable" aria-label="返回作品" data-tooltip="返回作品" data-site-search-fallback data-astro-cid-fbbco62y><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-fbbco62y><path d="m10.5 6.3-5.4 5.4 5.4 5.4m-5.4-5.4h7.8a5.4 5.4 0 0 1 5.4 5.4" data-astro-cid-fbbco62y></path></svg></a><button type="button" class="icon-button interactive pressable" aria-label="复制永久链接" data-tooltip="复制永久链接" data-copy-permalink hidden data-astro-cid-fbbco62y><span class="copy-mark" data-permalink-icon aria-hidden="true" data-astro-cid-fbbco62y></span></button><p class="reading-copy-status sr-only" role="status" aria-live="polite" data-permalink-status data-astro-cid-fbbco62y></p></header><main class="reading-main article-body" data-astro-cid-fbbco62y><header class="product-hero" data-astro-cid-fbbco62y><h1 data-astro-cid-fbbco62y><span aria-hidden="true" data-astro-cid-fbbco62y>/</span> Repo Docs：规划仓库目录，起草项目文档</h1><p data-astro-cid-fbbco62y>Repo Docs 是一款适用于 Codex 和 Claude Code 的技能。它根据项目介绍或已有仓库内容规划根目录，起草 GitHub 简介、README.md 和 AGENTS.md。</p></header><div class="prose prose-body" data-astro-cid-fbbco62y><figure class="project-cover border-overlay"><img src="/images/vibe-coding/repo-docs/cover.webp" alt="" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="async"></figure><p>新项目只需说明用途和使用对象。处理已有仓库时，Repo Docs 会读取根目录、项目配置和现有文档，核对文件路径、操作命令和协作约定。</p>
+<h2 id="目录规划与文档草稿">目录规划与文档草稿</h2>
+<p>目录树标明每个顶层文件和目录的用途，区分现有路径和建议新增或移动的路径。GitHub About 简介用一句话概括项目用途。</p>
+<p>Repo Docs 分别起草两份 Markdown 文档。<code>README.md</code> 面向使用者，说明项目功能、使用步骤和预期结果。<code>AGENTS.md</code> 面向参与维护的 Agent，说明修改范围、项目约定和验证方法。</p>
+<h2 id="仓库检查与写入权限">仓库检查与写入权限</h2>
+<p>初始化仓库或全面更新文档时，Repo Docs 会检查根目录的 <code>AGENTS.md</code>、各语言版本 README 的 Logo 和徽章链接，以及 GitHub Topics。无法读取线上标签时，会标明“未核验”。</p>
+<p>Repo Docs 默认在对话中返回方案和草稿，只写入用户明确指定的文件。更新 GitHub 简介或 Topics 需要单独授权。</p>
+<h2 id="当前状态">当前状态</h2>
+<p>Repo Docs 已按 MIT 许可开源，支持按项目安装或全局安装。在 Codex 中使用 <code>$repo-docs</code> 调用，在 Claude Code 中使用 <code>/repo-docs</code> 调用。</p>
+<p><a href="https://github.com/kakarrot-dev/repo-docs">查看 GitHub 仓库</a> · <a href="https://github.com/kakarrot-dev/repo-docs/blob/main/README_CN.md#%E5%AE%89%E8%A3%85">阅读中文安装说明</a></p>
+</div></main></div><dialog class="image-preview" aria-label="图片预览" data-astro-cid-2qahujgl><div class="image-preview-viewport" data-astro-cid-2qahujgl><button type="button" class="image-preview-size" aria-label="切换原图尺寸" aria-pressed="false" autofocus data-astro-cid-2qahujgl><img class="image-preview-image" alt="" data-astro-cid-2qahujgl></button></div></dialog><script type="module">var e=document.querySelector(`.image-preview`),t=e?.querySelector(`.image-preview-image`),n=e?.querySelector(`.image-preview-size`),r=e?.querySelector(`.image-preview-viewport`);e&&t&&n&&r&&typeof e.showModal==`function`&&(document.querySelectorAll(`.prose-body > img, .prose-body p > img:only-child, .prose-body figure > img`).forEach(n=>{if(n.closest(`a, button`))return;let r=document.createElement(`button`);r.type=`button`,r.className=`image-preview-trigger`,r.ariaLabel=n.alt?`放大图片：${n.alt}`:`放大图片`,r.setAttribute(`aria-haspopup`,`dialog`),n.before(r),r.append(n),r.addEventListener(`click`,()=>{t.alt=n.alt,t.src=n.src,r.focus({preventScroll:!0}),e.showModal()})}),n.addEventListener(`click`,e=>{if(n.ariaPressed===`true`){n.ariaPressed=`false`,r.scrollTo(0,0);return}let i=t.getBoundingClientRect(),a=e.detail?(e.clientX-i.left)/i.width:.5,o=e.detail?(e.clientY-i.top)/i.height:.5;n.ariaPressed=`true`,r.scrollTo(a*t.offsetWidth-r.clientWidth/2,o*t.offsetHeight-r.clientHeight/2)}),e.addEventListener(`click`,t=>{t.target===e&&e.close()}),e.addEventListener(`close`,()=>{n.ariaPressed=`false`,t.removeAttribute(`src`)}));</script><dialog class="site-search" id="site-search" aria-labelledby="site-search-title" data-astro-cid-bc2x4e7i><header class="site-search__header" data-astro-cid-bc2x4e7i><h2 class="sr-only" id="site-search-title" data-astro-cid-bc2x4e7i>站内搜索</h2><div class="site-search__field" data-astro-cid-bc2x4e7i><label class="sr-only" for="site-search-input" data-astro-cid-bc2x4e7i>搜索项目和文章</label><div class="site-search__input-scale" data-astro-cid-bc2x4e7i><input id="site-search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" aria-describedby="site-search-keys" placeholder="搜索标题、主题或章节" autocomplete="off" spellcheck="false" inputmode="search" enterkeyhint="search" data-astro-cid-bc2x4e7i></div></div></header><form method="dialog" class="site-search__close-form" data-astro-cid-bc2x4e7i><button type="submit" class="site-search__close interactive pressable" aria-label="关闭搜索" data-astro-cid-bc2x4e7i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" data-astro-cid-bc2x4e7i><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" data-astro-cid-bc2x4e7i></path></svg></button></form><div class="site-search__summary" data-astro-cid-bc2x4e7i><p class="site-search__message" data-search-status role="status" data-astro-cid-bc2x4e7i></p><button type="button" class="site-search__action interactive" data-search-more aria-controls="site-search-results" hidden data-astro-cid-bc2x4e7i>查看全部结果</button></div><div class="site-search__scroll" data-astro-cid-bc2x4e7i><button type="button" class="site-search__action interactive" data-search-retry hidden data-astro-cid-bc2x4e7i>重试</button><button type="button" class="site-search__action interactive" data-search-clear hidden data-astro-cid-bc2x4e7i>清除关键词</button><div id="site-search-results" role="listbox" aria-label="搜索结果" hidden data-astro-cid-bc2x4e7i></div></div><footer class="site-search__keys" id="site-search-keys" data-astro-cid-bc2x4e7i><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↑</kbd><kbd data-astro-cid-bc2x4e7i>↓</kbd> 选择</span><span data-astro-cid-bc2x4e7i><kbd data-astro-cid-bc2x4e7i>↵</kbd> 确认</span><span data-astro-cid-bc2x4e7i><kbd class="site-search__esc" data-astro-cid-bc2x4e7i>esc</kbd> 关闭</span></footer></dialog><script type="module" src="/_astro/SiteSearch.astro_astro_type_script_index_0_lang.vpCb8PMs.js"></script></body></html><script type="module" src="/_astro/ProseLayout.astro_astro_type_script_index_0_lang.Uez8a8dk.js"></script>
