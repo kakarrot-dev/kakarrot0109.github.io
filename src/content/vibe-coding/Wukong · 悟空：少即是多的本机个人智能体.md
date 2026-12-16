@@ -1,7 +1,7 @@
 ---
-title: "悟空（Wukong）：少即是多的本机个人智能体"
+title: "Wukong · 悟空：少即是多的本机个人智能体"
 slug: "wukong"
-shortTitle: "悟空"
+shortTitle: "Wukong · 悟空"
 description: "悟空常驻我的 Mac，通过 Telegram 接收消息、读文档、查公开资料和设置提醒。长期记忆能追溯到我亲自发过的原话。"
 summary: "在 Telegram 里查资料、读文档、设提醒。"
 publishedAt: 2026-07-06
@@ -40,4 +40,4 @@ draft: false
 
 另做的“卒过河”后台原型用浏览器里的模拟数据演示 12 个视图，和常驻服务分开运行。
 
-[GitHub 私有仓库](https://github.com/kakarrot-dev/Wukong) · [阅读重构复盘](/writing/我把悟空推倒重来-少即是多/) · [阅读后台原型复盘](/writing/我给悟空补了一个后台-才发现-agent-最难的不是回答/)
+[GitHub 私有仓库](https://github.com/kakarrot-dev/wukong) · [阅读重构复盘](/writing/我把悟空推倒重来-少即是多/) · [阅读后台原型复盘](/writing/我给悟空补了一个后台-才发现-agent-最难的不是回答/)

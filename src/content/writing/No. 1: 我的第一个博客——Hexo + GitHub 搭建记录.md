@@ -38,7 +38,7 @@ hexo s    # 本地预览
 
 ## 绑定自己的域名
 
-那时候在阿里云买个域名一年也就几十块钱。买完去 DNS 后台加两条解析记录：
+那时候在阿里云买个域名一年也就几十块钱。下面是当年的两条解析记录。现在的博客用 Astro，源码在 [kakarrot-dev.github.io](https://github.com/kakarrot-dev/kakarrot-dev.github.io)。
 
 | 记录类型 | 主机记录 | 记录值 |
 |---------|---------|--------|

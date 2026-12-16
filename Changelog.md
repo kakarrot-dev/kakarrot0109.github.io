@@ -4,6 +4,10 @@
 
 ## 2026-12-16
 
+### 作品名称与入口
+- 更新 Inkshade、Inkvault、RepoPress、Agent Atlas 和 Wukong · 悟空的项目页、复盘文章与 GitHub 链接。RepoPress 在 Codex 与 Claude Code 中分别通过 `$repopress` 和 `/repopress` 调用。
+- [Inkshade](https://kakarrot.com/vibe-coding/inkshade/)、[Inkvault](https://kakarrot.com/vibe-coding/inkvault/)、[RepoPress](https://kakarrot.com/vibe-coding/repopress/) 和 [Agent Atlas](https://kakarrot.com/vibe-coding/agent-atlas/) 的作品页改用同名网址。旧网址保留静态跳转，历史文章网址和已有图片路径不变。
+
 ### 网站发布分支
 - 默认分支改为 `main`。GitHub Actions 在推送到 `main` 后执行校验、构建和 GitHub Pages 部署。
 

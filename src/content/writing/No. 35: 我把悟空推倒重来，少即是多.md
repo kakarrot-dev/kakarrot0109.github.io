@@ -57,4 +57,4 @@ MongoDB 和 Chroma 全换成 SQLite。运行记录、Session、记忆、定时�
 
 我现在不数系统里有多少模块了，只看一条真实链路能不能稳稳走完：我发任务，它在给过的权限里干活，拿能回查的来源出结果，中间挂了留得住现场，最后把东西送回我手里。能把这件事干踏实，比堆多少可能性都管用。
 
-项目：[Wukong](https://github.com/kakarrot-dev/Wukong)
+项目：[Wukong · 悟空](https://github.com/kakarrot-dev/wukong)

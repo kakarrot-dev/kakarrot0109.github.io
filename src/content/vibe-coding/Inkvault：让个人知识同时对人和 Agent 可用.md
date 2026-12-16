@@ -1,7 +1,7 @@
 ---
-title: "Obsidian Wiki：让个人知识同时对人和 Agent 可用"
-slug: "obsidian-wiki"
-shortTitle: "Obsidian Wiki"
+title: "Inkvault：让个人知识同时对人和 Agent 可用"
+slug: "inkvault"
+shortTitle: "Inkvault"
 description: "网页原文、个人笔记和整理后的结论分开存。日常提问只读，明确要求整理时，Agent 才归档新剪藏并更新本地 Wiki。"
 summary: "用本地笔记查问题，沿着来源找回原文。"
 publishedAt: 2026-06-20
@@ -40,4 +40,4 @@ Wiki 按七个主题组织。办公、兴趣和自媒体三个入口可以指向
 
 按日常整理流程，校验通过后会在本地 Git 留下提交，方便我审查和回滚。推送要另行确认。
 
-[GitHub 私有仓库](https://github.com/kakarrot-dev/Obsidian-Wiki) · [阅读复盘《我删掉了 2.4 万行知识库，换回了一条更可信的整理流程》](/writing/我删掉了-2-4-万行知识库-换回了一条更可信的整理流程/)
+[GitHub 私有仓库](https://github.com/kakarrot-dev/inkvault) · [阅读复盘《我删掉了 2.4 万行知识库，换回了一条更可信的整理流程》](/writing/我删掉了-2-4-万行知识库-换回了一条更可信的整理流程/)

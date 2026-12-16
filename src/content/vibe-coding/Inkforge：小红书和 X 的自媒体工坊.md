@@ -35,7 +35,7 @@ draft: false
 
 ## 当前状态
 
-Inkforge 目前以 Codex 为主要运行环境。找题需要能读取平台公开内容，出图和验收要用到本地 HTML 渲染、图像生成和独立子代理。配图沿用 [Claude Cream](/vibe-coding/claude-cream/) 的暖纸底色。
+Inkforge 目前以 Codex 为主要运行环境。找题需要能读取平台公开内容，出图和验收要用到本地 HTML 渲染、图像生成和独立子代理。配图沿用 [Inkshade](/vibe-coding/inkshade/) 的暖纸底色。
 
 发布后，选题卡里记下链接和最终版本。第 7 天，我再把平台数据和评论交给对应的 Skill，看看读者在哪一步停了下来，有什么问题值得接着写。
 

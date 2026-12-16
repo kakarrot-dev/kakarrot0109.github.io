@@ -105,4 +105,4 @@ draft: false
 
 这套书现在还在陆续校订，也不敢说两篇就答完了所有问题。Agent 生态变得太快，今天好用的选型过半年可能就换代了。但用户把什么目标交给系统、系统凭什么动手、错了谁发现、结果怎么验，这些问题不会那么快过时。把一本技术书重写两遍，攒下来的其实不是更长的知识清单，而是一套更严的提问习惯。
 
-项目：[`pm-ai-agent-book`](https://github.com/kakarrot-dev/pm-ai-agent-book)
+项目：[Agent Atlas · AI Agent 产品经理实战](https://github.com/kakarrot-dev/agent-atlas)

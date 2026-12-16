@@ -1,5 +1,5 @@
 ---
-title: "No. 18: 从零搭一套跨平台设计系统——Claude Cream 心路实录"
+title: "No. 18: 从零搭一套跨平台设计系统——Inkshade 心路实录"
 slug: "claude-cream-温暖编辑设计系统搭建实录"
 description: "为什么市面上那么多暗色主题，我却偏要做一套暖色调的亮色设计系统？从设计令牌到跨平台渲染，一个产品经理的 CSS 探索之旅。"
 publishedAt: 2026-07-13
@@ -65,7 +65,7 @@ draft: false
 
 **中文排版必须放在第一约束。** 很多英文主题看着高级，一敲中文立马垮掉。我定死两条：正文用 macOS 自带的 PingFang SC，代码用 JetBrainsMono Nerd Font Mono。不做衬线标题，也不用付费字体——PingFang SC 撑得起干净的阅读感，而且本地零延迟，断网也能正常渲染。
 
-**最好的测试就是自己天天用。** 做到后半段，我直接把 Typora 和 Obsidian 全切成了 Claude Cream，每天写东西、每天修。哪儿看着别扭就补条 token，哪个颜色在某个场景下发虚就立马改。自己双手放键盘上实打实敲三天，比跑什么对照检查都灵。
+**最好的测试就是自己天天用。** 做到后半段，我直接把 Typora 和 Obsidian 全切成了 Inkshade，每天写东西、每天修。哪儿看着别扭就补条 token，哪个颜色在某个场景下发虚就立马改。自己双手放键盘上实打实敲三天，比跑什么对照检查都灵。
 
 ## 开源之后的小意外
 
@@ -77,4 +77,4 @@ draft: false
 
 这就够本了。
 
-项目地址：[Claude Cream](https://github.com/kakarrot-dev/claude-cream)
+项目地址：[Inkshade](https://github.com/kakarrot-dev/inkshade)

@@ -77,4 +77,4 @@ Agent 的本事来自工具，闯祸的源头也是工具。查个天气和删�
 
 这些东西放 Demo 里一点都不酷，却决定了我最后是玩两天就关掉，还是每天真把活交给它。
 
-项目：[Wukong](https://github.com/kakarrot/wukong)
+项目：[Wukong · 悟空](https://github.com/kakarrot-dev/wukong)

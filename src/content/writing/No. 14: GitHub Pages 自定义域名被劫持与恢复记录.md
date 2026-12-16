@@ -16,6 +16,8 @@ draft: false
 
 ## DNS 没挂，问题出在 GitHub Pages
 
+下文保留了事发时的用户名和 DNS 记录。现在的站点仓库是 [kakarrot-dev.github.io](https://github.com/kakarrot-dev/kakarrot-dev.github.io)。
+
 我先查了一遍 DNS 解析：
 
 - 本地跑 `dig kakarrot.com`，返回了一个陌生的错误 IP `198.18.0.73`。

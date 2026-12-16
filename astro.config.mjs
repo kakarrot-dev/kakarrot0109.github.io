@@ -39,6 +39,10 @@ export default defineConfig({
   integrations: [sitemap()],
   redirects: {
     '/projects': '/vibe-coding/',
+    '/vibe-coding/claude-cream': '/vibe-coding/inkshade/',
+    '/vibe-coding/obsidian-wiki': '/vibe-coding/inkvault/',
+    '/vibe-coding/pm-ai-agent-book': '/vibe-coding/agent-atlas/',
+    '/vibe-coding/repo-docs': '/vibe-coding/repopress/',
   },
   markdown: {
     shikiConfig: {

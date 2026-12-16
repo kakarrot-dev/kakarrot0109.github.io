@@ -1,7 +1,7 @@
 ---
-title: "No. 25: Claude Cream 从一套配色长成八类主题资产"
+title: "No. 25: Inkshade 从一套配色长成八类主题资产"
 slug: "claude-cream-从一套配色长成八类主题资产"
-description: "Claude Cream 新增 Codex、Cursor、VS Code、Zed 与图像生成规范后，我重新理解了跨平台主题：复制颜色只是开始，真正困难的是守住语义、边界与验证。"
+description: "Inkshade 新增 Codex、Cursor、VS Code、Zed 与图像生成规范后，我重新理解了跨平台主题：复制颜色只是开始，真正困难的是守住语义、边界与验证。"
 publishedAt: 2026-07-27
 tags:
   - "设计系统"
@@ -11,7 +11,7 @@ featured: true
 draft: false
 ---
 
-前几天写个人站改版时，我还习惯把 Claude Cream 的更新理解成“又多支持了一个工具”。
+前几天写个人站改版时，我还习惯把 Inkshade 的更新理解成“又多支持了一个工具”。
 
 这两天整理仓库，我把 Codex、Cursor、VS Code、Zed 和图像生成规范一起补了进去。等目录整个铺开，才发现这个项目的性质变了。现在它覆盖八类主题资产：Codex、Cursor / VS Code、Zed、Typora、Obsidian、Ghostty、Website 和 Image Generation。
 
@@ -19,7 +19,7 @@ draft: false
 
 ## 多接几个平台容易，守住同一种气质难
 
-Claude Cream 的底色其实很简单：暖象牙画布、琥珀金强调、暖炭灰深色，正文优先 PingFang SC，代码用 JetBrains Mono。
+Inkshade 的底色其实很简单：暖象牙画布、琥珀金强调、暖炭灰深色，正文优先 PingFang SC，代码用 JetBrains Mono。
 
 如果只求“看着差不多”，把几个十六进制色值填进各家配置文件就完事了。但每个平台的脾气完全不一样。
 
@@ -33,7 +33,7 @@ Codex 的自定义主题是一行带固定前缀的导入数据，浅色深色�
 
 搞设计系统很容易走火入魔：既然有了一份 Token，就恨不得把所有东西都从同一个 JSON 里自动生成出来。
 
-Claude Cream 没这么干。Codex、Cursor / VS Code、Zed、Typora、Obsidian 和 Ghostty 共享核心 Token，因为它们处理的都是界面、文本、语法和交互状态。Website 则保留独立的博客色板快照，图像生成规范干脆把网站视觉翻成了构图、材质、光线和留白规则。
+Inkshade 没这么干。Codex、Cursor / VS Code、Zed、Typora、Obsidian 和 Ghostty 共享核心 Token，因为它们处理的都是界面、文本、语法和交互状态。Website 则保留独立的博客色板快照，图像生成规范干脆把网站视觉翻成了构图、材质、光线和留白规则。
 
 这么切看起来不够“全自动”，但更实用。编辑器里的 `editor.selectionBackground` 可以严丝合缝地映射，文章封面里的“暖象牙纸张质感”却不是一个色值能说清的。硬往一套生成脚本里塞，最后只会得到一份工整但没人想用的配置。
 
@@ -76,10 +76,10 @@ Obsidian 的步骤也不再写死我自己的本机路径，而是先给一个�
 
 ## 现在它更像一套系统了
 
-回头看这轮更新，新增 Codex、Zed、五种 Cursor / VS Code 模式和三类图像生成模板最显眼。但真正把 Claude Cream 往前推了一步的，其实是那些不太像“新功能”的活：划清哪些平台共享 Token、哪些只留来源记录，用脚本看住手工映射，把对比度当硬指标，把安装命令里的数据安全当维护者自己的事。
+回头看这轮更新，新增 Codex、Zed、五种 Cursor / VS Code 模式和三类图像生成模板最显眼。但真正把 Inkshade 往前推了一步的，其实是那些不太像“新功能”的活：划清哪些平台共享 Token、哪些只留来源记录，用脚本看住手工映射，把对比度当硬指标，把安装命令里的数据安全当维护者自己的事。
 
 这也改变了我对个人主题项目的看法。项目小不等于能糊弄，没有复杂业务逻辑也不代表不需要工程边界。只要东西开始跨工具复用，就得交代清楚颜色从哪来、改了怎么同步、出错会伤到什么、拿什么证明没把别的平台改坏。
 
 后面还会接着加新平台，但比起把同一套颜色铺得更广，我更在意每一次适配都有据可查、能验得过，也能放心地交到别人手里。
 
-项目：[Claude Cream](https://github.com/kakarrot-dev/claude-cream)
+项目：[Inkshade](https://github.com/kakarrot-dev/inkshade)

@@ -80,4 +80,4 @@ draft: false
 
 以前总想靠更多流程消灭不确定性，结果只是把不确定性藏进了自动生成的状态字段里。现在的做法老实得多：承认有些资料暂时没看懂，有些冲突暂时解不开，有些收藏就安静地留在 `raw/` 里好了。等哪天真要翻出来用，能顺着找到原文、分清事实和判断，就够了。
 
-项目：[Obsidian Wiki](https://github.com/kakarrot/obsidian-wiki)
+项目：[Inkvault](https://github.com/kakarrot-dev/inkvault)

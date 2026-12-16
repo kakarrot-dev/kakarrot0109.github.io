@@ -43,7 +43,14 @@
 
 **Windows 用户请先在 WSL 的 Linux 文件系统里克隆仓库**（如 `~/src/`）。文章期号里的半角冒号 `:` 不能用于 Windows 文件名。
 
-需要 **Node.js `>= 22.23.4`** 与 `npm`。
+需要 **Node.js `>= 22.23.4`** 与 `npm`。首次预览时，先克隆仓库并进入项目目录。
+
+```bash
+git clone https://github.com/kakarrot-dev/kakarrot-dev.github.io.git
+cd kakarrot-dev.github.io
+```
+
+在仓库根目录安装依赖并启动本地服务器。
 
 ```bash
 npm ci
@@ -70,7 +77,7 @@ npm run check:content && npm run check && npm run build
 
 1. **写作调性**：第一人称口语复盘、场景与结论先行、短段落、说人话，参考 [Inkforge 项目复盘](https://kakarrot.com/writing/inkforge-content-workflow/)。
 2. **新增内容**：
-   - 两个栏目的文件名均为完整的 `title` 加 `.md`，包括期号、空格及标点。每篇在 frontmatter 填写独立的 `slug`。改标题时同步重命名文件，保留原 `slug` 和网址。
+   - 两个栏目的文件名均为完整的 `title` 加 `.md`，包括期号、空格及标点。每篇在 frontmatter 填写独立的 `slug`。改标题时同步重命名文件，保留原 `slug` 和网址。确需迁移作品网址时，更新站内链接，并在 [Astro 配置](./astro.config.mjs) 中保留旧网址跳转。
    - 作品放 `src/content/vibe-coding/`，标题写作 `项目名：一句话定位`，填写 `cover`、可选 `logo` / `order` / `shortTitle`，以 `## 当前状态` 结尾。
    - 文章放 `src/content/writing/`，标题写作 `No. N: 文章标题`，保留唯一期号。从 16 个规范标签中选 2–4 个，顶部头图通过 `cover` / `coverAlt` 声明。
 3. **零外链图片**：新增配图按 frontmatter 的 `slug` 存放在 `public/images/<collection>/<slug>/`（位图 `.webp`，矢量 `.svg`），改标题时无需移动。
@@ -108,7 +115,7 @@ npm run check:content && npm run check && npm run build
 
 ## 设计与技术选型
 
-站点使用 [Quiet Column 3.1](./DESIGN.md) 的 692px 单列布局和中性灰明暗主题，支持放大图片、复制代码和按需加载 Mermaid 图表。项目标识和本页流程图使用 [Claude Cream](https://github.com/kakarrot-dev/claude-cream/blob/main/tokens/tokens.json) 配色。
+站点使用 [Quiet Column 3.1](./DESIGN.md) 的 692px 单列布局和中性灰明暗主题，支持放大图片、复制代码和按需加载 Mermaid 图表。项目标识和本页流程图使用 [Inkshade](https://github.com/kakarrot-dev/inkshade/blob/main/tokens/tokens.json) 配色。
 
 ![kakarrot.com 最新首页的浅色与深色预览](public/images/readme/home-themes.webp)
 
