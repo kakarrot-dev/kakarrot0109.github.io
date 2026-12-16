@@ -118,12 +118,12 @@ npm run check:content && npm run check && npm run build
 | Styling | Tailwind CSS 4 + `src/styles/global.css` 设计令牌 |
 | Fonts | Inter Variable · IBM Plex Mono · Libre Baskerville · Noto Sans SC（自托管） |
 | Diagrams | Mermaid（仅在包含图表时客户端懒加载，随明暗主题重绘） |
-| Deploy | GitHub Actions → GitHub Pages（`master` 分支自动构建发布） |
+| Deploy | GitHub Actions → GitHub Pages（`main` 分支自动构建发布） |
 
 ## 维护与发布
 
 - **核心更新同步**：每次核心更新后，覆盖更新 [README.md](./README.md) 与 [AGENTS.md](./AGENTS.md)，并向 [Changelog.md](./Changelog.md) 增量追加本次变更记录。
-- **发布流程**：本地完成 `npm run check:content && npm run check && npm run build` 后推送 `master`，由 [deploy.yml](./.github/workflows/deploy.yml) 自动部署至 [kakarrot.com](https://kakarrot.com)。
+- **发布流程**：本地完成 `npm run check:content && npm run check && npm run build` 后推送 `main`，由 [deploy.yml](./.github/workflows/deploy.yml) 自动部署至 [kakarrot.com](https://kakarrot.com)。
 
 ## 许可
 

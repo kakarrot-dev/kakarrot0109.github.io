@@ -2,6 +2,11 @@
 
 记录 [kakarrot.com](https://kakarrot.com) 的重要功能、内容工程与架构更新。每次核心更新后按时间倒序增量追加。
 
+## 2026-12-16
+
+### 网站发布分支
+- 默认分支改为 `main`。GitHub Actions 在推送到 `main` 后执行校验、构建和 GitHub Pages 部署。
+
 ## 2026-12-15
 
 ### Vibe Coding 作品更新

@@ -51,7 +51,7 @@ src/
   styles/global.css       设计令牌与全局样式
 public/images/            全站唯一图片目录（vibe-coding/<slug>/、writing/<slug>/）
 scripts/check-content.mjs 内容规范自动校验脚本
-docs/                     Astro 生产构建输出目录（GitHub Pages 发布源，勿手改）
+docs/                     Astro 生产构建输出目录（main 分支推送后由 GitHub Actions 构建发布，勿手改）
 ```
 
 ---

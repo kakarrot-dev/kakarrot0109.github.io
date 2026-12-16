@@ -31,10 +31,10 @@ draft: false
 
 两个栏目都用 Markdown 写，文件名跟着完整标题走。每篇另有一个固定的 `slug`，决定它的网址。就拿案头来说，标题和文件名已经换了，地址里还保留着 `ai-pm-workbench`，旧文章里的链接照样能点开。
 
-网站早期用过 [Claude Cream](/vibe-coding/claude-cream/) 的暖色。现在的 [Quiet Column 3.1](https://github.com/kakarrot-dev/kakarrot0109.github.io/blob/master/DESIGN.md) 把首页、归档和正文收进同一列，明暗主题都以中性灰打底。
+网站早期用过 [Claude Cream](/vibe-coding/claude-cream/) 的暖色。现在的 [Quiet Column 3.1](https://github.com/kakarrot-dev/kakarrot0109.github.io/blob/main/DESIGN.md) 把首页、归档和正文收进同一列，明暗主题都以中性灰打底。
 
 ## 当前状态
 
-站点由 Astro 生成静态页面，推送到 `master` 后，GitHub Actions 会先检查内容和类型，再构建并发布到 GitHub Pages。两个栏目的新内容可以一起[订阅 RSS](/rss.xml)。
+站点由 Astro 生成静态页面，推送到 `main` 后，GitHub Actions 会先检查内容和类型，再构建并发布到 GitHub Pages。两个栏目的新内容可以一起[订阅 RSS](/rss.xml)。
 
 [访问首页](/) · [查看 GitHub 仓库](https://github.com/kakarrot-dev/kakarrot0109.github.io) · [阅读改版复盘《我又把“全部文章”放回了首页》](/writing/我又把全部文章放回了首页/)
