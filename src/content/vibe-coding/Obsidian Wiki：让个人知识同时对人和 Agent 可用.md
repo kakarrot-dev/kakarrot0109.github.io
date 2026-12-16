@@ -11,7 +11,7 @@ topics:
   - "AI Agent"
 cover: "/images/vibe-coding/obsidian-wiki/cover.webp"
 logo: "/images/vibe-coding/obsidian-wiki/logo.svg"
-order: 5
+order: 3
 featured: true
 draft: false
 ---

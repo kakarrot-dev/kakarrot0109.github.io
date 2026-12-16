@@ -12,7 +12,7 @@ topics:
   - "静态站"
 cover: "/images/vibe-coding/kakarrot-website/cover.webp"
 logo: "/images/vibe-coding/kakarrot-website/logo.svg"
-order: 7
+order: 8
 featured: false
 draft: false
 ---

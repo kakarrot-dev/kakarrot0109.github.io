@@ -11,8 +11,8 @@ topics:
   - "内容创作"
 cover: "/images/vibe-coding/inkforge/cover.webp"
 logo: "/images/vibe-coding/inkforge/logo.svg"
-order: 6
-featured: false
+order: 4
+featured: true
 draft: false
 ---
 

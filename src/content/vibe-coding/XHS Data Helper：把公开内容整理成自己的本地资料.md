@@ -11,7 +11,7 @@ topics:
   - "内容整理"
 cover: "/images/vibe-coding/xhs-local-exporter/cover.webp"
 logo: "/images/vibe-coding/xhs-local-exporter/logo.webp"
-order: 10
+order: 11
 featured: false
 draft: false
 ---

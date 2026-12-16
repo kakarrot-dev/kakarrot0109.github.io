@@ -11,7 +11,7 @@ topics:
   - "内容创作"
 cover: "/images/vibe-coding/pm-ai-agent-book/cover.webp"
 logo: "/images/vibe-coding/pm-ai-agent-book/logo.svg"
-order: 8
+order: 9
 featured: false
 draft: false
 ---

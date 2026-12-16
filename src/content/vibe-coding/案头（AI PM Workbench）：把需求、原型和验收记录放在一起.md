@@ -12,8 +12,8 @@ topics:
   - "产品设计"
 cover: "/images/vibe-coding/ai-pm-workbench/cover.webp"
 logo: "/images/vibe-coding/ai-pm-workbench/logo.svg"
-order: 2
-featured: true
+order: 6
+featured: false
 draft: false
 ---
 

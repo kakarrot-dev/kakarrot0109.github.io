@@ -11,7 +11,7 @@ topics:
   - "Theme"
 cover: "/images/vibe-coding/claude-cream/cover.webp"
 logo: "/images/vibe-coding/claude-cream/logo.svg"
-order: 4
+order: 2
 featured: true
 draft: false
 ---

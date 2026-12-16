@@ -11,8 +11,8 @@ topics:
   - "效率工具"
 cover: "/images/vibe-coding/repo-docs/cover.webp"
 logo: "/images/vibe-coding/repo-docs/logo.svg"
-order: 11
-featured: false
+order: 5
+featured: true
 draft: false
 ---
 

@@ -12,8 +12,8 @@ topics:
   - "TypeScript"
 cover: "/images/vibe-coding/ai-employee-os/cover.webp"
 logo: "/images/vibe-coding/ai-employee-os/logo.svg"
-order: 3
-featured: true
+order: 7
+featured: false
 draft: false
 ---
 
