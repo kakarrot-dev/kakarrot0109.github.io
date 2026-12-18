@@ -12,7 +12,7 @@ topics:
 cover: "/images/vibe-coding/obsidian-wiki/cover.webp"
 logo: "/images/vibe-coding/obsidian-wiki/logo.svg"
 order: 3
-featured: true
+featured: false
 draft: false
 ---
 

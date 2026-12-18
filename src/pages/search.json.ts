@@ -1,4 +1,5 @@
 import { getCollection, render } from "astro:content";
+import { getFeaturedWorks } from "@/data/works";
 
 export interface SearchEntry {
   title: string;
@@ -11,7 +12,7 @@ export interface SearchEntry {
 
 export async function GET() {
   const [works, articles] = await Promise.all([
-    getCollection("vibe-coding", ({ data }) => !data.draft),
+    getFeaturedWorks(),
     getCollection("writing", ({ data }) => !data.draft),
   ]);
 

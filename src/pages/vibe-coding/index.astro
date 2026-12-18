@@ -1,27 +1,22 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import WorkCard from "@/components/list/WorkCard.astro";
-import { getCollection } from "astro:content";
+import { getFeaturedWorks } from "@/data/works";
 
-const items = (await getCollection("vibe-coding"))
-  .filter((item) => !item.data.draft)
-  .sort(
-    (a, b) =>
-      (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER)
-      || b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
-  );
+const items = await getFeaturedWorks();
+const description = "我在 GitHub 上公开的工具、主题和教程";
 ---
 
 <BaseLayout
   title="Vibe Coding"
-  description="从想法到上线：用 AI 协作做出来的工具、站点与实验"
+  description={description}
   canonical="/vibe-coding/"
 >
   <div class="shell">
     <header class="editorial-header">
       <h1 class="editorial-title">Vibe Coding</h1>
       <div class="editorial-header__details">
-        <p class="editorial-lead">从想法到上线：用 AI 协作做出来的工具、站点与实验</p>
+        <p class="editorial-lead">{description}</p>
         <p class="editorial-count">{items.length} works</p>
       </div>
     </header>

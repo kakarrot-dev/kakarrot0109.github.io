@@ -36,22 +36,24 @@
 ### 2.1 `vibe-coding`（作品页）
 
 - **定位**：给读者快速看懂“这是什么、为什么做、现在能用吗、去哪看代码”。
+- **收录**：挑选访客可在 GitHub 直接访问的项目，按最新 README 核对用途、示例和限制。公开仓库的许可各有不同，介绍中按项目声明表述。
+- **展示**：`featured: true` 且 `draft: false` 的作品进入首页、作品归档、搜索和 RSS。历史作品要保留原网址时，只把 `featured` 改为 `false`。
 - 作品标题采用 `项目名：一句话定位`，中间用全角冒号，两侧不加空格。可选的 `shortTitle` 填项目简称，供首页展示。
 - **Frontmatter 规范**：
   ```yaml
   ---
-  title: "Inkforge：小红书和 X 的自媒体工坊"
-  slug: "inkforge"
-  shortTitle: "Inkforge"       # 可选，首页精简展示用
+  title: "RepoPress：规划仓库目录，起草项目文档"
+  slug: "repopress"
+  shortTitle: "RepoPress"      # 可选，首页精简展示用
   description: "一两句说清项目做什么、解决什么问题"
   summary: "列表页展示的一句话简介（建议 25 字以内）"
-  publishedAt: 2026-12-08
+  publishedAt: 2026-12-16
   topics:
-    - "AI Agent"
+    - "Agent Skills"
     - "Vibe Coding"
-  cover: "/images/vibe-coding/inkforge/cover.webp"
-  logo: "/images/vibe-coding/inkforge/logo.svg" # 可选；有独立标志时填写
-  order: 1                                     # 可选；数字越小越靠前，未填按发布时间倒序
+  cover: "/images/vibe-coding/repo-docs/cover.webp"
+  logo: "/images/vibe-coding/repo-docs/logo.svg" # 可选，有独立标志时填写
+  order: 2                                      # 可选，数字越小越靠前，未填按发布时间倒序
   featured: true
   draft: false
   ---

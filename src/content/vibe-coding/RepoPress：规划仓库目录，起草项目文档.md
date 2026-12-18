@@ -2,8 +2,8 @@
 title: "RepoPress：规划仓库目录，起草项目文档"
 slug: "repopress"
 shortTitle: "RepoPress"
-description: "RepoPress 是一款适用于 Codex 和 Claude Code 的技能。它根据项目介绍或已有仓库内容规划根目录，起草 GitHub 简介、README.md 和 AGENTS.md。"
-summary: "用 RepoPress 编写项目说明和协作指南。"
+description: "在 Codex 或 Claude Code 中给 RepoPress 一段项目介绍，或让它读已有仓库，就能拿到根目录规划、GitHub 简介、README.md 和 AGENTS.md 草稿。"
+summary: "在 Codex 或 Claude Code 里起草仓库文档。"
 publishedAt: 2026-12-16
 topics:
   - "Agent Skills"
@@ -11,27 +11,29 @@ topics:
   - "效率工具"
 cover: "/images/vibe-coding/repo-docs/cover.webp"
 logo: "/images/vibe-coding/repo-docs/logo.svg"
-order: 5
+order: 2
 featured: true
 draft: false
 ---
 
-新项目只需说明用途和使用对象。处理已有仓库时，RepoPress 会读取根目录、项目配置和现有文档，核对文件路径、操作命令和协作约定。
+这个博客的仓库里有两份说明。你想在本地跑起来，打开 `README.md` 找启动命令就行。来帮我改文章的 Agent 还得知道，标题改了要不要改文件名，哪些网址必须保留。这些约定都写在 `AGENTS.md` 里。
 
-## 目录规划与文档草稿
+## 一个项目，四份结果
 
-目录树标明每个顶层文件和目录的用途，区分现有路径和建议新增或移动的路径。GitHub About 简介用一句话概括项目用途。
+新项目还没写代码，告诉 RepoPress 准备做什么、给谁用就够了。已经有仓库的话，我会在根目录打开 Codex 或 Claude Code，让它先读项目配置和现有文档。
 
-RepoPress 分别起草两份 Markdown 文档。`README.md` 面向使用者，说明项目功能、使用步骤和预期结果。`AGENTS.md` 面向参与维护的 Agent，说明修改范围、项目约定和验证方法。
+第一眼看的是**目录树**。哪些文件已经有了，哪些建议新增或挪位置，都能对上。再看 **GitHub 简介**，一句话能不能说清这个项目帮谁解决什么问题。
 
-## 仓库检查与写入权限
+接着我会对照这棵目录树看两份草稿。比如 `README.md` 里写的启动命令，在项目配置里能不能找到？`AGENTS.md` 要求改完跑的检查，仓库里有对应脚本吗？
 
-初始化仓库或全面更新文档时，RepoPress 会检查根目录的 `AGENTS.md`、各语言版本 README 的 Logo 和徽章链接，以及 GitHub Topics。无法读取线上标签时，会标明“未核验”。
+## 先看草稿，再决定写哪些文件
 
-RepoPress 默认在对话中返回方案和草稿，只写入用户明确指定的文件。更新 GitHub 简介或 Topics 需要单独授权。
+比如这个站的 `docs/` 放的是构建产物。目录名很容易让人以为文档都该写进去。我会先看 RepoPress 有没有读懂这条约定，再让它只更新根目录的 `README.md`。
+
+规划阶段，方案和草稿都留在对话里，代码和目录保持原样。初始化仓库或整体更新文档时，它还会核对根目录的 `AGENTS.md`、各语言版本的 Logo 和徽章链接，以及 GitHub Topics。
 
 ## 当前状态
 
-RepoPress 已按 MIT 许可开源，支持按项目安装或全局安装。在 Codex 中使用 `$repopress` 调用，在 Claude Code 中使用 `/repopress` 调用。
+RepoPress 可以按项目安装，也可以全局安装。新会话里，Codex 用 `$repopress`，Claude Code 用 `/repopress`。它只写入你点名的文件，修改 GitHub 简介或 Topics 需要另外授权。
 
-[查看 GitHub 仓库](https://github.com/kakarrot-dev/repopress) · [阅读中文安装说明](https://github.com/kakarrot-dev/repopress/blob/main/README_CN.md#安装)
+[查看 GitHub 仓库](https://github.com/kakarrot-dev/repopress) · [阅读中文安装说明](https://github.com/kakarrot-dev/repopress/blob/main/README_CN.md#安装) · [查看仓库验收清单](https://github.com/kakarrot-dev/repopress/blob/main/skills/repopress/references/repository-checklist.md)

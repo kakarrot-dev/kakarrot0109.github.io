@@ -47,6 +47,7 @@ src/
     reading/              ArticleNav · TableOfContents · ImagePreview
     search/               SiteSearch
   layouts/                BaseLayout · ProseLayout
+  data/works.ts           首页、作品归档、搜索和 RSS 共用的作品筛选与排序
   pages/                  页面路由、标签页、RSS、搜索索引
   styles/global.css       设计令牌与全局样式
 public/images/            全站唯一图片目录（vibe-coding/<slug>/、writing/<slug>/）
@@ -69,3 +70,4 @@ docs/                     Astro 生产构建输出目录（main 分支推送后�
 3. **禁止破坏构建与发布链路**：不手改 `docs/` 产物；所有外链图片必须本地化进 `public/images/`，不得留外部图床直链。
 4. `writing` 和 `vibe-coding` 的源文件直接放在对应栏目目录，文件名为完整的 `title` 加 `.md`，保留期号、空格、大小写及标点。每篇显式填写栏目内唯一的 `slug`。改标题时同步改文件名，保留原 `slug` 和已发布网址。
 5. 仅在明确要求迁移作品网址时修改作品 `slug`。同步更新站内链接，在 `astro.config.mjs` 中让旧网址直达新页。构建后核对旧页跳转、新页 canonical、RSS、搜索索引及站点地图。保留历史文章网址和已有图片路径。
+6. Vibe Coding 只展示选定的 GitHub 公开项目。更新前核对仓库的公开访问状态与最新 README。用 `featured` 控制已发布作品是否进入首页、作品归档、搜索和 RSS。撤下展示时保留详情页和历史链接，勿改为草稿。

@@ -28,12 +28,12 @@
 
 ## 从哪里开始
 
-想知道一个项目现在能做什么，先看 [Vibe Coding](src/content/vibe-coding/)。想了解当时为什么这样设计，再顺着作品页末尾的链接去 [Writing](src/content/writing/) 读复盘。比如[案头](https://kakarrot.com/vibe-coding/ai-pm-workbench/)介绍了怎样验收原型，[首版复盘](https://kakarrot.com/writing/我为什么做了一个-ai-产品经理工作台/)则记录了工作台最初的样子。
+[Vibe Coding](https://kakarrot.com/vibe-coding/) 收录我在 GitHub 上公开的工具、主题和教程。比如 [Inkshade](https://kakarrot.com/vibe-coding/inkshade/) 可以对比明暗主题、找到安装指南。想知道同一套配色怎么用到不同工具里，可以接着读 [Writing 里的设计复盘](https://kakarrot.com/writing/claude-cream-从一套配色长成八类主题资产/)。
 
 | 入口 | 源文件或目录 | 用途 |
 | :--- | :--- | :--- |
 | [`/`](https://kakarrot.com/) | `src/pages/index.astro` | 个人简介、归档入口、精选 Vibe Coding 作品与近期文章。 |
-| [`/vibe-coding/`](https://kakarrot.com/vibe-coding/) | `src/content/vibe-coding/` | 按 `order` 排列项目，首页展示前 5 个标记为 `featured` 的作品。 |
+| [`/vibe-coding/`](https://kakarrot.com/vibe-coding/) | `src/content/vibe-coding/` | 与首页展示同一组 GitHub 公开项目，按 `order` 排列。 |
 | [`/writing/`](https://kakarrot.com/writing/) | `src/content/writing/` | 按年份组织的思考、产品复盘与工程笔记，支持 16 个规范标签筛选。 |
 | [`/about/`](https://kakarrot.com/about/) | `src/pages/about.astro` | 经历时间线、做事原则与可折叠设备清单。 |
 | [`/rss.xml`](https://kakarrot.com/rss.xml) | `src/pages/rss.xml.ts` | 汇集已发布的 Writing 与 Vibe Coding 订阅源。 |
@@ -73,7 +73,9 @@ npm run check:content && npm run check && npm run build
 
 ## 更新作品和文章
 
-更新作品时，先核对项目 README 和当前可用功能，再更新简介、操作示例和状态。作品的 `summary` 会出现在列表和搜索结果里，`description` 用于页面摘要和 RSS。完整字段见 [内容规范](./CONTENT_GUIDE.md)。
+更新作品时，先核对 GitHub 公开访问状态、最新 README 和当前可用功能，再更新简介、操作示例和状态。`summary` 用于列表和搜索索引，`description` 用于详情页和 RSS。完整字段见 [内容规范](./CONTENT_GUIDE.md)。
+
+首页、作品归档、搜索和 RSS 通过 [`getFeaturedWorks()`](./src/data/works.ts) 收录 `featured: true` 且已发布的作品。停止展示时将 `featured` 设为 `false`，保留详情原址和复盘链接。公开访问与使用许可分别核对，各项目的授权范围以仓库声明为准。
 
 1. **写作调性**：第一人称口语复盘、场景与结论先行、短段落、说人话，参考 [Inkforge 项目复盘](https://kakarrot.com/writing/inkforge-content-workflow/)。
 2. **新增内容**：
@@ -100,7 +102,7 @@ npm run check:content && npm run check && npm run build
 │   │   └── search/              SiteSearch（⌘K 全站搜索）
 │   ├── layouts/                 BaseLayout · ProseLayout
 │   ├── pages/                   页面路由、标签归档、RSS、搜索索引
-│   ├── data/                    共享数据（社交链接等）
+│   ├── data/                    社交链接与作品筛选、排序
 │   └── styles/global.css        Quiet Column 3.1 设计令牌与全局样式
 ├── public/                      静态资源（CNAME、favicon、logo、images/）
 ├── scripts/

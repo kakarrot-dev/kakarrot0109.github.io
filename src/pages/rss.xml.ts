@@ -1,9 +1,10 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { getFeaturedWorks } from "@/data/works";
 
 export async function GET() {
   const posts = (await getCollection("writing")).filter((p) => !p.data.draft);
-  const vibe = (await getCollection("vibe-coding")).filter((p) => !p.data.draft);
+  const vibe = await getFeaturedWorks();
 
   return rss({
     title: "Kakarrot",

@@ -2,6 +2,17 @@
 
 记录 [kakarrot.com](https://kakarrot.com) 的重要功能、内容工程与架构更新。每次核心更新后按时间倒序增量追加。
 
+## 2026-12-18
+
+### StemScore 与《夜曲》
+- 新增 [StemScore 作品页](https://kakarrot.com/vibe-coding/stemscore/)和 [No. 41 开发复盘](https://kakarrot.com/writing/stemscore-kick-and-bass/)，用《夜曲》的 10 个段落和 16 条分轨演示 Codex 听辨、本地分轨和循环试听。
+
+## 2026-12-17
+
+### GitHub 公开项目
+- 按最新 README 重写 Inkshade、RepoPress、Agent Atlas 和 Tampermonkey Scripts，新增 Lumenvale · 微光谷与 Claude Code Skills。补充主题对照图和字体试读图。
+- 首页、Vibe Coding 归档、搜索和 RSS 统一收录这 6 个项目，取消首页 5 项上限。其余作品保留详情原址及复盘链接。
+
 ## 2026-12-16
 
 ### 作品名称与入口

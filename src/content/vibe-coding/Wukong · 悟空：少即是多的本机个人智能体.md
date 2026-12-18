@@ -12,7 +12,7 @@ topics:
 cover: "/images/vibe-coding/wukong/cover.webp"
 logo: "/images/vibe-coding/wukong/logo.svg"
 order: 1
-featured: true
+featured: false
 draft: false
 ---
 

@@ -5,21 +5,14 @@ import Footer from "@/components/layout/Footer.astro";
 import SocialIcon from "@/components/layout/SocialIcon.astro";
 import WorkCard from "@/components/list/WorkCard.astro";
 import { socialLinks } from "@/data/social";
+import { getFeaturedWorks } from "@/data/works";
 import { getCollection } from "astro:content";
 
-const [publishedWorks, publishedArticles] = await Promise.all([
-  getCollection("vibe-coding", (work) => !work.data.draft),
+const [featuredWorks, publishedArticles] = await Promise.all([
+  getFeaturedWorks(),
   getCollection("writing", (article) => !article.data.draft),
 ]);
 
-const featuredWorks = publishedWorks
-  .filter((work) => work.data.featured)
-  .sort(
-    (a, b) =>
-      (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER)
-      || b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
-  )
-  .slice(0, 5);
 const recentArticles = publishedArticles
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
   .slice(0, 11);

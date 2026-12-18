@@ -12,7 +12,7 @@ topics:
 cover: "/images/vibe-coding/inkforge/cover.webp"
 logo: "/images/vibe-coding/inkforge/logo.svg"
 order: 4
-featured: true
+featured: false
 draft: false
 ---
 
